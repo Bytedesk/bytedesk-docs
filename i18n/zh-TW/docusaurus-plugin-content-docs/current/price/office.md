@@ -9,11 +9,11 @@ sidebar_position: 6
 
 | 模組 | 價格 | 說明 |
 | --- | --- | --- |
-| Word 文字文件源碼 | ¥39,800 | 前端/React，.docx 建立、編輯、修訂與批註，相容微軟 Office 格式 |
-| PPT 簡報源碼 | ¥39,800 | 前端/React，.pptx 建立與編輯，支援母片、版面配置、智慧參考線 |
-| PDF 文件源碼 | ¥39,800 | 前端/React，.pdf 文字圖片編輯、批註、表單填寫、格式轉換 |
-| Excel 電子試算表源碼 | ¥39,800 | 前端/React，.xlsx 公式、圖表、樞紐分析表、條件格式 |
-| Markdown 文件源碼 | ¥39,800 | 前端/React，.md 輕量筆記與文件 |
+| Word 文字文件源碼 | ¥39,870 | 前端/TypeScript(React)，.docx 建立、編輯、修訂與批註，相容微軟 Office 格式 |
+| PPT 簡報源碼 | ¥39,870 | 前端/TypeScript(React)，.pptx 建立與編輯，支援母片、版面配置、智慧參考線 |
+| PDF 文件源碼 | ¥39,870 | 前端/TypeScript(React)，.pdf 文字圖片編輯、批註、表單填寫、格式轉換 |
+| Excel 電子試算表源碼 | ¥39,870 | 前端/TypeScript(React)，.xlsx 公式、圖表、樞紐分析表、條件格式 |
+| Markdown 文件源碼 | ¥39,870 | 前端/TypeScript(React)，.md 輕量筆記與文件 |
 
 - 註：以上價格為源碼價格，不包含二次客製化費用、部署服務與維運服務。
 - 可按文件類型單獨購買。

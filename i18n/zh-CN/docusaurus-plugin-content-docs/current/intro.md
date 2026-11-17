@@ -15,7 +15,7 @@ import nin1Image from '/img/nin1.png';
 
 **微语**是基于AI全新打造的一款开源企业级[多租户](./development/saas.md)团队智能协同平台，提供企业IM/客服中心/云联络中心/服务营销一体化平台，能够显著提高内部员工和外部客户沟通效率。
 
-> [企业IM](modules/team.md)、[智能客服](modules/service.md)、[智能工单](modules/ticket.md)、[智能电话客服](plugins/freeswitch.md)、[企业知识库](modules/kbase.md)、[AI Agent](modules/ai.md)、[表单问卷](modules/form.md)、[工作流](modules/workflow.md)、[客户之声](modules/voc.md)、[音频客服](plugins/video.md)、[视频客服](plugins/video.md)、[微语会议](meet/intro.md)、[客户管理](modules/crm.md)、[客服培训](modules/training.md)、[营销管理](modules/marketing.md)、[舆情管理](modules/opinion.md)、[微语文档](office/intro.md)、[开放平台](modules/open.md)
+> [企业IM](modules/team.md)、[智能客服](modules/service.md)、[智能工单](modules/ticket.md)、[智能电话客服](plugins/freeswitch.md)、[企业知识库](modules/kbase.md)、[AI Agent](modules/ai.md)、[表单问卷](modules/form.md)、[工作流](modules/workflow.md)、[客户之声](modules/voc.md)、[音频客服](plugins/video.md)、[视频客服](plugins/video.md)、[微语会议](meet/intro.md)、[客户管理](modules/crm.md)、[客服培训](modules/training.md)、[营销管理](modules/marketing.md)、[舆情管理](modules/opinion.md)、[微语文档](office/intro.md)、[微语待办](todo/intro.md)、[微语看板](kanban/intro.md)、[微语网盘](disk/intro.md)、[微语助手](assistant/intro.md)、[开放平台](modules/open.md)
 
 <img src={nin1Image} alt="微语功能集成" />
 
@@ -269,7 +269,39 @@ import archFrontImage from '/img/arch/arch_front.png';
 - 内置AI助手：从零起草、润色全文、AI排版、批量修改，一句话完成
 - 兼容微软Office真实格式，编辑后的文件在Office中打开格式不乱
 
-### 14. [开放平台](modules/open.md)
+### 14. [微语待办-开发中...](todo/intro.md)
+
+🗓️ **日历与待办工作台**
+
+- 月/周/日日历与待办清单在同一页面，安排与执行不再分离
+- 待办支持状态、优先级、截止时间与负责人，跟进不断线
+- AI 助手可用自然语言创建日程、提取会话中的跟进事项并每日提醒
+
+### 15. [微语看板-开发中...](kanban/intro.md)
+
+📋 **可视化项目管理与缺陷跟踪**
+
+- 看板、列表等多种视图管理项目与任务，拖拽即可推进状态
+- 内置 Bug 跟踪：严重级别、生命周期、责任人与验证闭环
+- 与工单、会话、文档打通，客户问题可一键转为看板任务
+
+### 16. [微语网盘-开发中...](disk/intro.md)
+
+📁 **企业私有文件存储**
+
+- 文件夹、在线预览、共享链接与权限分级，替代公有云网盘
+- 支持本地磁盘、MinIO、RustFS 及 S3 兼容对象存储，数据不出内网
+- AI 助手可对文件做摘要、问答与内容检索
+
+### 17. [微语助手-开发中...](assistant/intro.md)
+
+🤖 **基于 DeepSeek Harness 的 AI 智能体工作台**
+
+- 一切皆插件：模型适配器、工具、技能乃至智能体循环本身都可替换、可扩展
+- 会话、文件、命令、子智能体、工作流、定时任务与审批，一个工作台全部覆盖
+- 通过插件打通微语：创建工单、查询数据、关联知识库，成为员工的通用助手
+
+### 18. [开放平台](modules/open.md)
 
 🔌 **企业级API开放平台**
 
@@ -277,7 +309,7 @@ import archFrontImage from '/img/arch/arch_front.png';
 - 支持与第三方系统无缝集成，实现数据互通
 - 多语言SDK支持，简化开发集成流程
 
-### 15. [客服培训-开发中...](modules/training.md)
+### 19. [客服培训-开发中...](modules/training.md)
 
 🎯 **客服培训与能力提升**
 
@@ -285,7 +317,7 @@ import archFrontImage from '/img/arch/arch_front.png';
 - AI陪练结合质检结果，针对薄弱环节定向提升
 - 参与率与考核数据可视化，管理更可控
 
-### 16. [营销管理-开发中...](modules/marketing.md)
+### 20. [营销管理-开发中...](modules/marketing.md)
 
 📣 **社交聚合营销增长平台**
 
@@ -293,7 +325,7 @@ import archFrontImage from '/img/arch/arch_front.png';
 - 自动化触达与分层运营，提升线索培育与转化效率
 - 通过营销看板复盘投放效果，持续优化增长策略
 
-### 17. [舆情管理-开发中...](modules/opinion.md)
+### 21. [舆情管理-开发中...](modules/opinion.md)
 
 📡 **全网舆情监测与应对平台**
 

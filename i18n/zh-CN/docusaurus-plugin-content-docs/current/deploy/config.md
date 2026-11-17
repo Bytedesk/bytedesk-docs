@@ -5,7 +5,7 @@ sidebar_position: 7
 
 # 微语服务器配置参数说明
 
-本文档详细说明微语服务器（基于Spring Boot 3.x开发）的配置参数及其用法。
+本文档详细说明微语服务器（基于Spring Boot 4.x开发）的配置参数及其用法。
 
 > 若需了解如何为配置项加密、解密或注入密钥，请参阅 [Jasypt 加密说明](./depend/jasypt)。
 
@@ -334,7 +334,7 @@ BYTEDESK_IP_MAXMIND_LOCALES: zh-CN,en
 
 | 参数名 | 说明 | 示例值 | Docker环境变量 |
 | :------- | :---------------------- | :------- | :------- |
-| `bytedesk.upload.type` | 上传类型 | `local` | `BYTEDESK_UPLOAD_TYPE: local` |
+| `bytedesk.storage.provider` | 存储类型：local / s3 | `local` | `BYTEDESK_STORAGE_PROVIDER: local` |
 | `bytedesk.upload.dir` | 上传目录（请首先在服务器创建文件夹，路径末尾不能添加'/'） | `/var/www/html/weiyuai/file` | `BYTEDESK_UPLOAD_DIR: /var/www/html/weiyuai/file` |
 | `bytedesk.upload.url` | 外部访问上传文件URL(需要将域名替换为自己域名) | `https://www.weiyuai.cn` | `BYTEDESK_UPLOAD_URL: https://www.weiyuai.cn` |
 

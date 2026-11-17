@@ -101,6 +101,12 @@ const config: Config = {
           showLastUpdateTime: true,
           // 显示最后更新者
           showLastUpdateAuthor: true,
+          // 博客列表每页文章数（分页大小）
+          postsPerPage: 20,
+          // 博客左侧栏“最近文章”显示数量，ALL 表示全部
+          blogSidebarCount: 'ALL',
+          // 左侧栏标题（默认 "Recent posts"）
+          // blogSidebarTitle: '全部博文',
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl: ({locale, blogPath}) => {
@@ -117,6 +123,7 @@ const config: Config = {
             "./src/css/navbar-dropdown-fix.css",
             "./src/css/simple-dropdown-fix.css",
             "./src/css/ultimate-dropdown-fix.css",
+            "./src/css/docs-section-tabs.css",
           ],
         },
       } satisfies Preset.Options,
@@ -372,6 +379,10 @@ const config: Config = {
             {
               label: "AI Agent Demo",
               href: "https://www.weiyuai.cn/demos/",
+            },
+            {
+              label: "OpenBudy",
+              href: "https://www.weiyuai.cn/openbudy/",
             },
             {
               label: "Forum",

@@ -20,7 +20,9 @@ sidebar_position: 27
 3. 即可获取试用版 license
 4. 找到 **激活秘钥**，复制粘贴到配置文件中即可。
 
-![获取License](/img/faq/faq_13_get_license.png)
+![创建License](/img/license/license-create.png)
+
+![复制License](/img/license/license-copy.png)
 
 ### 配置 licenseKey
 

@@ -171,6 +171,22 @@
     "message": "微语文档",
     "description": "The label for category Weiyu Docs in sidebar tutorialSidebar"
   },
+  "sidebar.tutorialSidebar.category.Weiyu Todo": {
+    "message": "微语待办",
+    "description": "The label for category Weiyu Todo in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Weiyu Kanban": {
+    "message": "微语看板",
+    "description": "The label for category Weiyu Kanban in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Weiyu Drive": {
+    "message": "微语网盘",
+    "description": "The label for category Weiyu Drive in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Weiyu Assistant": {
+    "message": "微语助手",
+    "description": "The label for category Weiyu Assistant in sidebar tutorialSidebar"
+  },
   "sidebar.tutorialSidebar.doc.Member": {
     "message": "成员",
     "description": "The label for document Member in sidebar tutorialSidebar"

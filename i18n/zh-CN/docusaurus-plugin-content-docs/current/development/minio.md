@@ -5,6 +5,10 @@ sidebar_position: 83
 
 # 对象存储（MinIO）
 
+:::info RustFS 替代方案
+MinIO 仓库已归档并转向闭源/AGPL。微语已支持 [RustFS](https://github.com/rustfs/rustfs)（Apache 2.0、S3 全兼容、同端口布局），新部署推荐使用，参见 [RustFS 对象存储](./rustfs.md)。本页 MinIO 配置方式继续有效。
+:::
+
 对象存储功能让微语把聊天中的**图片、语音、视频、文件**等上传内容保存到专门的存储服务（[MinIO](https://github.com/minio/minio)）中，而不是应用服务器的本地磁盘。对使用者来说操作完全一样——照常发送图片和文件即可，只是文件最终存放的位置不同。
 
 ## 功能介绍
@@ -24,7 +28,7 @@ sidebar_position: 83
 | --- | --- |
 | Docker 环境 | 服务器已安装 Docker |
 | MinIO 服务 | 已通过启动脚本拉起（见下文第一步） |
-| 应用开关 | `bytedesk.minio.enabled=true` |
+| 应用开关 | `bytedesk.storage.provider=s3` |
 
 ## 如何开启（管理员操作）
 
@@ -50,40 +54,47 @@ cd deploy/docker
 
 **Docker 部署**：编辑 `deploy/docker/.env`，添加：
 
-```bash
-BYTEDESK_MINIO_ENABLED=true
-# 应用容器与 MinIO 在同一 docker 网络时，地址默认 http://bytedesk-minio:9000，无需修改
-# 访问密钥自动使用 .env 中的 MINIO_ROOT_USER / MINIO_ROOT_PASSWORD，无需单独配置
+```dotenv
+BYTEDESK_STORAGE_PROVIDER=s3
+BYTEDESK_STORAGE_ENDPOINT=https://storage.example.com
+BYTEDESK_STORAGE_ACCESS_KEY=REPLACE_WITH_ACCESS
+BYTEDESK_STORAGE_SECRET_KEY=REPLACE_WITH_STRONG_SECRET
+BYTEDESK_STORAGE_BUCKET_NAME=bytedesk
 ```
 
-**源码本地运行**：编辑 `starter/src/main/resources/properties/local/minio.properties`：
+**源码本地运行**：编辑 `starter/src/main/resources/properties/local/upload.properties`：
 
 ```properties
-bytedesk.minio.enabled=true
-# endpoint 默认 http://127.0.0.1:19000（宿主机端口），无需修改
-# access-key / secret-key 需与 .env 中 MINIO_ROOT_USER / MINIO_ROOT_PASSWORD 一致，
-# 默认已配置好匹配默认账号的密钥，仅需将 enabled 改为 true
+bytedesk.storage.provider=s3
+bytedesk.storage.endpoint=https://storage.example.com
+bytedesk.storage.access-key=REPLACE_WITH_ACCESS
+bytedesk.storage.secret-key=REPLACE_WITH_STRONG_SECRET
+bytedesk.storage.bucket-name=bytedesk
 ```
 
 ### 第三步：重启微语
 
 重新执行启动命令（或重建应用容器）使配置生效。启动日志出现「MinIO 初始化完成，存储桶: bytedesk，策略: 公开读取」即为开启成功。
 
+`REPLACE_WITH_ACCESS` 和 `REPLACE_WITH_STRONG_SECRET` 是占位符：请替换为 MinIO 账号的访问密钥和私有密钥，
+即 `.env` 中 `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD` 的值（测试默认 `minioadmin` / `minioadmin123`，生产环境必须更换）。
+应用侧密钥必须与服务侧完全一致，不会自动继承。完整占位符说明参见[上传与存储配置](./fileupload.md)。
+
 ## 配置参数说明
 
-以下参数均可在配置文件 `minio.properties`（或对应环境变量）中调整：
+以下参数均可在配置文件 `upload.properties`（或对应环境变量）中调整：
 
 | 参数 | 说明 | 默认值 |
 | --- | --- | --- |
-| `bytedesk.minio.enabled` | 是否启用 MinIO 存储，关闭时回退本地磁盘 | `false` |
-| `bytedesk.minio.endpoint` | MinIO 服务地址 | 见上文两种部署方式 |
-| `bytedesk.minio.access-key` | 访问密钥（与 `MINIO_ROOT_USER` 一致） | 部署环境相关 |
-| `bytedesk.minio.secret-key` | 私有密钥（与 `MINIO_ROOT_PASSWORD` 一致） | 部署环境相关 |
-| `bytedesk.minio.bucket-name` | 存储桶名称，启动时自动创建 | `bytedesk` |
-| `bytedesk.minio.region` | 区域标识 | `us-east-1` |
-| `bytedesk.minio.secure` | 是否使用 HTTPS 访问 MinIO | `false` |
+| `bytedesk.storage.provider` | 存储类型：local 或 s3 | `local` |
+| `bytedesk.storage.endpoint` | MinIO S3 API 地址 | `http://127.0.0.1:19000` |
+| `bytedesk.storage.access-key` | 访问密钥（与 MinIO 账号一致） | 留空，须显式配置 |
+| `bytedesk.storage.secret-key` | 私有密钥（与 MinIO 账号一致） | 留空，须显式配置 |
+| `bytedesk.storage.bucket-name` | 存储桶名称，启动时自动创建 | `bytedesk` |
+| `bytedesk.storage.region` | 区域标识 | `us-east-1` |
+| `bytedesk.storage.secure` | 是否使用 HTTPS 访问 MinIO | `false` |
 
-> 生产环境建议修改 `.env` 中的 `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD`，避免使用默认值；Docker 部署下微语侧密钥会自动跟随，无需额外操作。
+> 应用访问密钥须显式设置并与 MinIO 账号一致；默认留空，不会自动跟随服务端凭据。将占位地址替换为应用与浏览器均可访问的 S3 API 地址，参见[上传与存储配置](./fileupload.md)。
 
 ## 验证是否生效
 

@@ -21,8 +21,8 @@ The call center module is delivered as an add-on to the intelligent customer ser
 
 | Bundle | Seats | Concurrent Calls | Annual Subscription | Notes |
 | --- | --- | --- | --- | --- |
-| Cloud Starter | 10 | 5 | ¥18,800 / year | Shared SBC cluster, includes 500 recording hours |
-| Private Enterprise | 30 | 15 | ¥36,800 / year | Dedicated tenant, supports hybrid cloud recordings |
+| Cloud Starter | 10 | 5 | ¥18,870 / year | Shared SBC cluster, includes 500 recording hours |
+| Private Enterprise | 30 | 15 | ¥36,870 / year | Dedicated tenant, supports hybrid cloud recordings |
 | Private Perpetual | 30 | 15 | ¥58,000 one-time + ¥8,700 / year maintenance | Best when voice volume is stable and CAPEX is preferred |
 | Source Code Pack | 30 | 15 | ¥86,000 one-time | Provides React + Java source code for deep customization |
 
@@ -32,10 +32,10 @@ The call center module is delivered as an add-on to the intelligent customer ser
 
 | Feature | Add-on Price | Remarks |
 | --- | --- | --- |
-| Workforce management connector | ¥6,800 / year | Supports connection to third-party WFM tools |
+| Workforce management connector | ¥6,870 / year | Supports connection to third-party WFM tools |
 | Intelligent IVR + ASR/TTS | ¥12,000 / year | Includes 1 million characters of speech resources |
-| Outbound predictive dialer | ¥9,800 / year | Requires ≥10 concurrent channels |
-| Compliance recording vault | ¥4,800 / year | 2 TB encrypted storage, extendable on demand |
+| Outbound predictive dialer | ¥9,870 / year | Requires ≥10 concurrent channels |
+| Compliance recording vault | ¥4,870 / year | 2 TB encrypted storage, extendable on demand |
 
 ## Deployment and Support
 

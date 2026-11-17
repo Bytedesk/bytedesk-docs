@@ -33,3 +33,7 @@ For documentation, please visit:
 - [Video Conference Module Pricing](./price/meet.md)
 - [Remote Assistance Module Pricing](./price/remote-assistance.md)
 - [Weiyu Docs Module Pricing](./price/office.md)
+- [Weiyu Todo Module Pricing](./price/todo.md)
+- [Weiyu Kanban Module Pricing](./price/kanban.md)
+- [Weiyu Drive Module Pricing](./price/disk.md)
+- [Weiyu Assistant Module Pricing](./price/assistant.md)

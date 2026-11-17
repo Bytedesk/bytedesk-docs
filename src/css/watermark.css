@@ -56,6 +56,15 @@
   z-index: 1;
 }
 
+/* 作者头像（如博客文章作者）不显示水印 */
+.avatar .watermarked-image::after,
+.avatar .watermarked-image::before,
+.avatar + .watermarked-image::after,
+.watermarked-image.avatar__photo::after,
+.watermarked-image.avatar__photo::before {
+  display: none;
+}
+
 /* 对于暗色模式的水印调整 */
 [data-theme='dark'] .watermarked-image::after {
   background-color: rgba(30, 30, 30, 0.6);

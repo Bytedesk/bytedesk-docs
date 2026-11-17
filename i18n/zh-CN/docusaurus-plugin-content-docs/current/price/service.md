@@ -9,14 +9,14 @@ sidebar_position: 1
 
 | 模块 | 价格 | 说明 |
 | --- | --- | --- |
-| 管理后台源码 | ¥59,800 | 前端/React [演示](https://www.weiyuai.cn/admin/) |
-| 客服工作台源码 | ¥59,800 | 前端/React，支持Web和PC端 [演示](https://www.weiyuai.cn/agent/) |
-| 知识库帮助中心编辑源码 | ¥29,800 | 前端/React [演示](https://www.weiyuai.cn/notebase/) |
-| 工单流程/工作流/表单低代码源码 | ¥29,800 | 前端/React [演示](https://www.weiyuai.cn/workflow/) |
-| 手机App客服端源码 | ¥59,800 | App/Flutter，安卓/iOS/Web/Mac/Windows [下载](https://www.weiyuai.cn/pages/download.html) |
-| Uniapp客服端源码 | ¥59,800 | Uniapp/Vue，支持[微信小程序](https://www.weiyuai.cn/assets/qr/qr_miniapp.jpg)、App、[H5客服端](https://weiyuai.cn/agenth5/)等 [演示](https://www.weiyuai.cn/pages/download.html) |
-| 访客端H5聊天源码 | ¥49,800 | 前端/React，含在线客服&访客工单&智能客服聊天对话 [演示](https://www.weiyuai.cn/reactdemo/) |
-| 服务器高级功能源码 | ¥59,800 | 后端/Java，[高级功能](#高级功能) |
+| 管理后台源码 | ¥59,870 | 前端/TypeScript(React) [演示](https://www.weiyuai.cn/admin/) |
+| 客服工作台源码 | ¥59,870 | 前端/TypeScript(React)，支持Web和PC端 [演示](https://www.weiyuai.cn/agent/) |
+| 知识库帮助中心编辑源码 | ¥29,870 | 前端/TypeScript(React) [演示](https://www.weiyuai.cn/notebase/) |
+| 工单流程/工作流/表单低代码源码 | ¥29,870 | 前端/TypeScript(React) [演示](https://www.weiyuai.cn/workflow/) |
+| 手机App客服端源码 | ¥59,870 | App/Flutter，安卓/iOS [下载](https://www.weiyuai.cn/pages/download.html) |
+| Uniapp客服端源码 | ¥59,870 | Uniapp/Vue，支持[微信小程序](https://www.weiyuai.cn/assets/qr/qr_miniapp.jpg)、App、[H5客服端](https://weiyuai.cn/agenth5/)等 [演示](https://www.weiyuai.cn/pages/download.html) |
+| 访客端H5聊天源码 | ¥49,870 | 前端/TypeScript(React)，含在线客服&访客工单&智能客服聊天对话 [演示](https://www.weiyuai.cn/reactdemo/) |
+| 服务器高级功能源码 | ¥59,870 | 后端/Java，[高级功能](#高级功能) |
 
 ## 功能对比表
 
@@ -129,6 +129,6 @@ sidebar_position: 1
 
 | 模块 | 价格 | 说明 |
 | --- | --- | --- |
-| 数据大屏模块源码 | ¥29,800 | 前端/React，开发中 |
-| 培训考试模块源码 | ¥29,800 | 前端/React，开发中 |
-| 数字人客服模块源码 | ¥59,800 | 前端/React，开发中，[说明](../digital-human-service/intro.md) |
+| 数据大屏模块源码 | ¥29,870 | 前端/TypeScript(React)，开发中 |
+| 培训考试模块源码 | ¥29,870 | 前端/TypeScript(React)，开发中 |
+| 数字人客服模块源码 | ¥59,870 | 前端/TypeScript(React)，开发中，[说明](../digital-human-service/intro.md) |

@@ -92,6 +92,8 @@ docker logs ollama-bytedesk
 docker logs bytedesk
 # 实时查看日志并跟踪最新输出
 docker logs -f bytedesk
+# 查看启动log
+docker logs -f bytedesk -n 100
 # 显示最近50行日志
 docker logs --tail 50 bytedesk
 # 查看容器内运行的进程

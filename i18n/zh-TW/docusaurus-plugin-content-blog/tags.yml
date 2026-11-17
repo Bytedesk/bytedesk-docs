@@ -187,3 +187,678 @@ Janus:
   label: 知識庫
   permalink: /kbase
   description: 微語知識庫與資料來源匯入
+
+Laya:
+  label: Laya
+  permalink: /laya
+  description: Laya 開源決策模型（意圖辨識與路由）
+
+AI產品經理:
+  label: AI產品經理
+  permalink: /ai-product-manager
+  description: AI 產品經理的思考、方法與實戰分享
+
+RAG:
+  label: RAG
+  permalink: /rag
+  description: 檢索增強生成（Retrieval-Augmented Generation）
+
+多輪對話:
+  label: 多輪對話
+  permalink: /multi-turn-dialogue
+  description: 多輪對話、上下文記憶與任務狀態管理
+
+A/B測試:
+  label: A/B測試
+  permalink: /a-b-testing
+  description: A/B測試：技術、產品與實踐要點
+
+AI Agent:
+  label: AI Agent
+  permalink: /ai-agent
+  description: AI Agent：技術、產品與實踐要點
+
+API設計:
+  label: API設計
+  permalink: /api-design
+  description: API設計：技術、產品與實踐要點
+
+Agent 架構:
+  label: Agent 架構
+  permalink: /agent-architecture
+  description: Agent 架構：技術、產品與實踐要點
+
+Badcase:
+  label: Badcase
+  permalink: /badcase
+  description: Badcase：技術、產品與實踐要點
+
+FCR:
+  label: FCR
+  permalink: /fcr
+  description: FCR：技術、產品與實踐要點
+
+Fallback:
+  label: Fallback
+  permalink: /fallback
+  description: Fallback：技術、產品與實踐要點
+
+Function Calling:
+  label: Function Calling
+  permalink: /function-calling
+  description: Function Calling：技術、產品與實踐要點
+
+GDPR合規:
+  label: GDPR合規
+  permalink: /gdpr-compliance
+  description: GDPR合規：技術、產品與實踐要點
+
+IM架構:
+  label: IM架構
+  permalink: /im-architecture
+  description: IM架構：技術、產品與實踐要點
+
+LLM評測:
+  label: LLM評測
+  permalink: /llm-evaluation
+  description: LLM評測：技術、產品與實踐要點
+
+MVP:
+  label: MVP
+  permalink: /mvp
+  description: MVP：技術、產品與實踐要點
+
+NLU:
+  label: NLU
+  permalink: /nlu
+  description: NLU：技術、產品與實踐要點
+
+Prompt Injection:
+  label: Prompt Injection
+  permalink: /prompt-injection
+  description: Prompt Injection：技術、產品與實踐要點
+
+Prompt 工程:
+  label: Prompt 工程
+  permalink: /prompt-engineering
+  description: Prompt 工程：技術、產品與實踐要點
+
+ROI:
+  label: ROI
+  permalink: /roi
+  description: ROI：技術、產品與實踐要點
+
+ROI評估:
+  label: ROI評估
+  permalink: /roi-evaluation
+  description: ROI評估：技術、產品與實踐要點
+
+上下文工程:
+  label: 上下文工程
+  permalink: /context-engineering
+  description: 上下文工程：技術、產品與實踐要點
+
+上下文記憶:
+  label: 上下文記憶
+  permalink: /context-memory
+  description: 上下文記憶：技術、產品與實踐要點
+
+主動服務:
+  label: 主動服務
+  permalink: /proactive-service
+  description: 主動服務：技術、產品與實踐要點
+
+交易安全:
+  label: 交易安全
+  permalink: /transaction-safety
+  description: 交易安全：技術、產品與實踐要點
+
+人機協作:
+  label: 人機協作
+  permalink: /human-ai-collaboration
+  description: 人機協作：技術、產品與實踐要點
+
+任務分發:
+  label: 任務分發
+  permalink: /task-distribution
+  description: 任務分發：技術、產品與實踐要點
+
+任務編排:
+  label: 任務編排
+  permalink: /task-orchestration
+  description: 任務編排：技術、產品與實踐要點
+
+優化閉環:
+  label: 優化閉環
+  permalink: /optimization-loop
+  description: 優化閉環：技術、產品與實踐要點
+
+北極星指標:
+  label: 北極星指標
+  permalink: /north-star-metric
+  description: 北極星指標：技術、產品與實踐要點
+
+可觀測性:
+  label: 可觀測性
+  permalink: /observability
+  description: 可觀測性：技術、產品與實踐要點
+
+可靠性設計:
+  label: 可靠性設計
+  permalink: /reliability-design
+  description: 可靠性設計：技術、產品與實踐要點
+
+品質保障:
+  label: 品質保障
+  permalink: /quality-assurance
+  description: 品質保障：技術、產品與實踐要點
+
+品質評估:
+  label: 品質評估
+  permalink: /quality-evaluation
+  description: 品質評估：技術、產品與實踐要點
+
+售後:
+  label: 售後
+  permalink: /after-sales
+  description: 售後：技術、產品與實踐要點
+
+國際化:
+  label: 國際化
+  permalink: /internationalization
+  description: 國際化：技術、產品與實踐要點
+
+圖像識別:
+  label: 圖像識別
+  permalink: /image-recognition
+  description: 圖像識別：技術、產品與實踐要點
+
+多意圖:
+  label: 多意圖
+  permalink: /multi-intent
+  description: 多意圖：技術、產品與實踐要點
+
+多模態:
+  label: 多模態
+  permalink: /multimodal
+  description: 多模態：技術、產品與實踐要點
+
+多語言:
+  label: 多語言
+  permalink: /multilingual
+  description: 多語言：技術、產品與實踐要點
+
+大促保障:
+  label: 大促保障
+  permalink: /peak-protection
+  description: 大促保障：技術、產品與實踐要點
+
+大小模型:
+  label: 大小模型
+  permalink: /small-large-model-collaboration
+  description: 大小模型：技術、產品與實踐要點
+
+安全:
+  label: 安全
+  permalink: /security
+  description: 安全：技術、產品與實踐要點
+
+實驗設計:
+  label: 實驗設計
+  permalink: /experiment-design
+  description: 實驗設計：技術、產品與實踐要點
+
+對話狀態管理:
+  label: 對話狀態管理
+  permalink: /dialogue-state-management
+  description: 對話狀態管理：技術、產品與實踐要點
+
+工作台設計:
+  label: 工作台設計
+  permalink: /workbench-design
+  description: 工作台設計：技術、產品與實踐要點
+
+工作流:
+  label: 工作流
+  permalink: /workflow
+  description: 工作流：技術、產品與實踐要點
+
+工具呼叫:
+  label: 工具呼叫
+  permalink: /tool-calling
+  description: 工具呼叫：技術、產品與實踐要點
+
+平台化:
+  label: 平台化
+  permalink: /platform-design
+  description: 平台化：技術、產品與實踐要點
+
+幻覺:
+  label: 幻覺
+  permalink: /hallucination
+  description: 幻覺：技術、產品與實踐要點
+
+情緒識別:
+  label: 情緒識別
+  permalink: /emotion-recognition
+  description: 情緒識別：技術、產品與實踐要點
+
+意圖識別:
+  label: 意圖識別
+  permalink: /intent-recognition
+  description: 意圖識別：技術、產品與實踐要點
+
+成本優化:
+  label: 成本優化
+  permalink: /cost-optimization
+  description: 成本優化：技術、產品與實踐要點
+
+指標歸因:
+  label: 指標歸因
+  permalink: /metrics-attribution
+  description: 指標歸因：技術、產品與實踐要點
+
+指標體系:
+  label: 指標體系
+  permalink: /metrics-system
+  description: 指標體系：技術、產品與實踐要點
+
+故障響應:
+  label: 故障響應
+  permalink: /incident-response
+  description: 故障響應：技術、產品與實踐要點
+
+數字人:
+  label: 數字人
+  permalink: /digital-human
+  description: 數字人：技術、產品與實踐要點
+
+日誌追蹤:
+  label: 日誌追蹤
+  permalink: /log-tracing
+  description: 日誌追蹤：技術、產品與實踐要點
+
+智能客服:
+  label: 智能客服
+  permalink: /ai-customer-service
+  description: 智能客服：技術、產品與實踐要點
+
+會話交接:
+  label: 會話交接
+  permalink: /conversation-handover
+  description: 會話交接：技術、產品與實踐要點
+
+服務質量:
+  label: 服務質量
+  permalink: /service-quality
+  description: 服務質量：技術、產品與實踐要點
+
+服務降級:
+  label: 服務降級
+  permalink: /service-degradation
+  description: 服務降級：技術、產品與實踐要點
+
+本地化:
+  label: 本地化
+  permalink: /localization
+  description: 本地化：技術、產品與實踐要點
+
+案例復盤:
+  label: 案例復盤
+  permalink: /case-study
+  description: 案例復盤：技術、產品與實踐要點
+
+模型評測:
+  label: 模型評測
+  permalink: /model-evaluation
+  description: 模型評測：技術、產品與實踐要點
+
+檢索增強:
+  label: 檢索增強
+  permalink: /retrieval-augmented-generation
+  description: 檢索增強：技術、產品與實踐要點
+
+權限隔離:
+  label: 權限隔離
+  permalink: /permission-isolation
+  description: 權限隔離：技術、產品與實踐要點
+
+歸因分析:
+  label: 歸因分析
+  permalink: /root-cause-analysis
+  description: 歸因分析：技術、產品與實踐要點
+
+灰度發布:
+  label: 灰度發布
+  permalink: /gradual-rollout
+  description: 灰度發布：技術、產品與實踐要點
+
+版本管理:
+  label: 版本管理
+  permalink: /version-control
+  description: 版本管理：技術、產品與實踐要點
+
+狀態管理:
+  label: 狀態管理
+  permalink: /state-management
+  description: 狀態管理：技術、產品與實踐要點
+
+產品優先級:
+  label: 產品優先級
+  permalink: /product-prioritization
+  description: 產品優先級：技術、產品與實踐要點
+
+產品分析:
+  label: 產品分析
+  permalink: /product-analytics
+  description: 產品分析：技術、產品與實踐要點
+
+產品架構:
+  label: 產品架構
+  permalink: /product-architecture
+  description: 產品架構：技術、產品與實踐要點
+
+產品決策:
+  label: 產品決策
+  permalink: /product-decision
+  description: 產品決策：技術、產品與實踐要點
+
+產品願景:
+  label: 產品願景
+  permalink: /product-vision
+  description: 產品願景：技術、產品與實踐要點
+
+用戶求助鏈路:
+  label: 用戶求助鏈路
+  permalink: /service-journey
+  description: 用戶求助鏈路：技術、產品與實踐要點
+
+用戶觸達:
+  label: 用戶觸達
+  permalink: /user-outreach
+  description: 用戶觸達：技術、產品與實踐要點
+
+用戶體驗:
+  label: 用戶體驗
+  permalink: /user-experience
+  description: 用戶體驗：技術、產品與實踐要點
+
+監控告警:
+  label: 監控告警
+  permalink: /monitoring-and-alerting
+  description: 監控告警：技術、產品與實踐要點
+
+知識庫治理:
+  label: 知識庫治理
+  permalink: /knowledge-base-governance
+  description: 知識庫治理：技術、產品與實踐要點
+
+知識治理:
+  label: 知識治理
+  permalink: /knowledge-governance
+  description: 知識治理：技術、產品與實踐要點
+
+競品分析:
+  label: 競品分析
+  permalink: /competitor-analysis
+  description: 競品分析：技術、產品與實踐要點
+
+系統優化:
+  label: 系統優化
+  permalink: /system-optimization
+  description: 系統優化：技術、產品與實踐要點
+
+系統可靠性:
+  label: 系統可靠性
+  permalink: /system-reliability
+  description: 系統可靠性：技術、產品與實踐要點
+
+系統安全:
+  label: 系統安全
+  permalink: /system-security
+  description: 系統安全：技術、產品與實踐要點
+
+系統整合:
+  label: 系統整合
+  permalink: /system-integration
+  description: 系統整合：技術、產品與實踐要點
+
+系統架構:
+  label: 系統架構
+  permalink: /system-architecture
+  description: 系統架構：技術、產品與實踐要點
+
+系統穩定性:
+  label: 系統穩定性
+  permalink: /system-stability
+  description: 系統穩定性：技術、產品與實踐要點
+
+系統設計:
+  label: 系統設計
+  permalink: /system-design
+  description: 系統設計：技術、產品與實踐要點
+
+規則引擎:
+  label: 規則引擎
+  permalink: /rule-engine
+  description: 規則引擎：技術、產品與實踐要點
+
+解決率:
+  label: 解決率
+  permalink: /resolution-rate
+  description: 解決率：技術、產品與實踐要點
+
+訊息觸達:
+  label: 訊息觸達
+  permalink: /message-outreach
+  description: 訊息觸達：技術、產品與實踐要點
+
+評測體系:
+  label: 評測體系
+  permalink: /evaluation-system
+  description: 評測體系：技術、產品與實踐要點
+
+語音互動:
+  label: 語音互動
+  permalink: /voice-interaction
+  description: 語音互動：技術、產品與實踐要點
+
+護城河:
+  label: 護城河
+  permalink: /moat
+  description: 護城河：技術、產品與實踐要點
+
+資損防控:
+  label: 資損防控
+  permalink: /loss-prevention
+  description: 資損防控：技術、產品與實踐要點
+
+資料一致性:
+  label: 資料一致性
+  permalink: /data-consistency
+  description: 資料一致性：技術、產品與實踐要點
+
+資料分析:
+  label: 資料分析
+  permalink: /data-analysis
+  description: 資料分析：技術、產品與實踐要點
+
+資料安全:
+  label: 資料安全
+  permalink: /data-security
+  description: 資料安全：技術、產品與實踐要點
+
+資料指標:
+  label: 資料指標
+  permalink: /metrics
+  description: 資料指標：技術、產品與實踐要點
+
+資料指標體系:
+  label: 資料指標體系
+  permalink: /data-metrics-system
+  description: 資料指標體系：技術、產品與實踐要點
+
+資料排查:
+  label: 資料排查
+  permalink: /data-diagnosis
+  description: 資料排查：技術、產品與實踐要點
+
+資料歸因:
+  label: 資料歸因
+  permalink: /data-attribution
+  description: 資料歸因：技術、產品與實踐要點
+
+資料閉環:
+  label: 資料閉環
+  permalink: /data-loop
+  description: 資料閉環：技術、產品與實踐要點
+
+資料集:
+  label: 資料集
+  permalink: /dataset
+  description: 資料集：技術、產品與實踐要點
+
+質檢:
+  label: 質檢
+  permalink: /quality-inspection
+  description: 質檢：技術、產品與實踐要點
+
+跨境電商:
+  label: 跨境電商
+  permalink: /cross-border-e-commerce
+  description: 跨境電商：技術、產品與實踐要點
+
+路由策略:
+  label: 路由策略
+  permalink: /routing-strategy
+  description: 路由策略：技術、產品與實踐要點
+
+轉人工:
+  label: 轉人工
+  permalink: /human-handoff
+  description: 轉人工：技術、產品與實踐要點
+
+運營分析:
+  label: 運營分析
+  permalink: /operations-analytics
+  description: 運營分析：技術、產品與實踐要點
+
+降級預案:
+  label: 降級預案
+  permalink: /degradation-playbook
+  description: 降級預案：技術、產品與實踐要點
+
+隱私保護:
+  label: 隱私保護
+  permalink: /privacy-protection
+  description: 隱私保護：技術、產品與實踐要點
+
+需求優先級:
+  label: 需求優先級
+  permalink: /prioritization
+  description: 需求優先級：技術、產品與實踐要點
+
+面試:
+  label: 面試
+  permalink: /interview
+  description: 面試：技術、產品與實踐要點
+
+風險防控:
+  label: 風險防控
+  permalink: /risk-control
+  description: 風險防控：技術、產品與實踐要點
+
+高併發:
+  label: 高併發
+  permalink: /high-concurrency
+  description: 高併發：技術、產品與實踐要點
+
+經驗分享:
+  label: 經驗分享
+  permalink: /experience-sharing
+  description: 經驗分享：技術、產品與實踐要點
+
+遊戲客服:
+  label: 遊戲客服
+  permalink: /gaming-customer-service
+  description: 遊戲客服：技術、產品與實踐要點
+
+物流客服:
+  label: 物流客服
+  permalink: /logistics-customer-service
+  description: 物流客服：技術、產品與實踐要點
+
+SOP 結構化:
+  label: SOP 結構化
+  permalink: /sop-structuring
+  description: SOP 結構化：技術、產品與實踐要點
+
+Skill 能力體系:
+  label: Skill 能力體系
+  permalink: /skill-capability-system
+  description: Skill 能力體系：技術、產品與實踐要點
+
+介面契約:
+  label: 介面契約
+  permalink: /api-contracts
+  description: 介面契約：技術、產品與實踐要點
+
+知識工程:
+  label: 知識工程
+  permalink: /knowledge-engineering
+  description: 知識工程：技術、產品與實踐要點
+
+會話記憶:
+  label: 會話記憶
+  permalink: /conversation-memory
+  description: 會話記憶：技術、產品與實踐要點
+
+失敗歸因:
+  label: 失敗歸因
+  permalink: /failure-attribution
+  description: 失敗歸因：技術、產品與實踐要點
+
+持續迭代:
+  label: 持續迭代
+  permalink: /continuous-iteration
+  description: 持續迭代：技術、產品與實踐要點
+
+離線評測:
+  label: 離線評測
+  permalink: /offline-evaluation
+  description: 離線評測：技術、產品與實踐要點
+
+測試集設計:
+  label: 測試集設計
+  permalink: /test-set-design
+  description: 測試集設計：技術、產品與實踐要點
+
+ROI 分析:
+  label: ROI 分析
+  permalink: /roi-analysis
+  description: ROI 分析：技術、產品與實踐要點
+
+灰度發佈:
+  label: 灰度發佈
+  permalink: /staged-rollout
+  description: 灰度發佈：技術、產品與實踐要點
+
+規模化:
+  label: 規模化
+  permalink: /scaling
+  description: 規模化：技術、產品與實踐要點
+
+分散式交易:
+  label: 分散式交易
+  permalink: /distributed-transactions
+  description: 分散式交易：技術、產品與實踐要點
+
+風控設計:
+  label: 風控設計
+  permalink: /risk-control-design
+  description: 風控設計：技術、產品與實踐要點
+
+容錯設計:
+  label: 容錯設計
+  permalink: /fault-tolerance-design
+  description: 容錯設計：技術、產品與實踐要點

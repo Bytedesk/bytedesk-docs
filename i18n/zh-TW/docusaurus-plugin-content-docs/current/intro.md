@@ -10,7 +10,7 @@ import nin1Image from '/img/nin1.png';
 
 **微語**是基於AI全新打造的一款開源企業級[多租戶](./development/saas.md)團隊智能協作平台，提供雲聯絡中心/客服中心/服務行銷一體化平台，能夠顯著提高內部員工和外部客戶溝通效率：
 
-> [企業IM](modules/team.md)、[智能客服](modules/service.md)、[智能工單](modules/ticket.md)、[智能電話客服](plugins/freeswitch.md)、[企業知識庫](modules/kbase.md)、[AI Agent](modules/ai.md)、[表單問卷](modules/form.md)、[工作流](modules/workflow.md)、[客戶之聲](modules/voc.md)、[音頻客服](plugins/video.md)、[視訊客服](plugins/video.md)、[視訊會議](meet/intro.md)、[客戶管理](modules/crm.md)、[客服培訓](modules/training.md)、[行銷管理](modules/marketing.md)、[輿情管理](modules/opinion.md)、[微語文件](office/intro.md)、[開放平台](modules/open.md)
+> [企業IM](modules/team.md)、[智能客服](modules/service.md)、[智能工單](modules/ticket.md)、[智能電話客服](plugins/freeswitch.md)、[企業知識庫](modules/kbase.md)、[AI Agent](modules/ai.md)、[表單問卷](modules/form.md)、[工作流](modules/workflow.md)、[客戶之聲](modules/voc.md)、[音頻客服](plugins/video.md)、[視訊客服](plugins/video.md)、[視訊會議](meet/intro.md)、[客戶管理](modules/crm.md)、[客服培訓](modules/training.md)、[行銷管理](modules/marketing.md)、[輿情管理](modules/opinion.md)、[微語文件](office/intro.md)、[微語待辦](todo/intro.md)、[微語看板](kanban/intro.md)、[微語網盤](disk/intro.md)、[微語助手](assistant/intro.md)、[開放平台](modules/open.md)
 
 <img src={nin1Image} alt="微語功能整合" />
 
@@ -288,7 +288,39 @@ import archFrontImage from '/img/arch/arch_front.png';
 - 內建AI助理：從零起草、潤飾全文、AI排版、批次修改，一句話完成
 - 相容微軟Office真實格式，編輯後的檔案在Office中開啟格式不亂
 
-### 17. [開放平台](modules/open.md)
+### 17. [微語待辦-開發中...](todo/intro.md)
+
+🗓️ **行事曆與待辦工作台**
+
+- 月/週/日行事曆與待辦清單在同一頁面，安排與執行不再分離
+- 待辦支援狀態、優先級、截止時間與負責人，跟進不斷線
+- AI 助理可用自然語言建立行程、擷取會話中的跟進事項並每日提醒
+
+### 18. [微語看板-開發中...](kanban/intro.md)
+
+📋 **視覺化專案管理與缺陷追蹤**
+
+- 看板、清單等多種檢視管理專案與任務，拖曳即可推進狀態
+- 內建 Bug 追蹤：嚴重程度、生命週期、責任人與驗證閉環
+- 與工單、會話、文件打通，客戶問題可一鍵轉為看板任務
+
+### 19. [微語網盤-開發中...](disk/intro.md)
+
+📁 **企業私有檔案儲存**
+
+- 資料夾、線上預覽、分享連結與權限分級，替代公有雲網盤
+- 支援本機磁碟、MinIO、RustFS 及 S3 相容物件儲存，資料不出內網
+- AI 助理可對檔案做摘要、問答與內容檢索
+
+### 20. [微語助手-開發中...](assistant/intro.md)
+
+🤖 **基於 DeepSeek Harness 的 AI 智慧體工作台**
+
+- 一切皆插件：模型配接器、工具、技能乃至智慧體循環本身都可替換、可擴充
+- 會話、檔案、命令、子智慧體、工作流、排程任務與審批，一個工作台全部覆蓋
+- 透過插件打通微語：建立工單、查詢資料、關聯知識庫，成為員工的通用助理
+
+### 21. [開放平台](modules/open.md)
 
 <!-- ## 下載
 

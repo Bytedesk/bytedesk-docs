@@ -341,3 +341,7 @@ BYTEDESK_LICENSE_KEY: <KEY>
 ```
 
 更多詳情參考 [licenseKey配置](./development/license.md)
+
+## 如何升級
+
+參考 [升級文檔](./change_log.md)

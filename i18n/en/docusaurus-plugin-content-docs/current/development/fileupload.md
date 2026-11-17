@@ -1,115 +1,154 @@
 ---
-sidebar_label: File Upload
+sidebar_label: Upload and Storage
 sidebar_position: 32
 ---
 
-# File Upload
+# File Upload and Storage Configuration
 
-The Weiyu system supports two file storage methods: **Local File System** and **MinIO Object Storage**. The system uses local file system storage by default, and only uses MinIO object storage when `bytedesk.minio.enabled=true`. You can choose the appropriate storage method based on your actual needs.
+Uploads use **local disk by default**. MinIO and RustFS are optional S3-compatible backends.
+Running `./start.sh` starts neither storage service; adding `minio` or `rustfs` starts the service but does not enable it in the application.
 
-## Configuration Description
+## Configuration Files and Defaults
 
-### 1. Local File System Storage
+Upload paths, security limits, and object storage settings are consolidated in `upload.properties`.
+Separate `storage.properties` or `rustfs.properties` files are not required.
 
-Local file system storage saves files in the server's local directory, suitable for small-scale deployments and testing environments.
+| Deployment / profile | Configuration location | Local directory | Local URL template |
+| --- | --- | --- | --- |
+| Source: local | `starter/src/main/resources/properties/local/upload.properties` | `uploads` | `http://192.168.0.193:9003` |
+| Source: open / noai | `starter/src/main/resources/properties/<profile>/upload.properties` | `uploads` | `http://127.0.0.1:9003` |
+| Source: prod | Runtime `./config/prod/upload.properties`; template in `starter/src/main/resources/properties/prod/` | `/var/www/html/weiyuai/file` | `https://www.weiyuai.cn` |
+| Source: kingbase | `starter/src/main/resources/application-kingbase.properties` | Check the active profile settings | Check the active profile settings |
+| Docker | `deploy/docker/.env` and `compose/compose-bytedesk.yaml` | `/app/uploads` | `http://127.0.0.1:9003` |
+
+These are repository template values, not automatically detected server addresses. Replace them with your deployment's reachable URL.
+Relative directories resolve from the application's working directory, not the configuration file's directory.
+Docker persists `/app/uploads` in the named volume `bytedesk_upload_data`.
+
+Source and Docker templates explicitly default to `storage.provider=local`.
+Only `storage.provider=s3` enables object storage. Access and secret keys are empty by default and must be supplied for S3.
+
+## Set a Local Upload Directory
+
+Edit the active profile's `upload.properties`, replacing existing keys instead of appending duplicates:
 
 ```properties
-# ===============================
-#= Upload config
-# ===============================
-# Storage type: local indicates local file system
-bytedesk.upload.type=local
-# Upload directory, note not to end with '/'
-# Example: bytedesk.upload.dir=/var/www/html/weiyuai/file
-bytedesk.upload.dir=uploads
-# Access URL for uploaded files, please replace 127.0.0.1 with the server's actual IP address or domain name
-bytedesk.upload.url=http://127.0.0.1:9003
+bytedesk.upload.dir=/data/bytedesk/uploads
+bytedesk.upload.url=https://support.example.com
+bytedesk.storage.provider=local
 ```
 
-**Configuration Description:**
+Create the directory and grant the application user read/write permissions. Keep the path free of a trailing `/`.
+`upload.url` is the application's externally reachable base URL, not a filesystem path or S3 endpoint.
+Keep existing `bytedesk.upload.security.*` limits when editing the file.
 
-- `bytedesk.upload.type=local`: Set to local file system storage
-- `bytedesk.upload.dir`: Specify the local directory path for file storage
-- `bytedesk.upload.url`: URL address for file access, need to replace 127.0.0.1 with your server's actual IP address or domain name
+For Docker, set `BYTEDESK_UPLOAD_URL=https://support.example.com` in `.env`.
+The current Compose file fixes `BYTEDESK_UPLOAD_DIR=/app/uploads`; changing it in `.env` alone has no effect.
+To use a host directory, replace `upload_data:/app/uploads` in the application's Compose volumes with
+`/data/bytedesk/uploads:/app/uploads`, preserve other mounts, and ensure the container user can write there.
+Back up and copy existing files before replacing the volume mount.
 
-### 2. MinIO Object Storage
+## Switch Local to MinIO or RustFS with Docker
 
-MinIO is a high-performance object storage service, suitable for large-scale deployments and production environments.
+Run commands from `deploy/docker`. Edit the existing `.env`; do not overwrite it with the example.
 
-:::tip Detailed Configuration
-For detailed MinIO installation, configuration, and management instructions, please refer to the [MinIO Object Storage](../deploy/depend/minio.md) documentation.
+### MinIO
+
+```dotenv
+MINIO_ROOT_USER=REPLACE_WITH_ACCESS
+MINIO_ROOT_PASSWORD=REPLACE_WITH_STRONG_SECRET
+BYTEDESK_STORAGE_PROVIDER=s3
+BYTEDESK_STORAGE_ENDPOINT=https://storage.example.com
+BYTEDESK_STORAGE_ACCESS_KEY=REPLACE_WITH_ACCESS
+BYTEDESK_STORAGE_SECRET_KEY=REPLACE_WITH_STRONG_SECRET
+BYTEDESK_STORAGE_BUCKET_NAME=bytedesk
+BYTEDESK_STORAGE_PUBLIC_READ=true
+```
+
+```bash
+./start.sh all minio
+```
+
+### RustFS
+
+```dotenv
+RUSTFS_ACCESS_KEY=REPLACE_WITH_ACCESS
+RUSTFS_SECRET_KEY=REPLACE_WITH_STRONG_SECRET
+BYTEDESK_STORAGE_PROVIDER=s3
+BYTEDESK_STORAGE_ENDPOINT=https://storage.example.com
+BYTEDESK_STORAGE_ACCESS_KEY=REPLACE_WITH_ACCESS
+BYTEDESK_STORAGE_SECRET_KEY=REPLACE_WITH_STRONG_SECRET
+BYTEDESK_STORAGE_BUCKET_NAME=bytedesk
+BYTEDESK_STORAGE_PUBLIC_READ=true
+```
+
+```bash
+./start.sh all rustfs
+```
+
+The examples above contain placeholders, not working credentials. Replace every occurrence before use:
+
+| Placeholder | Meaning | Replace with |
+| --- | --- | --- |
+| `REPLACE_WITH_ACCESS` | S3 access key (a username-like identifier) | The storage account's access key: `MINIO_ROOT_USER` for MinIO, `RUSTFS_ACCESS_KEY` for RustFS |
+| `REPLACE_WITH_STRONG_SECRET` | S3 secret key (the account password) | The storage account's secret key: `MINIO_ROOT_PASSWORD` for MinIO, `RUSTFS_SECRET_KEY` for RustFS |
+| `https://storage.example.com` | S3 API endpoint placeholder | A real S3 API address reachable by both the application and browsers |
+| `https://support.example.com` | Application base URL placeholder | Your deployment's externally reachable application URL |
+
+The application-side keys (`BYTEDESK_STORAGE_ACCESS_KEY` / `BYTEDESK_STORAGE_SECRET_KEY`, or
+`bytedesk.storage.access-key` / `bytedesk.storage.secret-key`) must equal the storage service pair; they are not
+inherited automatically. Use a custom identifier of at least 3 characters as the access key (not a real username or
+email) and a strong random secret of at least 8 characters, for example generated with `openssl rand -base64 24`.
+Test defaults (MinIO `minioadmin` / `minioadmin123`, RustFS `rustfsadmin` / `rustfsadmin`) are for local evaluation
+only; change them in production. Retain your existing database/MQ keywords when using a non-default stack.
+Both services map API port `19000` and console port `19001`; do not start both together.
+See [MinIO](./minio.md) and [RustFS](./rustfs.md) for component details.
+
+:::warning Endpoint and access policy
+Configure DNS/TLS and an S3 API reverse proxy before using `https://storage.example.com`, or use a server address
+reachable by both the application and browsers. The same endpoint generates returned file URLs.
+Docker names such as `bytedesk-minio:9000` or `bytedesk-rustfs:9000` usually work only inside Docker.
+Do not use the console port as the endpoint. Public read allows anonymous downloads: enable it only when appropriate.
+Setting `public-read=false` skips configuring a public policy and returns expiring presigned URLs (up to 7 days);
+it does not remove existing public bucket permissions. Review long-term file references and do not rewrite signed URL hosts.
 :::
 
+## Switch When Running from Source
+
+In the active `upload.properties`, retain existing upload settings and add or update:
+
 ```properties
-# ===============================
-# = MinIO Object Storage Configuration
-# ===============================
-# Whether to enable MinIO storage
-bytedesk.minio.enabled=false
-# MinIO service address, please replace 127.0.0.1 with the server's actual IP address or domain name
-bytedesk.minio.endpoint=http://127.0.0.1:19000
-# MinIO access key
-bytedesk.minio.access-key=minioadmin
-# MinIO secret key
-bytedesk.minio.secret-key=minioadmin123
-# MinIO bucket name
-bytedesk.minio.bucket-name=bytedesk
-# MinIO region
-bytedesk.minio.region=us-east-1
-# Whether to use HTTPS
-bytedesk.minio.secure=false
+bytedesk.storage.provider=s3
+bytedesk.storage.endpoint=https://storage.example.com
+bytedesk.storage.access-key=REPLACE_WITH_ACCESS
+bytedesk.storage.secret-key=REPLACE_WITH_STRONG_SECRET
+bytedesk.storage.bucket-name=bytedesk
+bytedesk.storage.region=us-east-1
+bytedesk.storage.public-read=true
 ```
 
-**Configuration Description:**
+Use the selected backend's address and credentials. Only same-host tests should use `http://127.0.0.1:19000`.
+**Select the storage backend only with `bytedesk.storage.provider`: `local` for disk, `s3` for S3-compatible storage.**
+The upload path selects S3 only when `storage.provider=s3`. All settings come from `storage.*`; there is no fallback.
 
-- `bytedesk.minio.enabled`: Whether to enable MinIO storage, default is false. Only when set to true will MinIO storage be used, otherwise local file system storage will be used
-- `bytedesk.minio.endpoint`: MinIO service access address, need to replace 127.0.0.1 with your server's actual IP address or domain name
-- `bytedesk.minio.access-key`: MinIO access key ID
-- `bytedesk.minio.secret-key`: MinIO access secret key
-- `bytedesk.minio.bucket-name`: MinIO bucket name
-- `bytedesk.minio.region`: MinIO service region
-- `bytedesk.minio.secure`: Whether to use HTTPS protocol
+Production reads storage settings only from external `./config/prod/upload.properties`.
+Old files and old configuration keys are no longer supported. Before upgrading, migrate storage values to `storage.*`
+in `upload.properties`, including an explicit `storage.provider=s3` when object storage is required.
 
-## Docker Compose Configuration
+## Apply, Verify, and Switch Back
 
-If you use Docker deployment, you can configure the file upload service in `deploy/docker/compose/compose-bytedesk.yaml`:
+- Source: restart after editing external configuration; rebuild and restart for classpath configuration.
+- Docker: rerun the matching `./start.sh ...` command to update containers. `docker restart` does not update environment variables.
+  Shell exports override `.env`; do not manually maintain generated `.env.app`.
+- Upload an image and attachment, confirm the new objects in the bucket or files in the local directory,
+  and open returned URLs in an actual user browser. Startup success alone is insufficient.
 
-```yaml
-# MinIO configuration (when using MinIO)
-BYTEDESK_MINIO_ENABLED=false
-# MinIO service access address, please replace 127.0.0.1 with the server's actual IP address or domain name
-BYTEDESK_MINIO_ENDPOINT=http://127.0.0.1:19000
-BYTEDESK_MINIO_ACCESS_KEY=minioadmin
-BYTEDESK_MINIO_SECRET_KEY=minioadmin123
-BYTEDESK_MINIO_BUCKET_NAME=bytedesk
-BYTEDESK_MINIO_REGION=us-east-1
-BYTEDESK_MINIO_SECURE=false
-```
+To return to local storage, set `BYTEDESK_STORAGE_PROVIDER=local` in Docker,
+or `bytedesk.storage.provider=local` for source runs.
+Check the local directory and URL, then apply and verify again. Existing object storage containers are not automatically stopped.
 
-## Storage Method Selection
-
-### Default Configuration: Local File System
-
-The system uses local file system storage by default, no additional configuration required. Suitable for the following scenarios:
-
-- **Applicable Scenarios**: Development testing, small-scale deployment
-- **Advantages**: Simple configuration, no additional services required, ready to use out of the box
-- **Disadvantages**: Does not support distributed deployment, storage capacity limited by server disk
-
-### Optional Configuration: MinIO Object Storage
-
-When higher performance and scalability are needed, MinIO object storage can be enabled:
-
-- **Enable Method**: Set `bytedesk.minio.enabled=true`
-- **Applicable Scenarios**: Production environment, large-scale deployment
-- **Advantages**: Supports distributed deployment, high availability, easy to scale
-- **Disadvantages**: Requires additional MinIO service deployment
-
-## Important Notes
-
-1. **Default Behavior**: The system uses local file system storage by default, no additional configuration required
-2. **MinIO Enablement**: Only when `bytedesk.minio.enabled=true` will MinIO storage be used
-3. **URL Configuration**: Ensure `bytedesk.upload.url` is configured with the correct server address, need to replace 127.0.0.1 with the server's actual IP address or domain name, clients need to access uploaded files through this address
-4. **Directory Permissions**: When using local file system, ensure the upload directory has appropriate read and write permissions
-5. **Bucket Creation**: When using MinIO, the corresponding bucket needs to be created in advance
-6. **Network Configuration**: In Docker environment, ensure normal network communication between services
+:::caution Historical files
+Changing paths or backends affects new uploads only. It does not copy files, rewrite database URLs, or migrate chat/knowledge-base references.
+Back up configuration, database, and storage before migration. Preserve old files and serving endpoints until historical links are verified.
+Do not remove data volumes with `down -v`. Rolling back does not copy S3 objects back to local disk.
+:::

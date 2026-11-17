@@ -23,10 +23,10 @@ sidebar_position: 11
 
 | 模組 | 價格 |
 | --- | --- |
-| 管理後台源碼(前端/React) | 5萬元 |
-| 客服工作台源碼(前端/React，支援Web和PC端) | 5萬元 |
+| 管理後台源碼(前端/TypeScript(React)) | 5萬元 |
+| 客服工作台源碼(前端/TypeScript(React)，支援Web和PC端) | 5萬元 |
 | 手機客服端源碼(安卓/iOS) | 5萬元 |
-| H5訪客端源碼(前端/React) | 2萬元 |
+| H5訪客端源碼(前端/TypeScript(React)) | 2萬元 |
 | 伺服器進階功能源碼(後端/Java) | 5萬元 |
 
 > 註：可以按模組單獨購買，技術棧：java + react

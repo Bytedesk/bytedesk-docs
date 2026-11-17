@@ -1,0 +1,206 @@
+/**
+ * 文档分区横向 Tab 条（Mintlify / DeepSeek 风格）
+ * 由 src/theme/DocRoot/Layout 注入，仅出现在文档页面。
+ */
+
+:root {
+  --docs-section-tabs-height: 2.875rem;
+}
+
+.docs-section-tabs {
+  position: sticky;
+  top: var(--ifm-navbar-height);
+  z-index: calc(var(--ifm-z-index-fixed) - 10);
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 var(--ifm-navbar-padding-horizontal);
+  background-color: var(--ifm-background-color);
+  border-bottom: 1px solid var(--ifm-toc-border-color);
+}
+
+.docs-section-tabs__list {
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.docs-section-tabs__list::-webkit-scrollbar {
+  display: none;
+}
+
+.docs-section-tabs__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.625rem 0.75rem;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color var(--ifm-transition-fast);
+}
+
+.docs-section-tabs__link:hover {
+  color: var(--ifm-color-primary);
+}
+
+.docs-section-tabs__link--active,
+.docs-section-tabs__link--active:hover {
+  color: var(--ifm-color-primary);
+  border-bottom-color: var(--ifm-color-primary);
+}
+
+/* ---- 粘性 Tab 条的高度补偿（使用稳定类名/属性选择器覆盖主题样式） ---- */
+
+/* 桌面 TOC：sticky 顶点与最大高度下移一个 Tab 条高度 */
+@media (min-width: 997px) {
+  div[class*='tableOfContents'].theme-doc-toc-desktop {
+    top: calc(
+      var(--ifm-navbar-height) + var(--docs-section-tabs-height) + 1rem
+    );
+    max-height: calc(
+      100vh - (var(--ifm-navbar-height) + var(--docs-section-tabs-height) + 2rem)
+    );
+  }
+
+  /*
+   * 侧边栏 sticky 视口下移 Tab 条高度：
+   * 主题通过负 margin 将侧边栏顶到导航栏下方（sticky top:0），
+   * Tab 条占位后滚动时菜单顶部会被 Tab 条遮住，改为吸附在 Tab 条下沿。
+   */
+  .theme-doc-sidebar-container [class*='sidebarViewport'] {
+    top: var(--docs-section-tabs-height);
+  }
+}
+
+/* 标题锚点：点击 hash 链接时目标标题不被 Tab 条遮住（覆盖主题 CSS module 规则） */
+h2[class*='anchorWithStickyNavbar'],
+h3[class*='anchorWithStickyNavbar'],
+h4[class*='anchorWithStickyNavbar'],
+h1[class*='anchorWithStickyNavbar'],
+h5[class*='anchorWithStickyNavbar'],
+h6[class*='anchorWithStickyNavbar'] {
+  scroll-margin-top: calc(
+    var(--ifm-navbar-height) + var(--docs-section-tabs-height) + 0.5rem
+  ) !important;
+}
+
+/* ---- 「更多」下拉（窗口宽度不足时收纳溢出的 Tab） ---- */
+
+.docs-section-tabs__item {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.docs-section-tabs__more {
+  position: relative;
+}
+
+.docs-section-tabs__more-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.625rem 0.75rem;
+  border: 0;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.docs-section-tabs__more--active .docs-section-tabs__more-button {
+  color: var(--ifm-color-primary);
+  border-bottom-color: var(--ifm-color-primary);
+}
+
+.docs-section-tabs__more-caret {
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-0.1em);
+  transition: transform var(--ifm-transition-fast);
+}
+
+.docs-section-tabs__more-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: calc(var(--ifm-z-index-fixed) - 5);
+  min-width: 10rem;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  background-color: var(--ifm-background-color);
+  border: 1px solid var(--ifm-toc-border-color);
+  border-radius: var(--ifm-global-radius);
+  box-shadow: var(--ifm-global-shadow-lw);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.25rem);
+  transition:
+    opacity var(--ifm-transition-fast) ease,
+    transform var(--ifm-transition-fast) ease,
+    visibility var(--ifm-transition-fast);
+}
+
+.docs-section-tabs__more:hover .docs-section-tabs__more-menu,
+.docs-section-tabs__more:focus-within .docs-section-tabs__more-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.docs-section-tabs__more-link {
+  display: block;
+  padding: 0.4rem 0.6rem;
+  border-radius: calc(var(--ifm-global-radius) - 2px);
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.docs-section-tabs__more-link:hover {
+  background-color: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-primary);
+}
+
+.docs-section-tabs__more-link--active {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+/* 隐藏测量列表：仅供宽度计算。与可见列表同构（flex 布局、相同链接样式），
+   保证 offsetWidth 与真实 Tab 一致；span 需 inline-flex 才能正确取宽。 */
+.docs-section-tabs__measure {
+  position: absolute;
+  top: -9999px;
+  left: 0;
+  display: flex;
+  visibility: hidden;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-section-tabs__measure .docs-section-tabs__link {
+  display: inline-flex;
+  align-items: center;
+}

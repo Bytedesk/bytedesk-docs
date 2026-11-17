@@ -192,12 +192,18 @@ export default function Root({children}) {
     document.head.appendChild(styleSheet);
 
     // 为所有图片添加点击事件
+    // 排除导航栏logo、博客作者头像（avatar）等非内容图片
     const addImageClickHandlers = () => {
       const images = document.querySelectorAll('img:not(.global-image-modal-content img):not(.navbar__logo):not(.navbar .navbar__brand img):not(.navbar .navbar__logo):not(.navbar img[src*="logo"])');
       
       images.forEach(img => {
         // 跳过已经处理过的图片
         if (img.dataset.globalZoomHandled) return;
+
+        // 跳过作者头像等avatar图片，不添加水印和点击放大
+        if (img.classList.contains('avatar__photo') || img.closest('.avatar')) {
+          return;
+        }
         
         // 标记为已处理
         img.dataset.globalZoomHandled = 'true';

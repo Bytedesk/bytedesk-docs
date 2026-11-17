@@ -64,6 +64,9 @@
   "item.label.AI Agent Demo": {
     "message": "AI Agent 演示"
   },
+  "item.label.OpenBudy": {
+    "message": "OpenBudy"
+  },
   "item.label.Forum": {
     "message": "客户论坛演示"
   },

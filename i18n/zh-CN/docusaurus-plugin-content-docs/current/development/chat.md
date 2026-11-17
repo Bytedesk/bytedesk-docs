@@ -9,6 +9,8 @@ sidebar_position: 1
 
 微语访客端用于帮助开发者快速在自己的应用中集成在线客服功能，支持Web、iOS、Android、微信小程序等多平台接入。
 
+- 访客端在线演示：[https://www.weiyuai.cn/reactdemo/](https://www.weiyuai.cn/reactdemo/)
+
 ## 访客端聊天界面
 
 访客端聊天界面（ChatBox）是用户与客服交互的核心组件，它提供了丰富的功能以确保良好的沟通体验。
@@ -198,6 +200,43 @@ sidebar_position: 1
 | --- | --- | --- |
 | debug | string | 调试模式。SDK 内部布尔值为 `true` 时会序列化为 `debug=1` |
 | draft | string | 灰度模式标记。SDK 内部布尔值为 `true` 时会序列化为 `draft=1` |
+| preload | string | 预加载标记。属于保留参数名，不透传进 `extra` |
+
+#### 路由标签参数（标签路由）
+
+| 参数名 | 类型 | 说明 |
+| --- | --- | --- |
+| tags | string | 工作组文字会话的路由标签 UID 列表，逗号分隔，例如 `tags=1165809330159873,1165809330259874`。仅在首次人工分配时按顺序尝试命中绑定的客服，未命中回退 `routingMode`，格式示例详见 [标签路由](./tag_routing.md) |
+
+`tags` 的格式契约：
+
+- 取值为路由标签 **UID**（区分大小写），字符集 `A-Za-z0-9_-`，单个 1–64 字符；去重后最多 10 个；解码后参数总长不超过 1024 字符。
+- URLSearchParams 已完成一次解码，参数值不会再二次解码；空项忽略，按首次出现顺序去重。
+- 参数名按忽略大小写匹配（`tags`/`Tags` 均识别），但**只允许出现一个**参数；重复参数名、非法字符或超限值会直接终止初始化并提示错误，不会静默按“无标签”处理。
+- 该参数只进入会话请求的 `routingTags` 字段，不写入 `/init`、访客档案 `tagList` 或 `extra`；快照在会话创建时固定，修改 URL 不会改变已有会话。
+- 仅工作组文字会话（`t=1`）生效；`/chat/config` 包装链接会为其内嵌消息 iframe 转发并校验 `tags`，其他 SDK 与渠道需自行透传。
+
+#### 会话行为参数
+
+| 参数名 | 类型 | 说明 |
+| --- | --- | --- |
+| forceNewThread | string | 传 `1`/`true`/`yes`/`on` 时强制创建新会话，而不是复用现有活动会话。配合 `tags` 使用时，只有新会话才采用新的路由标签输入 |
+| loadHistory | string | 是否自动加载历史消息。传 `1` 时启用；兼容简写参数 `history`，两者任一生效即可 |
+| autoSendBizInfo | string | 携带 `goodsInfo`/`orderInfo` 时是否自动发送给客服。默认发送；传 `0`/`false`/`no`/`off` 时改为消息框确认发送 |
+
+#### 平台客服与存储参数
+
+| 参数名 | 类型 | 说明 |
+| --- | --- | --- |
+| originThreadUid | string | 平台客服：来源会话 UID，用于用户-商户纠纷溯源 |
+| originOrgUid | string | 平台客服：来源会话所属组织 UID |
+| storeScope | string | 存储命名空间隔离。传 `platform` 时本页持久化 key 落为 `*_PLATFORM` 后缀 |
+
+#### 店铺参数
+
+| 参数名 | 类型 | 说明 |
+| --- | --- | --- |
+| shopUid | string | 店铺唯一 UID，用于商品/订单等业务信息关联店铺，并随二维码链接透传 |
 
 #### 浏览上下文参数
 
@@ -207,7 +246,7 @@ sidebar_position: 1
 
 #### 自定义透传参数
 
-除上述字段外，`chatConfig` 中其他非空字段也会按 `key=value` 方式继续透传到聊天页，适合承载业务自定义参数。
+除上述字段外，`chatConfig` 中其他非空字段也会按 `key=value` 方式继续透传到聊天页，适合承载业务自定义参数。注意：上表所有参数名（含 `tags`、`forceNewThread` 等）均为**保留参数名**，不会被并入 `extra` 自定义透传。
 
 ### 参数序列化规则
 
@@ -251,6 +290,7 @@ https://chat.example.com/chat?org=df_org_uid&t=1&sid=df_wg_uid&title=%E5%AE%A2%E
 ### 相关功能
 
 - [历史消息](./message_history.md) - 了解如何加载和展示历史聊天记录
+- [标签路由](./tag_routing.md) - 了解如何通过路由标签将访客定向分配给指定客服
 - [商品信息对接](../integration/goods_info.md) - 了解如何传递商品信息给客服
 - [订单信息对接](../integration/order_info.md) - 了解如何传递订单信息给客服
 - [用户信息对接](../integration/user_info.md) - 了解如何传递用户信息给客服

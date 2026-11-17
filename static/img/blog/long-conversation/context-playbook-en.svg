@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+<title id="title">AI customer service forgetting in long conversations? Four engineering practices for context</title><desc id="desc">Fix the order → Compress history → Hit the cache → Pin key state. Stable first, volatile last; summary plus last 5 turns; stable prefix hits the cache; key facts injected every turn.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#64748b"/></marker></defs>
+<rect width="1200" height="380" rx="24" fill="#f1f5f9"/>
+<g font-family="system-ui, -apple-system, 'Noto Sans', sans-serif">
+<text x="44" y="58" font-size="24" font-weight="700" fill="#0f172a">AI Customer Service · Long Conversations</text>
+<text x="1156" y="58" text-anchor="end" font-size="22" fill="#64748b">4 practices</text>
+<g><rect x="44" y="112" width="252" height="158" rx="18" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<circle cx="79" cy="148" r="18" fill="#1d4ed8"/><text x="79" y="154" text-anchor="middle" fill="#ffffff" font-size="18">1</text>
+<text x="170" y="208" text-anchor="middle" font-size="22" fill="#172554">Fix the order</text>
+<text x="170" y="244" text-anchor="middle" font-size="19" fill="#475569">Stable first · Volatile last</text></g>
+<path d="M 305 194 H 322" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
+<g><rect x="332" y="112" width="252" height="158" rx="18" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<circle cx="367" cy="148" r="18" fill="#0f766e"/><text x="367" y="154" text-anchor="middle" fill="#ffffff" font-size="18">2</text>
+<text x="458" y="208" text-anchor="middle" font-size="22" fill="#172554">Compress history</text>
+<text x="458" y="244" text-anchor="middle" font-size="19" fill="#475569">Summary + last 5 turns</text></g>
+<path d="M 593 194 H 610" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
+<g><rect x="620" y="112" width="252" height="158" rx="18" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="655" cy="148" r="18" fill="#7c3aed"/><text x="655" y="154" text-anchor="middle" fill="#ffffff" font-size="18">3</text>
+<text x="746" y="208" text-anchor="middle" font-size="22" fill="#172554">Hit the cache</text>
+<text x="746" y="244" text-anchor="middle" font-size="19" fill="#475569">Stable prefix · No variables</text></g>
+<path d="M 881 194 H 898" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
+<g><rect x="908" y="112" width="252" height="158" rx="18" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+<circle cx="943" cy="148" r="18" fill="#b45309"/><text x="943" y="154" text-anchor="middle" fill="#ffffff" font-size="18">4</text>
+<text x="1034" y="208" text-anchor="middle" font-size="22" fill="#172554">Pin key state</text>
+<text x="1034" y="244" text-anchor="middle" font-size="19" fill="#475569">Order IDs · Every turn</text></g>
+
+<text x="600" y="330" text-anchor="middle" font-size="21" fill="#334155">Ordering, compression, caching, and state keep long conversations accurate and affordable.</text>
+</g></svg>

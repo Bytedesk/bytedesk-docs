@@ -21,7 +21,7 @@ sidebar_position: 8
 MinIO 是一个高性能的对象存储服务，兼容 Amazon S3 API。作为微语系统的可选文件存储组件，MinIO 提供了企业级的对象存储解决方案，主要用于存储聊天记录中的图片、文件、语音等多媒体资源，以及知识库文档等静态资源。
 
 :::note 存储方式说明
-微语系统默认使用本地文件系统存储，只有当 `bytedesk.minio.enabled=true` 时才会使用MinIO对象存储。您可以根据实际需求选择合适的存储方式。
+微语系统默认使用本地文件系统存储，只有当 `bytedesk.storage.provider=s3` 时才会使用MinIO对象存储。您可以根据实际需求选择合适的存储方式。
 :::
 
 ## MinIO 在微语系统中的应用场景
@@ -138,19 +138,19 @@ minio.exe server C:\minio\data --console-address ":9001"
 # = MinIO 对象存储配置
 # ===============================
 # 是否启用 MinIO 存储
-bytedesk.minio.enabled=true
+bytedesk.storage.provider=s3
 # MinIO 服务地址，请将127.0.0.1替换为服务器实际的IP地址或域名
-bytedesk.minio.endpoint=http://127.0.0.1:19000
+bytedesk.storage.endpoint=http://127.0.0.1:19000
 # MinIO 访问密钥
-bytedesk.minio.access-key=minioadmin
+bytedesk.storage.access-key=minioadmin
 # MinIO 密钥
-bytedesk.minio.secret-key=minioadmin123
+bytedesk.storage.secret-key=minioadmin123
 # MinIO 存储桶名称
-bytedesk.minio.bucket-name=bytedesk
+bytedesk.storage.bucket-name=bytedesk
 # MinIO 区域
-bytedesk.minio.region=us-east-1
+bytedesk.storage.region=us-east-1
 # 是否使用 HTTPS
-bytedesk.minio.secure=false
+bytedesk.storage.secure=false
 
 # ===============================
 # = 文件上传配置（当使用MinIO时）
@@ -169,13 +169,13 @@ services:
     image: bytedesk/bytedesk-server:latest
     environment:
       # MinIO配置
-      - BYTEDESK_MINIO_ENABLED=true
-      - BYTEDESK_MINIO_ENDPOINT=http://bytedesk-minio:9000  # Docker内部通信使用服务名
-      - BYTEDESK_MINIO_ACCESS_KEY=minioadmin
-      - BYTEDESK_MINIO_SECRET_KEY=minioadmin123
-      - BYTEDESK_MINIO_BUCKET_NAME=bytedesk
-      - BYTEDESK_MINIO_REGION=us-east-1
-      - BYTEDESK_MINIO_SECURE=false
+      - BYTEDESK_STORAGE_PROVIDER=s3
+      - BYTEDESK_STORAGE_ENDPOINT=http://bytedesk-minio:9000  # Docker内部通信使用服务名
+      - BYTEDESK_STORAGE_ACCESS_KEY=minioadmin
+      - BYTEDESK_STORAGE_SECRET_KEY=minioadmin123
+      - BYTEDESK_STORAGE_BUCKET_NAME=bytedesk
+      - BYTEDESK_STORAGE_REGION=us-east-1
+      - BYTEDESK_STORAGE_SECURE=false
       
       # 文件上传配置
       - BYTEDESK_UPLOAD_URL=http://127.0.0.1:9003  # 请将127.0.0.1替换为服务器实际IP地址或域名

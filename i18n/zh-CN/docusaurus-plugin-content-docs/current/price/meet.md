@@ -9,7 +9,7 @@ sidebar_position: 4
 
 | 模块 | 价格 | 说明 |
 | --- | --- | --- |
-| 微语会议管理后台源码 | ¥59,800 | 前端/React |
-| 微语会议桌面端源码 | ¥59,800 | 前端/React，支持Web和PC端 |
-| 微语会议手机App端源码 | ¥59,800 | 安卓/iOS/Web/Mac/Windows，Flutter |
-| 微语会议服务器高级源码 | ¥59,800 | 后端/Java |
+| 微语会议管理后台源码 | ¥59,870 | 前端/TypeScript(React) |
+| 微语会议桌面端源码 | ¥59,870 | 前端/TypeScript(React)，支持Web和PC端 |
+| 微语会议手机App端源码 | ¥59,870 | 安卓/iOS/Web/Mac/Windows，Flutter |
+| 微语会议服务器高级源码 | ¥59,870 | 后端/Java |

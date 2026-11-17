@@ -24,13 +24,13 @@ sidebar_position: 3
 
 ### 步骤1：准备与进入目录
 
-配置仓库地址 [Gitee](https://gitee.com/270580156/bytedesk-docker-compose) 或者 [Github](https://github.com/Bytedesk/bytedesk-docker-compose)。可以直接clone或下载zip解压。或者只需要[下载docker-compose.yaml](https://gitee.com/270580156/bytedesk-docker-compose/blob/master/one/docker-compose.yaml) 或[复制docker-compose.yaml](https://gitee.com/270580156/bytedesk-docker-compose/blob/master/one/docker-compose.yaml)内容并在本地创建同名文件。
+配置仓库地址 [Gitee](https://gitee.com/270580156/bytedesk-docker-compose) 或者 [Github](https://github.com/Bytedesk/bytedesk-docker-compose)。可以直接clone或下载zip解压。或者只需要[下载docker-compose.yaml](https://gitee.com/270580156/bytedesk-docker-compose/blob/master/docker/one/docker-compose.yaml) 或[复制docker-compose.yaml](https://gitee.com/270580156/bytedesk-docker-compose/blob/master/docker/one/docker-compose.yaml)内容并在本地创建同名文件。
 
 ```bash
 git clone https://gitee.com/270580156/bytedesk-docker-compose.git
 # 或 
 # git clone https://github.com/Bytedesk/bytedesk-docker-compose.git
-cd bytedesk-docker-compose
+cd bytedesk-docker-compose/docker
 
 # 如需自定义环境变量，先复制模板
 # 注意：.env 务必使用 UTF-8 编码保存（推荐无 BOM），且值中不要包含中文全角引号或首尾空格，否则可能导致环境变量解析异常。

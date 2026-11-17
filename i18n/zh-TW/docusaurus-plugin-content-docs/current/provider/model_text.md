@@ -58,7 +58,7 @@ spring.ai.dashscope.api-key=你的APIKey
 spring.ai.dashscope.enabled=true
 spring.ai.dashscope.base-url=https://dashscope.aliyuncs.com
 spring.ai.dashscope.chat.enabled=true
-spring.ai.dashscope.chat.options.model=qwen3-max
+spring.ai.dashscope.chat.options.model=qwen-max
 spring.ai.dashscope.chat.options.temperature=0.7
 spring.ai.dashscope.chat.options.topP=3
 ```

@@ -11,10 +11,10 @@ The Weiyu call center module is architected on FreeSWITCH, WebRTC, and SIP trunk
 
 | Bundle | Seats Included | Concurrent Calls | License | What You Get |
 | --- | --- | --- | --- | --- |
-| **Cloud Starter** | 10 | 5 | ¥18,800 / year | Managed tenant on the public cloud, IVR designer, queue routing, recording, dashboard |
-| **Cloud Growth** | 30 | 15 | ¥32,800 / year | Dedicated SBC slice, skill-based routing, quality monitoring, Salesforce/Feishu connectors |
-| **Private Enterprise** | 50 | 25 | ¥56,800 / year | Delivered as Docker/K8s package, supports hybrid WebRTC/SIP phones, dual data center standby |
-| **Perpetual Enterprise** | 50 | 25 | ¥89,800 one-time + ¥13,400 / year maintenance | Perpetual license with 12 months of upgrades; ideal for regulated industries |
+| **Cloud Starter** | 10 | 5 | ¥18,870 / year | Managed tenant on the public cloud, IVR designer, queue routing, recording, dashboard |
+| **Cloud Growth** | 30 | 15 | ¥32,870 / year | Dedicated SBC slice, skill-based routing, quality monitoring, Salesforce/Feishu connectors |
+| **Private Enterprise** | 50 | 25 | ¥56,870 / year | Delivered as Docker/K8s package, supports hybrid WebRTC/SIP phones, dual data center standby |
+| **Perpetual Enterprise** | 50 | 25 | ¥89,870 one-time + ¥13,400 / year maintenance | Perpetual license with 12 months of upgrades; ideal for regulated industries |
 | **Source Code Pack** | 50 | 25 | ¥128,000 one-time | Full React + Java source code, developer handbook, sample CI/CD pipeline |
 
 All bundles ship with the [Call Center module](../plugins/freeswitch.md), agent workspace widgets, supervisor console, wallboard, and REST/Socket APIs for CTI integration.
@@ -26,8 +26,8 @@ All bundles ship with the [Call Center module](../plugins/freeswitch.md), agent 
 | Extra agent seats | Pack of 5 | ¥3,500 / year | Named logins for additional agents |
 | Extra concurrent calls | Pack of 5 | ¥4,200 one-time + ¥600 / year | Enables more simultaneous IVR/agent calls |
 | Cloud recording storage | 1 TB | ¥2,200 / year | AES-256 at rest, lifecycle policies configurable |
-| Outbound dialer license | Per tenant | ¥9,800 / year | Predictive & progressive modes |
-| AI quality inspection | Per 100k minutes analyzed | ¥1,800 | Uses LLM-based scoring and keyword spotting |
+| Outbound dialer license | Per tenant | ¥9,870 / year | Predictive & progressive modes |
+| AI quality inspection | Per 100k minutes analyzed | ¥1,870 | Uses LLM-based scoring and keyword spotting |
 
 ## 3. Telecom Resources
 

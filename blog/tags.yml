@@ -187,3 +187,673 @@ Janus:
   label: 知识库
   permalink: /kbase
   description: 微语知识库与数据源导入
+
+Laya:
+  label: Laya
+  permalink: /laya
+  description: Laya 开源决策模型（意图识别与路由）
+
+AI产品经理:
+  label: AI产品经理
+  permalink: /ai-product-manager
+  description: AI 产品经理的思考、方法与实战分享
+
+RAG:
+  label: RAG
+  permalink: /rag
+  description: 检索增强生成（Retrieval-Augmented Generation）
+
+多轮对话:
+  label: 多轮对话
+  permalink: /multi-turn-dialogue
+  description: 多轮对话、上下文记忆与任务状态管理
+
+A/B测试:
+  label: A/B测试
+  permalink: /a-b-testing
+  description: A/B测试：技术、产品与实践要点
+
+AI Agent:
+  label: AI Agent
+  permalink: /ai-agent
+  description: AI Agent：技术、产品与实践要点
+
+API设计:
+  label: API设计
+  permalink: /api-design
+  description: API设计：技术、产品与实践要点
+
+Agent 架构:
+  label: Agent 架构
+  permalink: /agent-architecture
+  description: Agent 架构：技术、产品与实践要点
+
+Badcase:
+  label: Badcase
+  permalink: /badcase
+  description: Badcase：技术、产品与实践要点
+
+FCR:
+  label: FCR
+  permalink: /fcr
+  description: FCR：技术、产品与实践要点
+
+Fallback:
+  label: Fallback
+  permalink: /fallback
+  description: Fallback：技术、产品与实践要点
+
+Function Calling:
+  label: Function Calling
+  permalink: /function-calling
+  description: Function Calling：技术、产品与实践要点
+
+GDPR合规:
+  label: GDPR合规
+  permalink: /gdpr-compliance
+  description: GDPR合规：技术、产品与实践要点
+
+IM架构:
+  label: IM架构
+  permalink: /im-architecture
+  description: IM架构：技术、产品与实践要点
+
+LLM评测:
+  label: LLM评测
+  permalink: /llm-evaluation
+  description: LLM评测：技术、产品与实践要点
+
+MVP:
+  label: MVP
+  permalink: /mvp
+  description: MVP：技术、产品与实践要点
+
+NLU:
+  label: NLU
+  permalink: /nlu
+  description: NLU：技术、产品与实践要点
+
+Prompt Injection:
+  label: Prompt Injection
+  permalink: /prompt-injection
+  description: Prompt Injection：技术、产品与实践要点
+
+Prompt 工程:
+  label: Prompt 工程
+  permalink: /prompt-engineering
+  description: Prompt 工程：技术、产品与实践要点
+
+ROI:
+  label: ROI
+  permalink: /roi
+  description: ROI：技术、产品与实践要点
+
+ROI评估:
+  label: ROI评估
+  permalink: /roi-evaluation
+  description: ROI评估：技术、产品与实践要点
+
+上下文工程:
+  label: 上下文工程
+  permalink: /context-engineering
+  description: 上下文工程：技术、产品与实践要点
+
+上下文记忆:
+  label: 上下文记忆
+  permalink: /context-memory
+  description: 上下文记忆：技术、产品与实践要点
+
+主动服务:
+  label: 主动服务
+  permalink: /proactive-service
+  description: 主动服务：技术、产品与实践要点
+
+交易安全:
+  label: 交易安全
+  permalink: /transaction-safety
+  description: 交易安全：技术、产品与实践要点
+
+产品优先级:
+  label: 产品优先级
+  permalink: /product-prioritization
+  description: 产品优先级：技术、产品与实践要点
+
+产品决策:
+  label: 产品决策
+  permalink: /product-decision
+  description: 产品决策：技术、产品与实践要点
+
+产品分析:
+  label: 产品分析
+  permalink: /product-analytics
+  description: 产品分析：技术、产品与实践要点
+
+产品愿景:
+  label: 产品愿景
+  permalink: /product-vision
+  description: 产品愿景：技术、产品与实践要点
+
+产品架构:
+  label: 产品架构
+  permalink: /product-architecture
+  description: 产品架构：技术、产品与实践要点
+
+人机协作:
+  label: 人机协作
+  permalink: /human-ai-collaboration
+  description: 人机协作：技术、产品与实践要点
+
+任务分发:
+  label: 任务分发
+  permalink: /task-distribution
+  description: 任务分发：技术、产品与实践要点
+
+任务编排:
+  label: 任务编排
+  permalink: /task-orchestration
+  description: 任务编排：技术、产品与实践要点
+
+优化闭环:
+  label: 优化闭环
+  permalink: /optimization-loop
+  description: 优化闭环：技术、产品与实践要点
+
+会话交接:
+  label: 会话交接
+  permalink: /conversation-handover
+  description: 会话交接：技术、产品与实践要点
+
+北极星指标:
+  label: 北极星指标
+  permalink: /north-star-metric
+  description: 北极星指标：技术、产品与实践要点
+
+可观测性:
+  label: 可观测性
+  permalink: /observability
+  description: 可观测性：技术、产品与实践要点
+
+可靠性设计:
+  label: 可靠性设计
+  permalink: /reliability-design
+  description: 可靠性设计：技术、产品与实践要点
+
+售后:
+  label: 售后
+  permalink: /after-sales
+  description: 售后：技术、产品与实践要点
+
+国际化:
+  label: 国际化
+  permalink: /internationalization
+  description: 国际化：技术、产品与实践要点
+
+图像识别:
+  label: 图像识别
+  permalink: /image-recognition
+  description: 图像识别：技术、产品与实践要点
+
+多意图:
+  label: 多意图
+  permalink: /multi-intent
+  description: 多意图：技术、产品与实践要点
+
+多模态:
+  label: 多模态
+  permalink: /multimodal
+  description: 多模态：技术、产品与实践要点
+
+多语言:
+  label: 多语言
+  permalink: /multilingual
+  description: 多语言：技术、产品与实践要点
+
+大促保障:
+  label: 大促保障
+  permalink: /peak-protection
+  description: 大促保障：技术、产品与实践要点
+
+大小模型:
+  label: 大小模型
+  permalink: /small-large-model-collaboration
+  description: 大小模型：技术、产品与实践要点
+
+安全:
+  label: 安全
+  permalink: /security
+  description: 安全：技术、产品与实践要点
+
+实验设计:
+  label: 实验设计
+  permalink: /experiment-design
+  description: 实验设计：技术、产品与实践要点
+
+对话状态管理:
+  label: 对话状态管理
+  permalink: /dialogue-state-management
+  description: 对话状态管理：技术、产品与实践要点
+
+工作台设计:
+  label: 工作台设计
+  permalink: /workbench-design
+  description: 工作台设计：技术、产品与实践要点
+
+工作流:
+  label: 工作流
+  permalink: /workflow
+  description: 工作流：技术、产品与实践要点
+
+工具调用:
+  label: 工具调用
+  permalink: /tool-calling
+  description: 工具调用：技术、产品与实践要点
+
+平台化:
+  label: 平台化
+  permalink: /platform-design
+  description: 平台化：技术、产品与实践要点
+
+幻觉:
+  label: 幻觉
+  permalink: /hallucination
+  description: 幻觉：技术、产品与实践要点
+
+归因分析:
+  label: 归因分析
+  permalink: /root-cause-analysis
+  description: 归因分析：技术、产品与实践要点
+
+情绪识别:
+  label: 情绪识别
+  permalink: /emotion-recognition
+  description: 情绪识别：技术、产品与实践要点
+
+意图识别:
+  label: 意图识别
+  permalink: /intent-recognition
+  description: 意图识别：技术、产品与实践要点
+
+成本优化:
+  label: 成本优化
+  permalink: /cost-optimization
+  description: 成本优化：技术、产品与实践要点
+
+护城河:
+  label: 护城河
+  permalink: /moat
+  description: 护城河：技术、产品与实践要点
+
+指标体系:
+  label: 指标体系
+  permalink: /metrics-system
+  description: 指标体系：技术、产品与实践要点
+
+指标归因:
+  label: 指标归因
+  permalink: /metrics-attribution
+  description: 指标归因：技术、产品与实践要点
+
+故障响应:
+  label: 故障响应
+  permalink: /incident-response
+  description: 故障响应：技术、产品与实践要点
+
+数字人:
+  label: 数字人
+  permalink: /digital-human
+  description: 数字人：技术、产品与实践要点
+
+数据一致性:
+  label: 数据一致性
+  permalink: /data-consistency
+  description: 数据一致性：技术、产品与实践要点
+
+数据分析:
+  label: 数据分析
+  permalink: /data-analysis
+  description: 数据分析：技术、产品与实践要点
+
+数据安全:
+  label: 数据安全
+  permalink: /data-security
+  description: 数据安全：技术、产品与实践要点
+
+数据归因:
+  label: 数据归因
+  permalink: /data-attribution
+  description: 数据归因：技术、产品与实践要点
+
+数据指标:
+  label: 数据指标
+  permalink: /metrics
+  description: 数据指标：技术、产品与实践要点
+
+数据指标体系:
+  label: 数据指标体系
+  permalink: /data-metrics-system
+  description: 数据指标体系：技术、产品与实践要点
+
+数据排查:
+  label: 数据排查
+  permalink: /data-diagnosis
+  description: 数据排查：技术、产品与实践要点
+
+数据闭环:
+  label: 数据闭环
+  permalink: /data-loop
+  description: 数据闭环：技术、产品与实践要点
+
+数据集:
+  label: 数据集
+  permalink: /dataset
+  description: 数据集：技术、产品与实践要点
+
+日志追踪:
+  label: 日志追踪
+  permalink: /log-tracing
+  description: 日志追踪：技术、产品与实践要点
+
+智能客服:
+  label: 智能客服
+  permalink: /ai-customer-service
+  description: 智能客服：技术、产品与实践要点
+
+服务质量:
+  label: 服务质量
+  permalink: /service-quality
+  description: 服务质量：技术、产品与实践要点
+
+服务降级:
+  label: 服务降级
+  permalink: /service-degradation
+  description: 服务降级：技术、产品与实践要点
+
+本地化:
+  label: 本地化
+  permalink: /localization
+  description: 本地化：技术、产品与实践要点
+
+权限隔离:
+  label: 权限隔离
+  permalink: /permission-isolation
+  description: 权限隔离：技术、产品与实践要点
+
+案例复盘:
+  label: 案例复盘
+  permalink: /case-study
+  description: 案例复盘：技术、产品与实践要点
+
+检索增强:
+  label: 检索增强
+  permalink: /retrieval-augmented-generation
+  description: 检索增强：技术、产品与实践要点
+
+模型评测:
+  label: 模型评测
+  permalink: /model-evaluation
+  description: 模型评测：技术、产品与实践要点
+
+消息触达:
+  label: 消息触达
+  permalink: /message-outreach
+  description: 消息触达：技术、产品与实践要点
+
+灰度发布:
+  label: 灰度发布
+  permalink: /gradual-rollout
+  description: 灰度发布：技术、产品与实践要点
+
+版本管理:
+  label: 版本管理
+  permalink: /version-control
+  description: 版本管理：技术、产品与实践要点
+
+状态管理:
+  label: 状态管理
+  permalink: /state-management
+  description: 状态管理：技术、产品与实践要点
+
+用户体验:
+  label: 用户体验
+  permalink: /user-experience
+  description: 用户体验：技术、产品与实践要点
+
+用户求助链路:
+  label: 用户求助链路
+  permalink: /service-journey
+  description: 用户求助链路：技术、产品与实践要点
+
+用户触达:
+  label: 用户触达
+  permalink: /user-outreach
+  description: 用户触达：技术、产品与实践要点
+
+监控告警:
+  label: 监控告警
+  permalink: /monitoring-and-alerting
+  description: 监控告警：技术、产品与实践要点
+
+知识库治理:
+  label: 知识库治理
+  permalink: /knowledge-base-governance
+  description: 知识库治理：技术、产品与实践要点
+
+知识治理:
+  label: 知识治理
+  permalink: /knowledge-governance
+  description: 知识治理：技术、产品与实践要点
+
+竞品分析:
+  label: 竞品分析
+  permalink: /competitor-analysis
+  description: 竞品分析：技术、产品与实践要点
+
+系统优化:
+  label: 系统优化
+  permalink: /system-optimization
+  description: 系统优化：技术、产品与实践要点
+
+系统可靠性:
+  label: 系统可靠性
+  permalink: /system-reliability
+  description: 系统可靠性：技术、产品与实践要点
+
+系统安全:
+  label: 系统安全
+  permalink: /system-security
+  description: 系统安全：技术、产品与实践要点
+
+系统架构:
+  label: 系统架构
+  permalink: /system-architecture
+  description: 系统架构：技术、产品与实践要点
+
+系统稳定性:
+  label: 系统稳定性
+  permalink: /system-stability
+  description: 系统稳定性：技术、产品与实践要点
+
+系统设计:
+  label: 系统设计
+  permalink: /system-design
+  description: 系统设计：技术、产品与实践要点
+
+系统集成:
+  label: 系统集成
+  permalink: /system-integration
+  description: 系统集成：技术、产品与实践要点
+
+规则引擎:
+  label: 规则引擎
+  permalink: /rule-engine
+  description: 规则引擎：技术、产品与实践要点
+
+解决率:
+  label: 解决率
+  permalink: /resolution-rate
+  description: 解决率：技术、产品与实践要点
+
+评测体系:
+  label: 评测体系
+  permalink: /evaluation-system
+  description: 评测体系：技术、产品与实践要点
+
+语音交互:
+  label: 语音交互
+  permalink: /voice-interaction
+  description: 语音交互：技术、产品与实践要点
+
+质检:
+  label: 质检
+  permalink: /quality-inspection
+  description: 质检：技术、产品与实践要点
+
+质量保障:
+  label: 质量保障
+  permalink: /quality-assurance
+  description: 质量保障：技术、产品与实践要点
+
+质量评估:
+  label: 质量评估
+  permalink: /quality-evaluation
+  description: 质量评估：技术、产品与实践要点
+
+资损防控:
+  label: 资损防控
+  permalink: /loss-prevention
+  description: 资损防控：技术、产品与实践要点
+
+跨境电商:
+  label: 跨境电商
+  permalink: /cross-border-e-commerce
+  description: 跨境电商：技术、产品与实践要点
+
+路由策略:
+  label: 路由策略
+  permalink: /routing-strategy
+  description: 路由策略：技术、产品与实践要点
+
+转人工:
+  label: 转人工
+  permalink: /human-handoff
+  description: 转人工：技术、产品与实践要点
+
+运营分析:
+  label: 运营分析
+  permalink: /operations-analytics
+  description: 运营分析：技术、产品与实践要点
+
+降级预案:
+  label: 降级预案
+  permalink: /degradation-playbook
+  description: 降级预案：技术、产品与实践要点
+
+隐私保护:
+  label: 隐私保护
+  permalink: /privacy-protection
+  description: 隐私保护：技术、产品与实践要点
+
+需求优先级:
+  label: 需求优先级
+  permalink: /prioritization
+  description: 需求优先级：技术、产品与实践要点
+
+面试:
+  label: 面试
+  permalink: /interview
+  description: 面试：技术、产品与实践要点
+
+风险防控:
+  label: 风险防控
+  permalink: /risk-control
+  description: 风险防控：技术、产品与实践要点
+
+高并发:
+  label: 高并发
+  permalink: /high-concurrency
+  description: 高并发：技术、产品与实践要点
+
+游戏客服:
+  label: 游戏客服
+  permalink: /gaming-customer-service
+  description: 游戏客服：技术、产品与实践要点
+
+经验分享:
+  label: 经验分享
+  permalink: /experience-sharing
+  description: 经验分享：技术、产品与实践要点
+
+物流客服:
+  label: 物流客服
+  permalink: /logistics-customer-service
+  description: 物流客服：技术、产品与实践要点
+
+SOP 结构化:
+  label: SOP 结构化
+  permalink: /sop-structuring
+  description: SOP 结构化：技术、产品与实践要点
+
+Skill 能力体系:
+  label: Skill 能力体系
+  permalink: /skill-capability-system
+  description: Skill 能力体系：技术、产品与实践要点
+
+接口契约:
+  label: 接口契约
+  permalink: /api-contracts
+  description: 接口契约：技术、产品与实践要点
+
+知识工程:
+  label: 知识工程
+  permalink: /knowledge-engineering
+  description: 知识工程：技术、产品与实践要点
+
+会话记忆:
+  label: 会话记忆
+  permalink: /conversation-memory
+  description: 会话记忆：技术、产品与实践要点
+
+失败归因:
+  label: 失败归因
+  permalink: /failure-attribution
+  description: 失败归因：技术、产品与实践要点
+
+持续迭代:
+  label: 持续迭代
+  permalink: /continuous-iteration
+  description: 持续迭代：技术、产品与实践要点
+
+离线评测:
+  label: 离线评测
+  permalink: /offline-evaluation
+  description: 离线评测：技术、产品与实践要点
+
+测试集设计:
+  label: 测试集设计
+  permalink: /test-set-design
+  description: 测试集设计：技术、产品与实践要点
+
+ROI 分析:
+  label: ROI 分析
+  permalink: /roi-analysis
+  description: ROI 分析：技术、产品与实践要点
+
+规模化:
+  label: 规模化
+  permalink: /scaling
+  description: 规模化：技术、产品与实践要点
+
+分布式事务:
+  label: 分布式事务
+  permalink: /distributed-transactions
+  description: 分布式事务：技术、产品与实践要点
+
+风控设计:
+  label: 风控设计
+  permalink: /risk-control-design
+  description: 风控设计：技术、产品与实践要点
+
+容错设计:
+  label: 容错设计
+  permalink: /fault-tolerance-design
+  description: 容错设计：技术、产品与实践要点

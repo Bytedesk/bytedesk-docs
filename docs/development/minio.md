@@ -5,6 +5,10 @@ sidebar_position: 83
 
 # Object Storage (MinIO)
 
+:::info RustFS alternative
+The MinIO repository has been archived and moved to closed source/AGPL. bytedesk now supports [RustFS](https://github.com/rustfs/rustfs) (Apache 2.0, fully S3 compatible, same port layout) — recommended for new deployments, see [RustFS Object Storage](./rustfs.md). The MinIO configuration on this page remains valid.
+:::
+
 Object storage lets Weiyu store uploaded chat content — **images, voice messages, videos, and files** — in a dedicated storage service ([MinIO](https://github.com/minio/minio)) instead of the application server's local disk. For users, nothing changes: send pictures and files as usual; only where they are ultimately stored differs.
 
 ## What It Does
@@ -24,7 +28,7 @@ Object storage lets Weiyu store uploaded chat content — **images, voice messag
 | --- | --- |
 | Docker | Docker installed on the server |
 | MinIO service | Started via the launch script (see Step 1 below) |
-| App switch | `bytedesk.minio.enabled=true` |
+| App switch | `bytedesk.storage.provider=s3` |
 
 ## How to Enable (Administrator)
 
@@ -50,42 +54,49 @@ Once started, open `http://127.0.0.1:19001` in a browser — the MinIO Console l
 
 **Docker deployment**: edit `deploy/docker/.env` and add:
 
-```bash
-BYTEDESK_MINIO_ENABLED=true
-# When the app and MinIO share the same docker network, the default address
-# http://bytedesk-minio:9000 already works — no change needed.
-# Access keys automatically follow MINIO_ROOT_USER / MINIO_ROOT_PASSWORD in .env;
-# no separate configuration required.
+```dotenv
+BYTEDESK_STORAGE_PROVIDER=s3
+BYTEDESK_STORAGE_ENDPOINT=https://storage.example.com
+BYTEDESK_STORAGE_ACCESS_KEY=REPLACE_WITH_ACCESS
+BYTEDESK_STORAGE_SECRET_KEY=REPLACE_WITH_STRONG_SECRET
+BYTEDESK_STORAGE_BUCKET_NAME=bytedesk
 ```
 
-**Running from source**: edit `starter/src/main/resources/properties/local/minio.properties`:
+**Running from source**: edit `starter/src/main/resources/properties/local/upload.properties`:
 
 ```properties
-bytedesk.minio.enabled=true
-# endpoint defaults to http://127.0.0.1:19000 (host port) — no change needed.
-# access-key / secret-key must match MINIO_ROOT_USER / MINIO_ROOT_PASSWORD in .env;
-# the defaults already match the default account, so just set enabled=true.
+bytedesk.storage.provider=s3
+bytedesk.storage.endpoint=https://storage.example.com
+bytedesk.storage.access-key=REPLACE_WITH_ACCESS
+bytedesk.storage.secret-key=REPLACE_WITH_STRONG_SECRET
+bytedesk.storage.bucket-name=bytedesk
 ```
 
 ### Step 3: Restart Weiyu
 
 Re-run the start command (or recreate the app container) for the change to take effect. A startup log line like "MinIO initialized, bucket: bytedesk, policy: public read" means it is enabled.
 
+`REPLACE_WITH_ACCESS` and `REPLACE_WITH_STRONG_SECRET` are placeholders: replace them with your MinIO account's
+access key and secret key, i.e. the `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD` values from `.env`
+(test defaults `minioadmin` / `minioadmin123`; change them in production). The application-side keys
+must equal the service-side pair — they are not inherited automatically.
+See [Upload and Storage](./fileupload.md) for the full placeholder reference.
+
 ## Configuration Parameters
 
-All parameters can be adjusted in `minio.properties` (or via the corresponding environment variables):
+All parameters can be adjusted in `upload.properties` (or via the corresponding environment variables):
 
 | Parameter | Description | Default |
 | --- | --- | --- |
-| `bytedesk.minio.enabled` | Feature switch; falls back to local disk when off | `false` |
-| `bytedesk.minio.endpoint` | MinIO service address | Depends on deployment (see above) |
-| `bytedesk.minio.access-key` | Access key (same as `MINIO_ROOT_USER`) | Deployment-specific |
-| `bytedesk.minio.secret-key` | Secret key (same as `MINIO_ROOT_PASSWORD`) | Deployment-specific |
-| `bytedesk.minio.bucket-name` | Bucket name, created automatically on startup | `bytedesk` |
-| `bytedesk.minio.region` | Region identifier | `us-east-1` |
-| `bytedesk.minio.secure` | Whether to access MinIO over HTTPS | `false` |
+| `bytedesk.storage.provider` | Storage provider: local or s3 | `local` |
+| `bytedesk.storage.endpoint` | MinIO S3 API address | `http://127.0.0.1:19000` |
+| `bytedesk.storage.access-key` | Access key (match the MinIO account) | Empty; set explicitly |
+| `bytedesk.storage.secret-key` | Secret key (match the MinIO account) | Empty; set explicitly |
+| `bytedesk.storage.bucket-name` | Bucket name, created automatically on startup | `bytedesk` |
+| `bytedesk.storage.region` | Region identifier | `us-east-1` |
+| `bytedesk.storage.secure` | Whether to access MinIO over HTTPS | `false` |
 
-> For production, change `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD` in `.env` instead of keeping the defaults. Under Docker deployment the Weiyu-side keys follow automatically — no extra steps needed.
+> Explicitly set the application access/secret keys to match the MinIO account. Defaults are empty; credentials are not inherited automatically. Configure a reachable S3 API address instead of the placeholder. See [Upload and Storage](./fileupload.md).
 
 ## Verify It Works
 

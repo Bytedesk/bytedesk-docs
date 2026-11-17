@@ -187,3 +187,673 @@ Kbase:
   label: Knowledge Base
   permalink: /kbase
   description: Bytedesk knowledge base and data source import
+
+Laya:
+  label: Laya
+  permalink: /laya
+  description: Laya open-source decision model for intent recognition and routing
+
+AI Product Manager:
+  label: AI Product Manager
+  permalink: /ai-product-manager
+  description: Thinking, methods and hands-on practices for AI product managers
+
+RAG:
+  label: RAG
+  permalink: /rag
+  description: Retrieval-Augmented Generation
+
+Multi-turn Dialogue:
+  label: Multi-turn Dialogue
+  permalink: /multi-turn-dialogue
+  description: Multi-turn dialogue, context memory and task state management
+
+A/B Testing:
+  label: A/B Testing
+  permalink: /a-b-testing
+  description: Key topics and practices on A/B Testing
+
+AI Agent:
+  label: AI Agent
+  permalink: /ai-agent
+  description: Key topics and practices on AI Agent
+
+AI Customer Service:
+  label: AI Customer Service
+  permalink: /ai-customer-service
+  description: Key topics and practices on AI Customer Service
+
+API Design:
+  label: API Design
+  permalink: /api-design
+  description: Key topics and practices on API Design
+
+After-Sales:
+  label: After-Sales
+  permalink: /after-sales
+  description: Key topics and practices on After-Sales
+
+Agent Architecture:
+  label: Agent Architecture
+  permalink: /agent-architecture
+  description: Key topics and practices on Agent Architecture
+
+Badcase:
+  label: Badcase
+  permalink: /badcase
+  description: Key topics and practices on Badcase
+
+Case Study:
+  label: Case Study
+  permalink: /case-study
+  description: Key topics and practices on Case Study
+
+Competitor Analysis:
+  label: Competitor Analysis
+  permalink: /competitor-analysis
+  description: Key topics and practices on Competitor Analysis
+
+Context Engineering:
+  label: Context Engineering
+  permalink: /context-engineering
+  description: Key topics and practices on Context Engineering
+
+Context Memory:
+  label: Context Memory
+  permalink: /context-memory
+  description: Key topics and practices on Context Memory
+
+Conversation Handover:
+  label: Conversation Handover
+  permalink: /conversation-handover
+  description: Key topics and practices on Conversation Handover
+
+Cost Optimization:
+  label: Cost Optimization
+  permalink: /cost-optimization
+  description: Key topics and practices on Cost Optimization
+
+Cross-Border E-Commerce:
+  label: Cross-Border E-Commerce
+  permalink: /cross-border-e-commerce
+  description: Key topics and practices on Cross-Border E-Commerce
+
+Data Analysis:
+  label: Data Analysis
+  permalink: /data-analysis
+  description: Key topics and practices on Data Analysis
+
+Data Attribution:
+  label: Data Attribution
+  permalink: /data-attribution
+  description: Key topics and practices on Data Attribution
+
+Data Consistency:
+  label: Data Consistency
+  permalink: /data-consistency
+  description: Key topics and practices on Data Consistency
+
+Data Diagnosis:
+  label: Data Diagnosis
+  permalink: /data-diagnosis
+  description: Key topics and practices on Data Diagnosis
+
+Data Loop:
+  label: Data Loop
+  permalink: /data-loop
+  description: Key topics and practices on Data Loop
+
+Data Security:
+  label: Data Security
+  permalink: /data-security
+  description: Key topics and practices on Data Security
+
+Dataset:
+  label: Dataset
+  permalink: /dataset
+  description: Key topics and practices on Dataset
+
+Degradation Playbook:
+  label: Degradation Playbook
+  permalink: /degradation-playbook
+  description: Key topics and practices on Degradation Playbook
+
+Dialogue State Management:
+  label: Dialogue State Management
+  permalink: /dialogue-state-management
+  description: Key topics and practices on Dialogue State Management
+
+Digital Human:
+  label: Digital Human
+  permalink: /digital-human
+  description: Key topics and practices on Digital Human
+
+Emotion Recognition:
+  label: Emotion Recognition
+  permalink: /emotion-recognition
+  description: Key topics and practices on Emotion Recognition
+
+Evaluation System:
+  label: Evaluation System
+  permalink: /evaluation-system
+  description: Key topics and practices on Evaluation System
+
+Experience Sharing:
+  label: Experience Sharing
+  permalink: /experience-sharing
+  description: Key topics and practices on Experience Sharing
+
+Experiment Design:
+  label: Experiment Design
+  permalink: /experiment-design
+  description: Key topics and practices on Experiment Design
+
+FCR:
+  label: FCR
+  permalink: /fcr
+  description: Key topics and practices on FCR
+
+Fallback:
+  label: Fallback
+  permalink: /fallback
+  description: Key topics and practices on Fallback
+
+Function Calling:
+  label: Function Calling
+  permalink: /function-calling
+  description: Key topics and practices on Function Calling
+
+GDPR Compliance:
+  label: GDPR Compliance
+  permalink: /gdpr-compliance
+  description: Key topics and practices on GDPR Compliance
+
+Gradual Rollout:
+  label: Gradual Rollout
+  permalink: /gradual-rollout
+  description: Key topics and practices on Gradual Rollout
+
+Hallucination:
+  label: Hallucination
+  permalink: /hallucination
+  description: Key topics and practices on Hallucination
+
+High Concurrency:
+  label: High Concurrency
+  permalink: /high-concurrency
+  description: Key topics and practices on High Concurrency
+
+Human Handoff:
+  label: Human Handoff
+  permalink: /human-handoff
+  description: Key topics and practices on Human Handoff
+
+Human-AI Collaboration:
+  label: Human-AI Collaboration
+  permalink: /human-ai-collaboration
+  description: Key topics and practices on Human-AI Collaboration
+
+IM Architecture:
+  label: IM Architecture
+  permalink: /im-architecture
+  description: Key topics and practices on IM Architecture
+
+Image Recognition:
+  label: Image Recognition
+  permalink: /image-recognition
+  description: Key topics and practices on Image Recognition
+
+Incident Response:
+  label: Incident Response
+  permalink: /incident-response
+  description: Key topics and practices on Incident Response
+
+Intent Recognition:
+  label: Intent Recognition
+  permalink: /intent-recognition
+  description: Key topics and practices on Intent Recognition
+
+Internationalization:
+  label: Internationalization
+  permalink: /internationalization
+  description: Key topics and practices on Internationalization
+
+Interview:
+  label: Interview
+  permalink: /interview
+  description: Key topics and practices on Interview
+
+Knowledge Governance:
+  label: Knowledge Governance
+  permalink: /knowledge-governance
+  description: Key topics and practices on Knowledge Governance
+
+LLM Evaluation:
+  label: LLM Evaluation
+  permalink: /llm-evaluation
+  description: Key topics and practices on LLM Evaluation
+
+Localization:
+  label: Localization
+  permalink: /localization
+  description: Key topics and practices on Localization
+
+Log Tracing:
+  label: Log Tracing
+  permalink: /log-tracing
+  description: Key topics and practices on Log Tracing
+
+Loss Prevention:
+  label: Loss Prevention
+  permalink: /loss-prevention
+  description: Key topics and practices on Loss Prevention
+
+MVP:
+  label: MVP
+  permalink: /mvp
+  description: Key topics and practices on MVP
+
+Message Outreach:
+  label: Message Outreach
+  permalink: /message-outreach
+  description: Key topics and practices on Message Outreach
+
+Metrics:
+  label: Metrics
+  permalink: /metrics
+  description: Key topics and practices on Metrics
+
+Metrics Attribution:
+  label: Metrics Attribution
+  permalink: /metrics-attribution
+  description: Key topics and practices on Metrics Attribution
+
+Metrics System:
+  label: Metrics System
+  permalink: /metrics-system
+  description: Key topics and practices on Metrics System
+
+Moat:
+  label: Moat
+  permalink: /moat
+  description: Key topics and practices on Moat
+
+Model Evaluation:
+  label: Model Evaluation
+  permalink: /model-evaluation
+  description: Key topics and practices on Model Evaluation
+
+Monitoring and Alerting:
+  label: Monitoring and Alerting
+  permalink: /monitoring-and-alerting
+  description: Key topics and practices on Monitoring and Alerting
+
+Multi-Intent:
+  label: Multi-Intent
+  permalink: /multi-intent
+  description: Key topics and practices on Multi-Intent
+
+Multilingual:
+  label: Multilingual
+  permalink: /multilingual
+  description: Key topics and practices on Multilingual
+
+Multimodal:
+  label: Multimodal
+  permalink: /multimodal
+  description: Key topics and practices on Multimodal
+
+NLU:
+  label: NLU
+  permalink: /nlu
+  description: Key topics and practices on NLU
+
+North Star Metric:
+  label: North Star Metric
+  permalink: /north-star-metric
+  description: Key topics and practices on North Star Metric
+
+Observability:
+  label: Observability
+  permalink: /observability
+  description: Key topics and practices on Observability
+
+Operations Analytics:
+  label: Operations Analytics
+  permalink: /operations-analytics
+  description: Key topics and practices on Operations Analytics
+
+Optimization Loop:
+  label: Optimization Loop
+  permalink: /optimization-loop
+  description: Key topics and practices on Optimization Loop
+
+Peak Protection:
+  label: Peak Protection
+  permalink: /peak-protection
+  description: Key topics and practices on Peak Protection
+
+Permission Isolation:
+  label: Permission Isolation
+  permalink: /permission-isolation
+  description: Key topics and practices on Permission Isolation
+
+Platform Design:
+  label: Platform Design
+  permalink: /platform-design
+  description: Key topics and practices on Platform Design
+
+Prioritization:
+  label: Prioritization
+  permalink: /prioritization
+  description: Key topics and practices on Prioritization
+
+Privacy Protection:
+  label: Privacy Protection
+  permalink: /privacy-protection
+  description: Key topics and practices on Privacy Protection
+
+Proactive Service:
+  label: Proactive Service
+  permalink: /proactive-service
+  description: Key topics and practices on Proactive Service
+
+Product Analytics:
+  label: Product Analytics
+  permalink: /product-analytics
+  description: Key topics and practices on Product Analytics
+
+Product Architecture:
+  label: Product Architecture
+  permalink: /product-architecture
+  description: Key topics and practices on Product Architecture
+
+Product Decision:
+  label: Product Decision
+  permalink: /product-decision
+  description: Key topics and practices on Product Decision
+
+Product Prioritization:
+  label: Product Prioritization
+  permalink: /product-prioritization
+  description: Key topics and practices on Product Prioritization
+
+Product Vision:
+  label: Product Vision
+  permalink: /product-vision
+  description: Key topics and practices on Product Vision
+
+Prompt Engineering:
+  label: Prompt Engineering
+  permalink: /prompt-engineering
+  description: Key topics and practices on Prompt Engineering
+
+Prompt Injection:
+  label: Prompt Injection
+  permalink: /prompt-injection
+  description: Key topics and practices on Prompt Injection
+
+Quality Assurance:
+  label: Quality Assurance
+  permalink: /quality-assurance
+  description: Key topics and practices on Quality Assurance
+
+Quality Evaluation:
+  label: Quality Evaluation
+  permalink: /quality-evaluation
+  description: Key topics and practices on Quality Evaluation
+
+Quality Inspection:
+  label: Quality Inspection
+  permalink: /quality-inspection
+  description: Key topics and practices on Quality Inspection
+
+ROI:
+  label: ROI
+  permalink: /roi
+  description: Key topics and practices on ROI
+
+ROI Evaluation:
+  label: ROI Evaluation
+  permalink: /roi-evaluation
+  description: Key topics and practices on ROI Evaluation
+
+Reliability Design:
+  label: Reliability Design
+  permalink: /reliability-design
+  description: Key topics and practices on Reliability Design
+
+Resolution Rate:
+  label: Resolution Rate
+  permalink: /resolution-rate
+  description: Key topics and practices on Resolution Rate
+
+Retrieval Augmented Generation:
+  label: Retrieval Augmented Generation
+  permalink: /retrieval-augmented-generation
+  description: Key topics and practices on Retrieval Augmented Generation
+
+Risk Control:
+  label: Risk Control
+  permalink: /risk-control
+  description: Key topics and practices on Risk Control
+
+Root Cause Analysis:
+  label: Root Cause Analysis
+  permalink: /root-cause-analysis
+  description: Key topics and practices on Root Cause Analysis
+
+Routing Strategy:
+  label: Routing Strategy
+  permalink: /routing-strategy
+  description: Key topics and practices on Routing Strategy
+
+Rule Engine:
+  label: Rule Engine
+  permalink: /rule-engine
+  description: Key topics and practices on Rule Engine
+
+Security:
+  label: Security
+  permalink: /security
+  description: Key topics and practices on Security
+
+Service Degradation:
+  label: Service Degradation
+  permalink: /service-degradation
+  description: Key topics and practices on Service Degradation
+
+Service Journey:
+  label: Service Journey
+  permalink: /service-journey
+  description: Key topics and practices on Service Journey
+
+Service Quality:
+  label: Service Quality
+  permalink: /service-quality
+  description: Key topics and practices on Service Quality
+
+Small-Large Model Collaboration:
+  label: Small-Large Model Collaboration
+  permalink: /small-large-model-collaboration
+  description: Key topics and practices on Small-Large Model Collaboration
+
+State Management:
+  label: State Management
+  permalink: /state-management
+  description: Key topics and practices on State Management
+
+System Architecture:
+  label: System Architecture
+  permalink: /system-architecture
+  description: Key topics and practices on System Architecture
+
+System Design:
+  label: System Design
+  permalink: /system-design
+  description: Key topics and practices on System Design
+
+System Integration:
+  label: System Integration
+  permalink: /system-integration
+  description: Key topics and practices on System Integration
+
+System Optimization:
+  label: System Optimization
+  permalink: /system-optimization
+  description: Key topics and practices on System Optimization
+
+System Reliability:
+  label: System Reliability
+  permalink: /system-reliability
+  description: Key topics and practices on System Reliability
+
+System Security:
+  label: System Security
+  permalink: /system-security
+  description: Key topics and practices on System Security
+
+System Stability:
+  label: System Stability
+  permalink: /system-stability
+  description: Key topics and practices on System Stability
+
+Task Distribution:
+  label: Task Distribution
+  permalink: /task-distribution
+  description: Key topics and practices on Task Distribution
+
+Task Orchestration:
+  label: Task Orchestration
+  permalink: /task-orchestration
+  description: Key topics and practices on Task Orchestration
+
+Tool Calling:
+  label: Tool Calling
+  permalink: /tool-calling
+  description: Key topics and practices on Tool Calling
+
+Transaction Safety:
+  label: Transaction Safety
+  permalink: /transaction-safety
+  description: Key topics and practices on Transaction Safety
+
+User Experience:
+  label: User Experience
+  permalink: /user-experience
+  description: Key topics and practices on User Experience
+
+User Outreach:
+  label: User Outreach
+  permalink: /user-outreach
+  description: Key topics and practices on User Outreach
+
+Version Control:
+  label: Version Control
+  permalink: /version-control
+  description: Key topics and practices on Version Control
+
+Voice Interaction:
+  label: Voice Interaction
+  permalink: /voice-interaction
+  description: Key topics and practices on Voice Interaction
+
+Workbench Design:
+  label: Workbench Design
+  permalink: /workbench-design
+  description: Key topics and practices on Workbench Design
+
+Workflow:
+  label: Workflow
+  permalink: /workflow
+  description: Key topics and practices on Workflow
+
+Gaming Support:
+  label: Gaming Support
+  permalink: /gaming-support
+  description: Key topics and practices on Gaming Support
+
+Logistics Support:
+  label: Logistics Support
+  permalink: /logistics-support
+  description: Key topics and practices on Logistics Support
+
+SOP Structuring:
+  label: SOP Structuring
+  permalink: /sop-structuring
+  description: Key topics and practices on SOP Structuring
+
+Skill System:
+  label: Skill System
+  permalink: /skill-capability-system
+  description: Key topics and practices on Skill System
+
+API Contracts:
+  label: API Contracts
+  permalink: /api-contracts
+  description: Key topics and practices on API Contracts
+
+Knowledge Engineering:
+  label: Knowledge Engineering
+  permalink: /knowledge-engineering
+  description: Key topics and practices on Knowledge Engineering
+
+Conversation Memory:
+  label: Conversation Memory
+  permalink: /conversation-memory
+  description: Key topics and practices on Conversation Memory
+
+Failure Attribution:
+  label: Failure Attribution
+  permalink: /failure-attribution
+  description: Key topics and practices on Failure Attribution
+
+Continuous Iteration:
+  label: Continuous Iteration
+  permalink: /continuous-iteration
+  description: Key topics and practices on Continuous Iteration
+
+Offline Evaluation:
+  label: Offline Evaluation
+  permalink: /offline-evaluation
+  description: Key topics and practices on Offline Evaluation
+
+Test Set Design:
+  label: Test Set Design
+  permalink: /test-set-design
+  description: Key topics and practices on Test Set Design
+
+Metric Systems:
+  label: Metric Systems
+  permalink: /metric-systems
+  description: Key topics and practices on Metric Systems
+
+ROI Analysis:
+  label: ROI Analysis
+  permalink: /roi-analysis
+  description: Key topics and practices on ROI Analysis
+
+Staged Rollout:
+  label: Staged Rollout
+  permalink: /staged-rollout
+  description: Key topics and practices on Staged Rollout
+
+Scaling:
+  label: Scaling
+  permalink: /scaling
+  description: Key topics and practices on Scaling
+
+Distributed Transactions:
+  label: Distributed Transactions
+  permalink: /distributed-transactions
+  description: Key topics and practices on Distributed Transactions
+
+Risk Control Design:
+  label: Risk Control Design
+  permalink: /risk-control-design
+  description: Key topics and practices on Risk Control Design
+
+Fault Tolerance Design:
+  label: Fault Tolerance Design
+  permalink: /fault-tolerance-design
+  description: Key topics and practices on Fault Tolerance Design
