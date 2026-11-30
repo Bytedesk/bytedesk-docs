@@ -1,26 +1,27 @@
 ---
 slug: crossborder-15-competitor-analysis
 title: "Competitor Analysis and Opportunity Evaluation: Verify the Gap Before Building"
+description: "A competitor's bot changing an address in one sentence is tempting to copy, but their capability grows on their user mix, categories, and technical debt. This post shares how to verify a gap before building: standing competitor monitoring with cross-verification, mapping the edge onto your own data, four-dimension opportunity scoring, and a four-team task force that pilots before rollout."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Competitor Analysis, Product Prioritization, ROI Evaluation]
 ---
 
 Seeing a competitor's bot look up delivery status in one sentence and proactively change the address, many teams instinctively react with "let's build that too". But a competitor's capability grows on their user mix, category structure, and technical debt—copying it wholesale may not fit. The value of competitor analysis is not "what to copy", but **verifying whether the gap is real and whether it matters to your users**.
 
-This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. The question: **finding that a competitor holds clear advantages in automation, interaction experience, or service efficiency, how would you build a competitor analysis and opportunity evaluation system—combining user feedback, business data, technical feasibility, and ROI to set priorities, and driving product, engineering, data, and support teams to validate together?**
+This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. In this post I want to share **how to build a competitor analysis and opportunity evaluation system when a competitor holds clear advantages in automation, interaction experience, or service efficiency: combining user feedback, business data, technical feasibility, and ROI to set priorities, and driving product, engineering, data, and support teams to validate together**.
 
 <!-- truncate -->
 
 ![Illustration: Competitor benchmarking and the opportunity evaluation funnel](/img/blog/interview-series/crossborder-15-competitor-analysis.jpg)
 
-## What This Question Tests
+## Four Key Points in Competitor Analysis
 
-- **Analysis methodology**: structurally decomposing competitor capabilities rather than surface imitation.
-- **Opportunity evaluation framework**: composite scoring of value, feasibility, and ROI.
-- **Prioritization**: judging "is it worth building" with your own data.
-- **Cross-team execution**: organizing product-engineering-data-support validation.
+- **Decompose, don't imitate**: competitor capabilities are broken down structurally rather than copied at the surface.
+- **Score before committing**: value, feasibility, and ROI form the composite evaluation.
+- **Judge with your own data**: "is it worth building" is a data question, not a sentiment.
+- **Organize four-team validation**: product-engineering-data-support each own part of the landing.
 
-## How I Would Answer
+## The Overall Design
 
 On discovering a competitor's edge, I would not jump straight into a copycat project. I would follow "verify the gap → evaluate the value → validate in small steps".
 

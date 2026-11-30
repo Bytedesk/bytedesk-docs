@@ -1,19 +1,20 @@
 ---
 slug: logistics-12-resolution-metrics
 title: "Resolution Up, Satisfaction Down: Metric Definitions and Whether Growth Is Real"
+description: "Resolution climbing while satisfaction falls and repeat contacts rise means the metric definitions deserve suspicion first. This post shares how to nail down definitions, build a north-star-plus-four-layers metric system, attribute via funnel and segmentation, spot the six patterns of inflated resolution, and judge growth with long-term metrics."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Metric Systems, Data Attribution, Logistics Support]
 ---
 
 At the monthly business review, the logistics agent's resolution curve kept climbing and the product team was ready to drop the chart into the quarterly report—until the operations lead put up two more charts: satisfaction heading down, repeat-contact rate climbing alongside. Same system, three metrics telling three different stories. Was the rising resolution real value, or growth manufactured by measurement? Nobody dared sign off on that number.
 
-This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. The question: **if an AI agent's issue resolution rate keeps improving while user satisfaction falls and repeat-contact rate rises, how would you build the metric system and run attribution analysis to judge whether the growth is genuinely effective?** This kind of metric divergence shows up in almost every customer service agent project.
+This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. In this post I want to share **how to build the metric system and run attribution analysis that judge whether growth is genuinely effective when an AI agent's issue resolution rate keeps improving while user satisfaction falls and repeat-contact rate rises.** This kind of metric divergence shows up in almost every customer service agent project.
 
 <!-- truncate -->
 
-![Unify metric definitions → Decompose the service funnel → Audit cases by segment → Validate real benefit with experiments](/img/blog/logistics-agent/12-resolution-metrics-en.svg)
+![Unify metric definitions → Decompose the service funnel → Audit cases by segment → Validate real benefit with experiments](/img/blog/logistics-agent/12-resolution-metrics.jpg)
 
-## What This Question Tests
+## Five Key Design Points in the Metric System
 
 - **Metric definitions**: the statistical definitions of resolution, repeat contact, satisfaction, and transfer rate.
 - **Metric architecture**: a north-star metric plus layered experience, efficiency, and quality metrics.
@@ -21,9 +22,9 @@ This post is part of the "AI Customer Service Product and Engineering Practices"
 - **Judgment**: distinguishing "metrics look good" from "genuinely effective".
 - **Business perspective**: long-term metrics and cost-benefit.
 
-## How I Would Answer
+## The Overall Design
 
-If I owned this anomaly investigation, I would suspect the metric definitions first and the product second. My approach in one sentence: **nail down the definitions first, then build the four-layer metric system, attribute via funnel plus segmentation, and verify with long-term metrics plus experiments.**
+In this effort, I would suspect the metric definitions first and the product second. The overall approach in one sentence: **nail down the definitions first, then build the four-layer metric system, attribute via funnel plus segmentation, and verify with long-term metrics plus experiments.**
 
 ### Step 1: Nail down definitions before discussing ups and downs
 

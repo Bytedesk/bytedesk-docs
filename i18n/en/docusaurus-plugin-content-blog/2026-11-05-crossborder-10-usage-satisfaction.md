@@ -1,26 +1,27 @@
 ---
 slug: crossborder-10-usage-satisfaction
 title: "Usage Up, Satisfaction Down: A Complete Data Attribution Walkthrough"
+description: "Rising bot usage with falling satisfaction and first-contact resolution is the most unsettling anomaly pair in AI support operations, and optimizing before attributing often makes it worse. This post shares the attribution path: confirm the phenomenon first, drill down across user segments, issue types, funnels, and change timelines, match signature signals to the three root causes, then verify with sampled labeling and small-traffic A/B."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Data Attribution, Product Analytics, Badcase]
 ---
 
 The bot self-service usage curve climbs steadily while satisfaction and first-contact resolution turn downward—the most unsettling anomaly combination in AI support operations. Rising usage may be good (more people willing to use the bot) or bad (the human entry got buried deeper and users are forced into the bot). Optimizing before attributing properly often makes things worse.
 
-This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. The question: **bot self-service usage keeps rising, yet user satisfaction and first-contact resolution fall. How would you attribute the cause through user segmentation, issue types, conversation funnels, model performance, and business outcomes—to determine whether the problem lies in product design, knowledge quality, or model capability?**
+This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. In this post I want to share **how to attribute the anomaly of bot self-service usage rising while user satisfaction and first-contact resolution fall: working through user segmentation, issue types, conversation funnels, model performance, and business outcomes to determine whether the problem lies in product design, knowledge quality, or model capability**.
 
 <!-- truncate -->
 
 ![Illustration: Decomposing the divergence between rising usage and falling satisfaction](/img/blog/interview-series/crossborder-10-usage-satisfaction.jpg)
 
-## What This Question Tests
+## Four Key Points in Data Attribution
 
-- **Attribution methodology**: ability to decompose anomalies in a structured way.
-- **Drill-down analysis**: ability to locate the problem segment through multi-dimensional cross-analysis.
-- **Business understanding**: ability to distinguish the signature signals of the three root causes—product design, knowledge quality, model capability.
-- **Action orientation**: ability to convert attribution into an executable improvement plan.
+- **Decompose anomalies structurally**: a fixed attribution path beats ad-hoc digging.
+- **Drill down across dimensions**: multi-dimensional cross-analysis locates the problem segment.
+- **Know the signature signals**: product design, knowledge quality, and model capability each fail differently.
+- **End in action**: attribution only counts once it becomes an executable improvement plan.
 
-## How I Would Answer
+## The Overall Design
 
 I would attribute in four steps: confirm the phenomenon—drill down—discriminate root cause—verify and act.
 

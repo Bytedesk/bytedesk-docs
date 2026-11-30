@@ -1,26 +1,27 @@
 ---
 slug: crossborder-14-proactive-service
 title: "From Reactive to Proactive Service: Alerts, Interventions, and Frequency Control"
+description: "A heads-up sent before the user notices a 48-hour delay saves a bad review, a complaint, and a human-handled conversation. This post shares the proactive service design: event-driven alert scenarios in four families, layered interventions with one-tap resolution, hard frequency rules that keep outreach from becoming spam, and A/B validation of the real impact."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Proactive Service, Message Outreach, User Experience]
 ---
 
 The package has been delayed 48 hours and the user has not asked yet—wait for them to arrive furious and complain, or send a heads-up first: "your delivery is delayed, expected in the next day or two, here is a coupon"? The former saves one push; the latter saves a bad review, a complaint, and a human-handled conversation. That is the value of proactive service: **deliver the information before the user realizes there is a problem**.
 
-This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. The question: **to move from reactive answering to proactive service, how would you use order status, tracking, refund progress, and anomaly events to design proactive alerts and service interventions? How would you control outreach frequency, and measure the real impact on consultation volume, resolution efficiency, and user experience?**
+This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. In this post I want to share **how to move from reactive answering to proactive service: designing proactive alerts and service interventions from order status, tracking, refund progress, and anomaly events, controlling outreach frequency, and measuring the real impact on consultation volume, resolution efficiency, and user experience**.
 
 <!-- truncate -->
 
 ![Illustration: Event detection, proactive outreach, and frequency control](/img/blog/interview-series/crossborder-14-proactive-service.jpg)
 
-## What This Question Tests
+## Four Key Points in Proactive Service Design
 
-- **Scenario design**: ability to identify high-value proactive outreach moments.
-- **Outreach strategy and frequency control**: anti-spam mechanisms, channel and cadence management.
-- **Impact measurement**: how to scientifically evaluate both gains and side effects.
-- **User perception**: the boundary between proactive service and disturbance.
+- **Pick scenarios by value**: high-value outreach moments come from real user journeys, not imagination.
+- **Control frequency and channels**: anti-spam mechanisms, channel, and cadence management protect trust.
+- **Measure gains and side effects**: scientific evaluation covers both directions.
+- **Mind the perception boundary**: the line between proactive service and disturbance is thin.
 
-## How I Would Answer
+## The Overall Design
 
 I would design across scenarios, mechanisms, frequency, and measurement—with "we speak first" replacing "users come ask".
 

@@ -15,7 +15,7 @@ Separate `storage.properties` or `rustfs.properties` files are not required.
 
 | Deployment / profile | Configuration location | Local directory | Local URL template |
 | --- | --- | --- | --- |
-| Source: local | `starter/src/main/resources/properties/local/upload.properties` | `uploads` | `http://192.168.0.193:9003` |
+| Source: local | `starter/src/main/resources/properties/local/upload.properties` | `uploads` | `http://192.168.0.194:9003` |
 | Source: open / noai | `starter/src/main/resources/properties/<profile>/upload.properties` | `uploads` | `http://127.0.0.1:9003` |
 | Source: prod | Runtime `./config/prod/upload.properties`; template in `starter/src/main/resources/properties/prod/` | `/var/www/html/weiyuai/file` | `https://www.weiyuai.cn` |
 | Source: kingbase | `starter/src/main/resources/application-kingbase.properties` | Check the active profile settings | Check the active profile settings |

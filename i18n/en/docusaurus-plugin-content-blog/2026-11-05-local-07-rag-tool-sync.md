@@ -1,27 +1,28 @@
 ---
 slug: local-07-rag-tool-sync
 title: "Coordinating RAG Retrieval and Business Tool Calls: Static via Retrieval, Dynamic via API"
+description: "Mixing volatile business facts into the retrieval store is one of the most common architecture mistakes in smart customer service. This post shares how to divide RAG retrieval from real-time tool calls—freshness metadata, authority-ranked conflict resolution, and traceable answers that keep the model from free-styling facts."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, RAG, Tool Calling]
 ---
 
 "Where is my rider?"—if the AI agent answers with a three-day-old delivery note from the knowledge base, the answer is guaranteed wrong. Order status, rider location, inventory counts—this information changes every second; refund policies, check-in rules, after-sales processes may change once every few months. Mixing these two kinds of information into one retrieval store is one of the most common architecture mistakes in smart customer service.
 
-This is the seventh article in an experience-sharing series on "AI customer service product and engineering practice." The question comes from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform: **when smart customer service must integrate merchant knowledge bases, platform rules, order data, and real-time fulfillment information simultaneously, how do you design the coordination between RAG retrieval augmentation and business tool calls, solving knowledge-update lag, retrieval conflicts, and inaccurate model generation?**
+This is the seventh article in an experience-sharing series on "AI customer service product and engineering practice," drawn from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform. In this post I want to share **how to design the coordination between RAG retrieval augmentation and business tool calls when smart customer service must integrate merchant knowledge bases, platform rules, order data, and real-time fulfillment information simultaneously—solving knowledge-update lag, retrieval conflicts, and inaccurate model generation**.
 
-The answer condenses to one sentence: **static via retrieval, dynamic via API**. But the boundary division, conflict resolution, and traceability mechanisms behind that sentence are where the points are.
+The design condenses to one sentence: **static via retrieval, dynamic via API**. But the boundary division, conflict resolution, and traceability mechanisms behind that sentence are where the real work lies.
 
 <!-- truncate -->
 
 ![Illustration: Keeping static retrieval in sync with live business data](/img/blog/interview-series/local-07-rag-tool-sync.jpg)
 
-## What This Question Tests
+## Three Key Points in RAG–Tool Coordination
 
-1. Whether you understand **the applicable boundaries of RAG vs. Tool Use**—which knowledge should be retrieved and which facts must be queried.
-2. Whether you can design **knowledge freshness management and multi-source conflict resolution**, handling cases where platform rules contradict merchant claims.
-3. Whether you can **control hallucination through result verification**, making answers traceable rather than model free-styling.
+1. **Understand the applicable boundaries of RAG vs. Tool Use**—which knowledge should be retrieved and which facts must be queried.
+2. **Design knowledge freshness management and multi-source conflict resolution**, handling cases where platform rules contradict merchant claims.
+3. **Control hallucination through result verification**, making answers traceable rather than model free-styling.
 
-## My Answer Framework
+## Overall Approach
 
 ### Step 1: Draw the Boundary Between RAG and Tool Calls
 

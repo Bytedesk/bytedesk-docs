@@ -1,26 +1,27 @@
 ---
 slug: ecommerce-14-metrics-anomaly
 title: "Complaints Rising After a Model Upgrade: A Real Metrics Attribution Retrospective"
+description: "After a model upgrade the dashboards improve while complaints climb — one of the two metric sets must be lying. This post shares an attribution retrospective — ruling out interference first, funnel decomposition, conversation clustering and segmentation, a four-way root-cause framework, and hypothesis-first validation."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Metrics Attribution, Data Analysis]
 ---
 
 This is the classic "numbers fighting numbers" scenario in AI customer service operations: after a big model upgrade, the dashboards look great — intelligent resolution rate up, human transfer rate down. But user-side signals worsen: complaint rate and repeat-contact rate both climb. Two metric sets point in opposite directions; one of them must be lying. The product manager's job is to find out which one, and why.
 
-This post is part of an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an intelligent service product manager at a large general e-commerce platform: **after an LLM upgrade, resolution rate improves and transfer rate drops, yet complaints and repeat contacts rise. How do you use service-chain decomposition, user segmentation, conversation analysis, and experimental validation to locate the problem — and determine whether model capability, knowledge quality, interaction design, or business process caused the shift?**
+This post is part of an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an intelligent service product manager at a large general e-commerce platform. In this post I want to share **how to use service-chain decomposition, user segmentation, conversation analysis, and experimental validation to locate the problem when an LLM upgrade improves resolution rate and drops transfer rate yet complaints and repeat contacts rise — and determine whether model capability, knowledge quality, interaction design, or business process caused the shift.**
 
-This is a typical real-world case question, testing attribution analysis under metric divergence plus a "data + experiment" methodology.
+This is a typical real-world case: attribution analysis under metric divergence plus a "data + experiment" methodology.
 
 <!-- truncate -->
 
 ![Illustration: Attributing and rolling back a post-upgrade complaint spike](/img/blog/interview-series/ecommerce-14-metrics-anomaly.jpg)
 
-## What This Question Tests
+## Two Key Points in Metrics Anomaly Attribution
 
-- **Attribution analysis when metrics diverge**: facing two opposing signal sets, can you systematically locate the root cause instead of hastily blaming the model?
+- **Attribution analysis when metrics diverge**: facing two opposing signal sets, systematically locate the root cause instead of hastily blaming the model.
 - **Data analysis + experimental validation methodology**: hypothesize first, decompose, then experiment — with falsifiable conclusions.
 
-## How I Would Answer
+## The Overall Design
 
 ### Step 1: Verify the data first
 
@@ -52,7 +53,7 @@ This is a typical real-world case question, testing attribution analysis under m
 
 ### A smarter approach: hypothesis first
 
-I would lead with the **most likely hypothesis and verify it first**: the new model answers more "confidently", users believe the problem is solved and leave, the problem remains unsolved, and repeat contacts follow. Hypothesis-first analysis demonstrates more judgment than listing a pile of methods — the value of analysis is closing in on the truth fast, not procedural completeness.
+I would lead with the **most likely hypothesis and verify it first**: the new model answers more "confidently", users believe the problem is solved and leave, the problem remains unsolved, and repeat contacts follow. Hypothesis-first analysis takes more judgment than listing a pile of methods — the value of analysis is closing in on the truth fast, not procedural completeness.
 
 **Stopping the bleeding outranks everything**: complaint rate is a red-line metric; once the upgrade is confirmed as the cause, **roll back or fix immediately**, then optimize. Chasing the optimal solution while the incident burns is putting the cart before the horse.
 

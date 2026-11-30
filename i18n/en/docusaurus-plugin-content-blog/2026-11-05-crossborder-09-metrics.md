@@ -1,26 +1,27 @@
 ---
 slug: crossborder-09-metrics
 title: "AI Customer Service Metrics: Layering, Definitions, and Funnel Attribution"
+description: "'Bot resolution rate 85%' means little until the definition is known—if 'no transfer' counts as resolved, a stalling bot scores well. This post shares a metrics system with defensible semantics: three layers (outcome, process, diagnostic), definitions corrected by repeat-contact data, a funnel attribution chain, and composite-view operations that stop metrics from harming each other."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Metrics, Operations Analytics, FCR]
 ---
 
 "Bot resolution rate 85%"—a great number for a review meeting, until someone asks: how is it defined? If "user didn't transfer to a human" counts as resolved, then a bot that parrots "please wait" while the user silently closes the window also gets counted as "resolved". A metrics system with vague definitions not only fails to guide optimization—it points the team in the wrong direction.
 
-This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. The question: **building the data metrics system for AI customer service—how would you layer the metrics, define their semantics, and establish relational analysis between them?**
+This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. In this post I want to share **how to build the data metrics system for AI customer service: layering the metrics, defining their semantics precisely, and establishing relational analysis between them**.
 
 <!-- truncate -->
 
 ![Illustration: Layered metrics system with funnel attribution](/img/blog/interview-series/crossborder-09-metrics.jpg)
 
-## What This Question Tests
+## Four Key Points in Metrics System Design
 
-- **Systematic metric design**: ability to organize metrics in layers rather than listing them flat.
-- **Definition rigor**: whether every metric has a clear, executable definition.
-- **Relational analysis**: ability to build causal chains between metrics.
-- **Data-driven operations**: how metrics translate into daily monitoring and optimization actions.
+- **Layer the metrics**: outcome, process, and diagnostic layers beat a flat list.
+- **Define before measuring**: every metric needs a clear, executable definition.
+- **Connect the metrics**: causal chains between metrics turn numbers into diagnosis.
+- **Drive operations from data**: metrics must translate into daily monitoring and optimization actions.
 
-## How I Would Answer
+## The Overall Design
 
 I would build three layers—"outcome, process, diagnostic"—and connect them with a funnel.
 

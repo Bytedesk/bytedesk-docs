@@ -44,7 +44,9 @@ MCP設定已從AI批次設定中拆分到獨立檔案：
 
 ## 工具開放策略
 
-預設掃描`com.bytedesk`套件下既有的`@Tool`，但只開放查詢類工具：
+工具暴露以註冊表（ToolEntity）為唯一治理入口，且預設 opt-in 關閉：`bytedesk.ai.mcp.tools.enabled=false` 時，MCP Server 不會掛載任何本地工具；機器人對話中的工具呼叫不受此開關影響，始終按機器人 TabTools 中顯式設定的工具清單解析。
+
+需要讓外部 MCP 客戶端存取 `/mcp` 時再顯式開啟，開啟後實際暴露範圍由 `ToolEntity.enabled` / `mcpExposureMode` / `allowedMethods` 決定：
 
 ```properties
 bytedesk.ai.mcp.tools.enabled=true

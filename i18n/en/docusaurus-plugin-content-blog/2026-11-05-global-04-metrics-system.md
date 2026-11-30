@@ -1,26 +1,27 @@
 ---
 slug: global-04-metrics-system
 title: "Designing an AI Customer Service Metrics System and Diagnosing Regional Resolution-Rate Drops"
+description: "A sudden regional resolution-rate drop can burn a week of iteration capacity if you can only guess at the cause. This post shares a four-layer metrics system built around self-service resolution rate, and a four-step root-cause method for diagnosing regional drops—from quantifying and drilling down to aligning the change calendar and sampling bad cases."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Metrics, Root Cause Analysis]
 ---
 
 At the Monday standup, operations reports a number: "Self-service resolution in one Southeast Asian market dropped 8 points week over week." The room goes quiet—is it model regression? An expired knowledge base? Or did last week's mega-sale bring a wave of questions the knowledge base never covered? Without a metrics system and a methodology, such questions can only be answered by guessing—and a wrong guess burns a week of iteration capacity.
 
-This is the fourth article in our de-identified series "AI Customer Service PM & Developer Interview Questions," drawn from hands-on practice as an AI customer service product manager at a global short-video social platform. This piece unpacks a two-part question: "Design a quantitative metrics system to evaluate the core effectiveness of AI customer service. Follow-up: if resolution rate in a region suddenly drops, how would you use data to locate the problem?"
+This is the fourth article in an experience-sharing series, "AI Customer Service Product and Engineering Practice," drawn from hands-on practice as an AI customer service product manager at a global short-video social platform. In this post I want to share **a quantitative metrics system for evaluating the core effectiveness of AI customer service, and how to use data to locate the problem when resolution rate in a region suddenly drops**.
 
 <!-- truncate -->
 
 ![Illustration: Core metrics dashboard with regional drill-down](/img/blog/interview-series/global-04-metrics-system.jpg)
 
-## What This Question Tests
+## Four Key Points in Metrics-System Design
 
-1. **Structured metrics thinking**: can you expand layer by layer from a North Star metric instead of listing twenty metrics flat? Do you have the concept of a "metrics tree"?
-2. **Anti-gaming awareness**: do you realize any single metric gets "optimized" into side effects—self-service resolution can be inflated simply by never transferring to humans? **Pairing efficiency/cost metrics with experience guardrail metrics** is the mark of a mature PM.
-3. **Root-cause methodology**: the follow-up tests troubleshooting thinking—when facing a falling number, do you have the standard sequence "quantify → drill down → align with changes → sample and verify," rather than glancing around randomly?
-4. **Global perspective**: do you instinctively drill down by region and language?
+1. **Structured metrics thinking**: expand layer by layer from a North Star metric instead of listing twenty metrics flat—the "metrics tree" concept is the backbone.
+2. **Anti-gaming awareness**: any single metric gets "optimized" into side effects—self-service resolution can be inflated simply by never transferring to humans. **Pairing efficiency/cost metrics with experience guardrail metrics** is the mark of a mature system.
+3. **Root-cause methodology**: when facing a falling number, follow the standard sequence "quantify → drill down → align with changes → sample and verify," rather than glancing around randomly.
+4. **Global perspective**: drill down by region and language instinctively.
 
-## How I Would Answer
+## The Overall Design
 
 ### 1. The Metrics System: Four Layers
 
@@ -36,7 +37,7 @@ This is the fourth article in our de-identified series "AI Customer Service PM &
 
 The key principle: **every efficiency/cost metric must be paired with an experience guardrail metric**. Example: handoff rate falls, but CSAT falls with it—that is not improvement, that is hard answering.
 
-### 2. Follow-up: A Four-Step Method for Regional Resolution Drops
+### 2. Diagnosing Regional Resolution Drops: A Four-Step Method
 
 Follow the rhythm "quantify first, then drill down, then attribute":
 

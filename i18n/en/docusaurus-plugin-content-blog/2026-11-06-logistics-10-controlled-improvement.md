@@ -1,29 +1,30 @@
 ---
 slug: logistics-10-controlled-improvement
 title: "An Agent That Gets Stronger with Use: Failure Attribution, Strategy Optimization, and the Version Iteration Loop"
+description: "An agent that peaks at launch lacks not point fixes but a closed loop turning operational data into the next version's capability. This post shares a controlled self-evolution mechanism — full trace collection, attribution across seven layers, one layer per change, and every change gated behind evaluation and staged rollout."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, AI Agent, Failure Attribution, Continuous Iteration]
 ---
 
 Three months after launch, the support agent's resolution rate is stuck at 70%; digging through bad cases, dozens of "expedite request never went through" complaints arrive every week, each handled manually by operations and closed; the product manager wants to optimize but cannot say whether the problem lies in intent recognition, knowledge retrieval, or tool calls; a revised prompt finally ships, and complaints climb the next week—because nobody ran regression, fixing scenario A while breaking scenario B. An agent that peaks at launch and grows mediocre with use lacks not point fixes but a closed loop that turns operational data into the next version's capability.
 
-This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. The question: **to build a self-evolution mechanism for a logistics AI agent, how would you combine failure cases, excellent human service records, and agent execution traces to complete problem attribution, strategy optimization, evaluation validation, and version iteration?** This question decides whether the agent gets stronger with use—or peaks at launch.
+This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. In this post I want to share **how to combine failure cases, excellent human service records, and agent execution traces into a self-evolution mechanism for a logistics AI agent, completing problem attribution, strategy optimization, evaluation validation, and version iteration.** This loop decides whether the agent gets stronger with use—or peaks at launch.
 
 <!-- truncate -->
 
-![Collect redacted evidence → Diagnose by layer → Propose reviewed changes → Evaluate, stage, and roll back](/img/blog/logistics-agent/10-controlled-improvement-en.svg)
+![Collect redacted evidence → Diagnose by layer → Propose reviewed changes → Evaluate, stage, and roll back](/img/blog/logistics-agent/10-controlled-improvement.jpg)
 
-## What This Question Tests
+## Five Key Design Points in the Self-Evolution Loop
 
-- **Data loop awareness**: whether execution traces, failure cases, excellent human conversations, and user feedback are fully collected and connected.
-- **Attribution ability**: whether you can locate problems by layer—intent, knowledge, planning, tools, or permission phrasing—rather than vaguely blaming "the model".
+- **Data loop awareness**: execution traces, failure cases, excellent human conversations, and user feedback fully collected and connected.
+- **Attribution ability**: locating problems by layer—intent, knowledge, planning, tools, or permission phrasing—rather than vaguely blaming "the model".
 - **Strategy optimization mix**: how knowledge, retrieval, prompts, workflows, tools, and models are applied to the right problem.
-- **Validation capability**: whether offline evaluation, staged rollout, A/B testing, and rollback form a complete chain.
-- **Operating mechanism**: whether prioritization, ownership, and version management are institutionalized.
+- **Validation capability**: offline evaluation, staged rollout, A/B testing, and rollback forming a complete chain.
+- **Operating mechanism**: prioritization, ownership, and version management institutionalized.
 
-## How I Would Answer
+## The Overall Design
 
-If I were to build this self-evolution mechanism, I would first be clear: the essence of self-evolution is **turning operational data into the next version's capability**, not letting the model rewrite its own rules. My approach in one sentence: **collect traces in full, attribute across seven layers, prescribe remedies by layer, and gate every change behind evaluation and staged rollout.**
+In building this self-evolution mechanism, I would first be clear: the essence of self-evolution is **turning operational data into the next version's capability**, not letting the model rewrite its own rules. The overall approach in one sentence: **collect traces in full, attribute across seven layers, prescribe remedies by layer, and gate every change behind evaluation and staged rollout.**
 
 ### Step 1: Collect the data first
 

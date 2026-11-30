@@ -1,13 +1,14 @@
 ---
 slug: ecommerce-10-multimodal
 title: "The Multimodal Understanding Pipeline: Teaching the Bot to Read Logistics Screenshots, Defect Photos, and Voice Evidence"
+description: "User help requests are naturally multimodal, yet most bots only accept text. This post shares a multimodal understanding pipeline — type-based routing, OCR and recognition cross-checked with business data, echo-before-execute confirmation, and the compliance red line for evidence materials."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Multimodal, Image Recognition]
 ---
 
 "My parcel has been stuck for three days — here's a screenshot." "The product has a broken corner — photo attached." "Please take my voice message; my elderly parent can't type." User help requests are naturally multimodal, yet most service bots only accept text. A user sends a logistics screenshot and the bot replies "please describe your problem" — the experience collapses on the spot.
 
-This post is part of an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an intelligent service product manager at a large general e-commerce platform: **when users describe problems via images, screenshots, or voice — uploading logistics screenshots, product defect photos, or after-sales evidence — how do you design the multimodal understanding pipeline, combining OCR, image recognition, and speech recognition with product, order, and after-sales data to improve recognition and resolution of complex issues?**
+This post is part of an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an intelligent service product manager at a large general e-commerce platform. In this post I want to share **how to design the multimodal understanding pipeline — combining OCR, image recognition, and speech recognition with product, order, and after-sales data — for users who describe problems via images, screenshots, or voice such as logistics screenshots, product defect photos, or after-sales evidence, improving recognition and resolution of complex issues.**
 
 The key insight: the value of multimodal is not "recognizing it", but **"the recognition matching the business data"**.
 
@@ -15,12 +16,12 @@ The key insight: the value of multimodal is not "recognizing it", but **"the rec
 
 ![Illustration: The multimodal understanding chain for photos, screenshots, and voice](/img/blog/interview-series/ecommerce-10-multimodal.jpg)
 
-## What This Question Tests
+## Two Key Points in the Multimodal Understanding Pipeline
 
-- **Product-level integration of multimodal tech**: whether you can organize OCR, image recognition, ASR, and multimodal LLMs into one reliable pipeline, instead of listing buzzwords.
+- **Product-level integration of multimodal tech**: organizing OCR, image recognition, ASR, and multimodal LLMs into one reliable pipeline, instead of listing buzzwords.
 - **Cross-validation awareness**: how recognized tracking numbers, defects, and evidence get compared against order and after-sales data before driving automation.
 
-## How I Would Answer
+## The Overall Design
 
 ### Step 1: The multimodal understanding pipeline
 

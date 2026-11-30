@@ -1,25 +1,26 @@
 ---
 slug: marketplace-07-rag-hallucination
 title: "Right Retrieval, Wrong Answer: Root-Causing and Guarding the RAG Generation Stage"
+description: "The most frustrating RAG failure is retrieving the right chunk and still answering wrong. This post shares a fixed diagnostic order across retrieval relevance, context completeness, prompt design, and model generation, plus citation verification, refusal, and human handoff as trustworthiness safeguards."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, RAG, Hallucination, Quality Assurance]
 ---
 
 The most frustrating moment in a RAG system is not "nothing retrieved" but **the correct answer was retrieved and the model still got it wrong**. The logs show it plainly: the right policy chunk ranked first going into the context, yet the model's answer mixed everything up. Blaming "the model is weak" is the laziest conclusion — how context is organized, how the prompt is written, and how chunks are ordered can each be the real culprit.
 
-This is the seventh post in an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform: **when RAG has already retrieved the relevant knowledge but the model still generates a wrong answer, how would you localize the problem across retrieval relevance, context completeness, prompt design, and model generation — and design citation verification, refusal, and human handoff mechanisms?**
+This is the seventh post in an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform. In this post I want to share **how to localize the problem across retrieval relevance, context completeness, prompt design, and model generation when RAG has already retrieved the relevant knowledge but the model still generates a wrong answer — and how to design the citation verification, refusal, and human handoff mechanisms.**
 
 <!-- truncate -->
 
 ![Illustration: Attribution and fallback when retrieval is right but generation is wrong](/img/blog/interview-series/marketplace-07-rag-hallucination.jpg)
 
-## What This Question Tests
+## Three Key Points in Root-Causing the Generation Stage
 
 - **End-to-end root-cause analysis**: which link to check first, how to check it — a systematic elimination process, not tuning by luck.
 - **Prompt engineering and generation constraints**: how to "frame" the model within the evidence using prompts and output structure.
 - **Trustworthiness safeguards**: citation verification, refusal, and human handoff — the last line of defense for answer credibility.
 
-## How I Would Answer
+## The Overall Design
 
 ### 1. Localization: eliminate link by link, starting from data
 

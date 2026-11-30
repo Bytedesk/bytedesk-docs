@@ -1,26 +1,27 @@
 ---
 slug: ecommerce-08-memory-state
 title: "Short-Term Memory, Dialogue State, and Context Compression: Engineering Long Conversations That Don't Break"
+description: "Long after-sales conversations fail on corrections, topic switches, and next-day returns. This post shares a context engineering design — three memory layers, state-change operations instead of naive appends, compression that never touches slots, and interruption recovery with triple verification."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Context Engineering, Dialogue State Management]
 ---
 
 After-sales conversations fail in a characteristic way: the user first gives a wrong order number and corrects it two turns later; mid-way they say "change the refund to a return"; the next day they come back asking "how did yesterday's case go?" If the system just dumps the whole chat history into the LLM, three accidents are likely: acting on the pre-correction order number, blending the refund and the return into one muddle, and starting from zero when they return the next day.
 
-This post is part of an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an intelligent service product manager at a large general e-commerce platform: **in complex after-sales scenarios where users modify needs mid-conversation, correct earlier information, switch topics, or re-enter after an interruption, how do you design short-term memory, dialogue state management, context compression, and information verification to avoid context pollution, information loss, and wrong reasoning?**
+This post is part of an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an intelligent service product manager at a large general e-commerce platform. In this post I want to share **how to design short-term memory, dialogue state management, context compression, and information verification for complex after-sales scenarios where users modify needs mid-conversation, correct earlier information, switch topics, or re-enter after an interruption — avoiding context pollution, information loss, and wrong reasoning.**
 
-This question tests context engineering — the most underrated hard skill for product managers in the LLM era.
+This is context engineering — the most underrated hard skill for product managers in the LLM era.
 
 <!-- truncate -->
 
 ![Illustration: Short-term memory, dialogue state, and context compression](/img/blog/interview-series/ecommerce-08-memory-state.jpg)
 
-## What This Question Tests
+## Two Key Points in Memory and State Design
 
 - **Context engineering for long and cross-session conversations**: how memory is layered, state persisted, history compressed.
-- **Understanding of engineering pain points like context pollution**: whether you know the traps and fixes for corrections, topic switches, and interruption recovery.
+- **Understanding of engineering pain points like context pollution**: the traps and fixes for corrections, topic switches, and interruption recovery.
 
-## How I Would Answer
+## The Overall Design
 
 ### Step 1: Layered memory design
 

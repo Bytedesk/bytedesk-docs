@@ -1,28 +1,29 @@
 ---
 slug: crossborder-02-peak-surge
 title: "Peak Season Surge: Traffic Shaping, Scheduling, and Degradation for Customer Service"
+description: "Promo-night traffic runs 3-5x daily volume and arrives within hours, turning the peak of revenue into the trough of support reputation. This post shares a peak-protection design in pre-event, during-event, and post-event phases: capacity planning and load testing beforehand, four-level dispatch during the peak, tiered degradation with preset triggers, and reviews that consolidate into the next capacity plan."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, High Concurrency, Peak Protection, Service Degradation]
 ---
 
 Right after midnight on Black Friday, inbound conversations spike to five times the daily volume, human queues exceed an hour, bot APIs start timing out, and users complain in reviews that "support is unreachable". For many e-commerce teams this is a realistic picture of the biggest sales night: the peak of revenue often becomes the trough of support reputation.
 
-This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. The question: **during major promotions and concentrated new-product launches, consultation volume surges in a short time. How would you design a solution across system architecture, bot concurrency, request prioritization, human agent scheduling, and service degradation to keep the system stable and the experience intact?** It is a classic "pre-event plan—during-event dispatch—post-event review" question.
+This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. In this post I want to share **a peak-protection solution for the consultation surge during major promotions and concentrated new-product launches: how to shape the system architecture and bot concurrency, prioritize requests, schedule human agents, and design service degradation so the system stays stable and the experience intact**.
 
 <!-- truncate -->
 
 ![Illustration: Peak shaving, queuing, and degradation safeguards under a promotional traffic surge](/img/blog/interview-series/crossborder-02-peak-surge.jpg)
 
-## What This Question Tests
+## Four Key Points in Peak Protection Design
 
-- **High-concurrency architecture thinking**: understanding of peak shaving, elastic scaling, caching, and asynchronization.
-- **Priority management**: ability to separate urgent from routine and allocate scarce resources to high-value scenarios.
-- **Resource scheduling**: understanding of elastic bot-human cooperation and shift planning.
-- **Risk fallback awareness**: ability to design degradation plans for extreme cases that protect the core experience.
+- **Architecture absorbs the spike**: peak shaving, elastic scaling, caching, and asynchronization carry the load.
+- **Scarce resources are prioritized**: urgent is separated from routine, and scarce capacity goes to high-value scenarios.
+- **Scheduling stays elastic**: bot-human cooperation and shift planning flex with the queue.
+- **Degradation is pre-designed**: fallback plans for extreme cases protect the core experience.
 
-## How I Would Answer
+## The Overall Design
 
-I would structure the answer across "pre-event—during-event—post-event", with one goal: the system must not collapse, and scarce resources must go to the users and problems that matter most.
+I would structure the design across "pre-event—during-event—post-event", with one goal: the system must not collapse, and scarce resources must go to the users and problems that matter most.
 
 ### Pre-event: capacity planning and preparation
 

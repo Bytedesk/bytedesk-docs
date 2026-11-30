@@ -125,11 +125,17 @@ bytedesk.custom.terms-of-service-url=https://www.weiyuai.cn/pages/terms.html
 
 | Parameter | Description | Example Value | Docker Environment Variable |
 | :------- | :---------------------- | :------- | :------- |
-| `aliyun.region.id` | Alibaba Cloud region ID | `cn-hangzhou` | `ALIYUN_REGION_ID: cn-hangzhou` |
-| `aliyun.access.key.id` | Alibaba Cloud AccessKey ID | - | `ALIYUN_ACCESS_KEY_ID:` |
-| `aliyun.access.key.secret` | Alibaba Cloud AccessKey secret | - | `ALIYUN_ACCESS_KEY_SECRET:` |
-| `aliyun.sms.signname` | SMS sign name | `Weiyu` | `ALIYUN_SMS_SIGNNAME: Weiyu` |
-| `aliyun.sms.templatecode` | SMS template code | `SMS_xxxxxxxxx` | `ALIYUN_SMS_TEMPLATECODE: SMS_xxxxxxxxx` |
+| `bytedesk.aliyun.enabled` | Enable Alibaba Cloud OSS uploads | `false` | `BYTEDESK_ALIYUN_ENABLED: false` |
+| `bytedesk.aliyun.region-id` | Alibaba Cloud region ID | `cn-hangzhou` | `BYTEDESK_ALIYUN_REGION_ID: cn-hangzhou` |
+| `bytedesk.aliyun.access-key-id` | Alibaba Cloud AccessKey ID | - | `BYTEDESK_ALIYUN_ACCESS_KEY_ID:` |
+| `bytedesk.aliyun.access-key-secret` | Alibaba Cloud AccessKey secret | - | `BYTEDESK_ALIYUN_ACCESS_KEY_SECRET:` |
+| `bytedesk.aliyun.oss.endpoint` | OSS endpoint | `https://oss-cn-shenzhen.aliyuncs.com` | `BYTEDESK_ALIYUN_OSS_ENDPOINT` |
+| `bytedesk.aliyun.oss.base-url` | Base URL for OSS objects | `https://bytedesk.oss-cn-shenzhen.aliyuncs.com` | `BYTEDESK_ALIYUN_OSS_BASE_URL` |
+| `bytedesk.aliyun.oss.bucket-name` | OSS bucket name | `bytedesk` | `BYTEDESK_ALIYUN_OSS_BUCKET_NAME` |
+| `bytedesk.aliyun.sms.sign-name` | SMS sign name | `微语` | `BYTEDESK_ALIYUN_SMS_SIGN_NAME: 微语` |
+| `bytedesk.aliyun.sms.template-code` | SMS template code | `SMS_xxxxxxxxx` | `BYTEDESK_ALIYUN_SMS_TEMPLATE_CODE: SMS_xxxxxxxxx` |
+
+`enabled` controls OSS uploads only; SMS and email continue using the shared AccessKey settings regardless of this switch.
 
 ### Related resources
 

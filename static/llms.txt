@@ -1,0 +1,114 @@
+# Bytedesk (微语) Documentation
+
+> Bytedesk — also known as Weiyu (微语) — is an open-source, AI-powered omnichannel customer service and team collaboration platform. It combines enterprise IM, online customer service, AI agents / chatbots, a knowledge base, ticketing, a call center, WebRTC audio & video support, and workflow automation. It can be self-hosted (community edition under the Business Source License 1.1) or purchased as enterprise / platform editions with commercial support.
+> This file describes the official documentation at https://www.weiyuai.cn/docs/ and is intended for LLMs and AI agents (GEO / AI search). The site has three locales: English (default, `/docs/docs/...`), Simplified Chinese (`/docs/zh-CN/docs/...`) and Traditional Chinese (`/docs/zh-TW/docs/...`). Most pages are written in Chinese; English and Traditional Chinese locales mirror the same paths.
+
+Key facts:
+
+- Product names: Bytedesk (international), 微语 / Weiyu (Chinese market). Both names refer to the same product.
+- Main website: https://www.weiyuai.cn/ · Documentation: https://www.weiyuai.cn/docs/ · Blog: https://www.weiyuai.cn/docs/blog
+- Source code: https://github.com/Bytedesk/bytedesk · Docker compose: https://github.com/Bytedesk/bytedesk-docker-compose
+- Open-source license: Business Source License 1.1 — commercial use inside a company is allowed; reselling, SaaS hosting, or offering it as a paid service requires a commercial license.
+- Editions: Community (free, open source, single tenant), Enterprise (single tenant, cluster support, private deployment package), Platform (multi-tenant SaaS, cluster support), Source (full source code, per-module pricing). Most editions require a `licenseKey` obtained from the official admin console.
+- Tech stack: Java 21 + Spring Boot (Maven monorepo, `modules/*`, `channels/*`, `starter`), MySQL / PostgreSQL / Oracle / KingBase / H2, Redis, Liquibase migrations, Netty WebSocket + MQTT; React + TypeScript + Ant Design frontends (admin console, agent workspace, visitor chat), Flutter and UniApp mobile apps.
+- Default ports: HTTP `9003`, WebSocket `9885`. Default login for a fresh community install: `admin@email.com` / `admin`.
+- Default admin / agent / visitor consoles on the hosted demo: https://www.weiyuai.cn/admin/ · https://www.weiyuai.cn/agent/ · https://www.weiyuai.cn/reactdemo/
+- AI providers: Spring AI based integration with OpenAI, DeepSeek, ZhipuAI, Anthropic, Moonshot, MiniMax, Baidu, Tencent, Alibaba DashScope, Volcengine, OpenRouter, SiliconFlow, Ollama, LM Studio, llama.cpp, and platforms such as Dify, FastGPT, MaxKB, RAGFlow, Coze, n8n.
+- Pages are Markdown rendered by Docusaurus. Replace `/docs/docs/<path>` with `/docs/zh-CN/docs/<path>` for the Simplified Chinese version of the same page, or `/docs/zh-TW/docs/<path>` for Traditional Chinese.
+
+## Getting started
+
+- [Introduction](https://www.weiyuai.cn/docs/docs/intro): Overview of the platform, architecture, use cases and core modules.
+- [Admin console quick start (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/manual/admin/gettting_started): First-day setup — log in to the admin console, configure organization, agents, work groups, channels, knowledge base and tickets.
+- [Agent workspace quick start (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/manual/agent/gettting_started): How agents handle conversations, tickets and tasks in the agent workspace.
+- [Visitor chat quick start (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/manual/chat/gettting_started): The visitor-side chat window, anonymous chat, login and tickets.
+- [FAQ (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/faq): Frequent integration and deployment questions, including how to run without an LLM and how to apply for a `licenseKey`.
+- [Pricing and editions (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/payment): Community vs. Enterprise vs. Platform vs. Source editions and module pricing.
+
+## Deployment
+
+- [Deployment guides (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/category/deploy): All deployment articles.
+- [Docker deployment (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/deploy/docker): Recommended production path using the bytedesk-docker-compose repository (MySQL, Redis, ArtemisMQ, Elasticsearch, Bytedesk).
+- [Jar deployment (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/deploy/jar): Run the Spring Boot JAR with JDK 21.
+- [Source deployment (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/deploy/source): Build from source with Maven.
+- [Configuration (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/deploy/config): Property files per profile (`local`, `prod`, `open`, `noai`, `kingbase`), brand customization, encrypted secrets with Jasypt.
+- [Cluster deployment (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/deploy/cluster): Multi-node deployment.
+- [Baota panel deployment (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/deploy/baota): Deploy via the Baota (宝塔) server panel.
+- [Dependencies (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/deploy/depend/docker): Installing MySQL, Redis, Elasticsearch, ArtemisMQ / RabbitMQ, MinIO / RustFS, Nginx, JDK, Ollama, Kubernetes, and Chinese databases (Dameng, KingBase).
+- [License key (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/development/license): How to apply for and configure a `licenseKey` (trial or commercial).
+
+## User manual
+
+- [User manual index (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/category/manual): Admin, agent and visitor guides.
+- [Admin console](https://www.weiyuai.cn/docs/zh-CN/docs/category/admin-dashboard): Organization & members, roles, notifications, email, SMS, tasks.
+- [Customer service admin (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/manual/admin/service/agent): Agents, work groups, unified routing entry, threads, messages, tags, quick buttons, forms, holidays, workflows.
+- [Knowledge base & help center (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/manual/admin/kb/article): Help center articles, LLM knowledge base, auto reply, quick replies, taboo words, upload records.
+- [AI & robots (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/manual/admin/ai/robot): Robots, agents, prompts, LLM models, tools, skills, MCP.
+- [Tickets (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/manual/admin/ticket/data): Ticket data, processes (Flowable workflows) and settings / SLA.
+- [CRM (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/manual/admin/crm/customer): Customers, leads, opportunities, contracts, products, tenders.
+- [Data analysis (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/manual/admin/bi): Service, ticket and robot analytics.
+- [Quality inspection (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/manual/admin/quality): AI quality inspection.
+- [Open platform (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/manual/admin/open): API keys and third-party access.
+- [Agent workspace](https://www.weiyuai.cn/docs/zh-CN/docs/category/agent-dashboard): Agent threads, contacts, tasks, tickets, remote assistance, AI assistant.
+- [Visitor side](https://www.weiyuai.cn/docs/zh-CN/docs/category/访客端): Visitor chat, login, tickets.
+
+## Channels (customer touchpoints)
+
+- [All channels (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/category/channel): Every supported integration channel.
+- [Website / Web / H5 (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/channel/web): Embed the chat widget in any website.
+- [React (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/channel/react) · [Vue (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/channel/vue) · [Angular (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/channel/angular) · [Svelte (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/channel/svelte) · [Next.js (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/channel/nextjs): Frontend framework SDKs.
+- [Android (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/channel/android) · [iOS (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/channel/ios) · [Flutter (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/channel/flutter) · [UniApp (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/channel/uniapp): Mobile SDKs.
+- [WeChat customer service (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/channel/wechat_kf) · [WeChat official account (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/channel/wechat_mp) · [WeCom / WeChat Work (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/channel/wechat_work) · [WeChat mini program (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/channel/mini).
+- [Feishu / Lark (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/channel/feishu) · [DingTalk (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/channel/dingtalk).
+- [E-commerce (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/integration/shop): Taobao, Tmall, JD, Pinduoduo, Douyin, Doudian, Shopify, WooCommerce, Magento, Lazada, Opencart, PrestaShop, WordPress.
+- [Social & messaging (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/category/channel): WhatsApp, Facebook, Instagram, Telegram, LINE, Slack, Discord, Kakao, Zalo, Weibo, Xiaohongshu, Kuaishou, Bilibili, Threads, Baidu.
+
+## AI, LLM providers and agents
+
+- [AI agents overview (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/agents/intro): Agent portfolio — customer service assistant, pre-sales, sales, after-sales, voice service and operations agents, plus the ask-user-question feature.
+- [LLM providers (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/category/provider): Model integrations by type — chat, embedding, rerank, vision, OCR, ASR / TTS, voice cloning, content safety, memory, tools, multi-agent, observability.
+- [OpenAI (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/openai) · [DeepSeek (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/deepseek) · [ZhipuAI (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/zhipu) · [Anthropic (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/anthropic) · [Moonshot (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/moonshot) · [MiniMax (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/minimax).
+- [Ollama (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/ollama) · [LM Studio (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/lm_studio) · [llama.cpp (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/llama_cpp): Local / self-hosted models.
+- [DashScope / Qwen (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/dashscope) · [Volcengine / Doubao (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/volcengine) · [Baidu / ERNIE (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/baidu) · [Tencent Hunyuan (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/tencent) · [OpenRouter (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/openrouter) · [SiliconFlow (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/siliconflow).
+- [Dify (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/llm_dify) · [FastGPT (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/llm_fastgpt) · [MaxKB (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/llm_maxkb) · [RAGFlow (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/llm_ragflow) · [Coze (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/llm_coze) · [n8n (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/llm_n8n) · [Xinference (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/llm_xinference) · [LiteLLM (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/provider/litellm): Agent / orchestration platforms.
+- [Elasticsearch vector store setup (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/deploy/depend/elasticsearch): Installing and configuring Elasticsearch for knowledge base / RAG retrieval.
+
+## Voice, video and call center
+
+- [Call center (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/callcenter/intro): AI call center — inbound, outbound, IVR, agent collaboration; FreeSWITCH based, plus Asterisk, Kamailio, OpenSIPS and gateway / phone hardware (Dinstar, Fanvil, Newrock, Avaya).
+- [WebRTC audio & video customer service (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/webrtc/intro): Audio calls, video calls, screen sharing, remote assistance; Janus and coturn / STUN-TURN setup.
+- [Digital human service (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/digital-human-service/intro): Digital human avatars with realtime TTS (in development).
+
+## Developer reference
+
+- [Development & API reference (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/category/development): REST APIs (login, visitor, thread, message, token, organization, work group, agent, robot), WebSocket / MQTT / STOMP real-time messaging, webhooks, SSO, gRPC, push notifications, iframe embedding, multi-org / SaaS mode.
+- [Thread API (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/development/thread_api) · [Message API (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/development/message_api) · [Visitor API (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/development/visitor_api) · [Token API (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/development/token_api).
+- [Webhook (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/development/webhook) · [SSO (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/development/sso) · [WebSocket / MQTT (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/development/mqtt) · [gRPC (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/development/grpc).
+- [System integration (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/category/integration): E-commerce order / product integration, visitor user system, VIP levels.
+- [OpenAPI / Swagger](https://api.weiyuai.cn/swagger-ui/index.html) · [API docs](https://www.weiyuai.cn/apidocs/) · [Javadocs](https://www.weiyuai.cn/javadocs/) · [Architecture overview](https://www.weiyuai.cn/architecture.html).
+
+## Product modules
+
+- [Module overview (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/category/modules): Enterprise IM, customer service, AI, knowledge base, tickets, workflows, CRM, forms & surveys, forums, marketing, VOC, social, training, data visualization, MCP, open platform.
+- [Knowledge base (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/modules/kbase) · [Tickets (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/modules/ticket) · [Workflows (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/modules/workflow) · [CRM (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/modules/crm) · [AI assistant (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/modules/ai).
+- [Team collaboration apps (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/todo/intro): Weiyu Todo (待办) · [Kanban (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/kanban/intro) · [Drive (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/disk/intro) · [Docs (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/office/intro) · [Meet (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/meet/intro) · [Assistant (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/assistant/intro).
+- [Plugins (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/category/plugins): FreeSWITCH call center, Jitsi meet, BI, Kanban, remote, video.
+
+## Industry solutions
+
+- [All industry solutions (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/category/solution): Government, healthcare, education, e-commerce retail, finance, real estate, automotive, travel, gaming, legal, universities, internal help centers, customer acquisition, outbound / inbound AI calls, ticket after-sales, queue-number systems and more.
+
+## Operations, performance and comparisons
+
+- [Ops monitoring (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/category/ops-monitoring): Spring Boot Admin monitoring, log monitoring, process guard, AI observability, Kubernetes.
+- [Performance testing (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/category/performance): JMeter plans, cloud (Aliyun / Tencent) and login / message / robot / workgroup benchmarks.
+- [Comparisons (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/category/compare): Bytedesk vs. Intercom, Zendesk, Slack, Meiqia, Qiyu, Qimo, Zhichi, Tencent Qidian.
+- [Xinchuang / domestic stack (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/xinchuang): Running on Chinese CPUs, OS and databases (信创).
+
+## Optional
+
+- [Blog](https://www.weiyuai.cn/docs/blog): Release notes, engineering notes and AI customer service playbooks.
+- [Change log (zh-CN)](https://www.weiyuai.cn/docs/zh-CN/docs/change_log).
+- [Traditional Chinese (zh-TW) documentation](https://www.weiyuai.cn/docs/zh-TW/docs/intro).
+- [Contact](https://www.weiyuai.cn/contact.html) · [Privacy policy](https://www.weiyuai.cn/privacy.html).
+- [GitHub repository](https://github.com/Bytedesk/bytedesk) · [License (BSL 1.1)](https://github.com/Bytedesk/bytedesk/blob/main/LICENSE).

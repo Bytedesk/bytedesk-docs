@@ -123,7 +123,6 @@ const config: Config = {
             "./src/css/navbar-dropdown-fix.css",
             "./src/css/simple-dropdown-fix.css",
             "./src/css/ultimate-dropdown-fix.css",
-            "./src/css/docs-section-tabs.css",
           ],
         },
       } satisfies Preset.Options,

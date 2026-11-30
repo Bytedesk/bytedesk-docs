@@ -1,29 +1,30 @@
 ---
 slug: logistics-03-multi-intent-orchestration
 title: "Three Requests in One Sentence: Intent Decomposition and Task Orchestration for Compound Logistics Needs"
+description: "Compound requests test decomposition, orchestration, and state management, not generation ability. This post shares how to split compound intents and fill slots, build the task tree from business dependencies, double-confirm risky writes, persist state for resumable execution, and report results item by item."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Intent Recognition, Task Orchestration, Logistics Support]
 ---
 
 "Check why it's delayed, reschedule to tomorrow, and apply for a shipping-fee refund." The user sees one matter; the system sees three completely different actions: a read-only query, a medium-risk write, and a money approval. The classic bot failure is treating it as a single tool call—answer the delay reason and reply "all handled", never rescheduling, never filing the claim; when the user finds the package still on the old schedule the next day, trust is gone. Compound requests test not the model's generation ability, but decomposition, orchestration, and state management.
 
-This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. The question: **when a user raises compound requests such as "check the logistics exception reason, modify the delivery time, and apply for shipping-fee compensation", how would you design the AI Agent's intent recognition, task decomposition, tool calling, and multi-step execution flow?** This is the watershed between task-oriented agents and Q&A bots.
+This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. In this post I want to share **the AI Agent's intent recognition, task decomposition, tool calling, and multi-step execution flow design for compound requests such as "check the logistics exception reason, modify the delivery time, and apply for shipping-fee compensation".** This is the watershed between task-oriented agents and Q&A bots.
 
 <!-- truncate -->
 
-![Split goals and fields → Build task dependencies → Authorize and execute step by step → Report each outcome](/img/blog/logistics-agent/03-multi-intent-orchestration-en.svg)
+![Split goals and fields → Build task dependencies → Authorize and execute step by step → Report each outcome](/img/blog/logistics-agent/03-multi-intent-orchestration.jpg)
 
-## What This Question Tests
+## Five Key Design Points in Multi-Intent Orchestration
 
-- **Multi-intent recognition and slot extraction**: ability to split one sentence into multiple requests and complete key parameters such as tracking number, time, and address.
-- **Task decomposition and dependency orchestration**: ability to identify ordering dependencies among subtasks and form an executable task tree or DAG.
-- **Tool call design**: whether parameter validation, idempotency, timeout retry, and outcome verification are complete.
+- **Multi-intent recognition and slot extraction**: splitting one sentence into multiple requests and completing key parameters such as tracking number, time, and address.
+- **Task decomposition and dependency orchestration**: identifying ordering dependencies among subtasks and forming an executable task tree or DAG.
+- **Tool call design**: parameter validation, idempotency, timeout retry, and outcome verification must be complete.
 - **Multi-step state management**: how to handle interrupted resumption, partial success, and failure rollback.
 - **Interaction design**: follow-up clarification, double confirmation, and structured feedback that respect user experience.
 
-## How I Would Answer
+## The Overall Design
 
-If I were responsible for this, I would treat it as a **multi-task orchestration problem**, not a comprehension problem. My approach in one sentence: **split intents and fill slots without guessing, build the task tree from business dependencies, validate each step with double confirmation, persist state for resumable execution, and report results item by item.**
+In this effort, I would treat it as a **multi-task orchestration problem**, not a comprehension problem. The overall approach in one sentence: **split intents and fill slots without guessing, build the task tree from business dependencies, validate each step with double confirmation, persist state for resumable execution, and report results item by item.**
 
 ### Step 1: Decompose intents, extract slots, and follow up on missing information
 

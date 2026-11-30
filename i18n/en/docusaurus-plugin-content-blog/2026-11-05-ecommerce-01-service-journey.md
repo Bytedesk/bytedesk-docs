@@ -1,32 +1,33 @@
 ---
 slug: ecommerce-01-service-journey
 title: "Redesigning the E-Commerce Customer Service Journey: Splitting Work Between Bot Self-Service, Quick Actions, and Humans"
+description: "When the help journey is poorly designed, even the strongest model gets burned on pointless interactions. This post shares how to redesign the e-commerce help journey across pre-sales, orders, logistics, and after-sales — triaging between bot self-service, quick actions, and humans on five dimensions, with the architecture, metrics, and experiment sequencing behind it."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Service Journey, Human-AI Collaboration]
 ---
 
 A shopper notices on the order detail page that their parcel has not moved for three days. Their first message to customer service is usually "why is my package stuck?" The two most common bad experiences at this moment: the bot first asks them to pick a problem category and type in the order number, or the bot misses the point for several rounds until the user gives up hunting for the "human agent" entry. When the help journey is poorly designed, even the strongest model gets burned on pointless interactions.
 
-This post is part of an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an intelligent service product manager at a large general e-commerce platform: **across pre-sales consultation, order lookup, logistics exceptions, and refunds/returns, how would you redesign the user help journey and decide the interaction strategy between bot self-service, quick actions, and human service based on user intent, business state, and problem complexity?**
+This post is part of an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an intelligent service product manager at a large general e-commerce platform. In this post I want to share **how to redesign the user help journey across pre-sales consultation, order lookup, logistics exceptions, and refunds/returns, and how to decide the interaction strategy between bot self-service, quick actions, and human service based on user intent, business state, and problem complexity.**
 
-It matters because the question is not about "how the bot answers" but "how the user's problem gets solved fastest". Pre-sales, in-order, and after-sales needs are completely different, so one uniform Q&A logic inevitably fails someone.
+It matters because this is not about "how the bot answers" but "how the user's problem gets solved fastest". Pre-sales, in-order, and after-sales needs are completely different, so one uniform Q&A logic inevitably fails someone.
 
 <!-- truncate -->
 
 ![Illustration: Rebuilding the help journey across self-service, shortcuts, and humans](/img/blog/interview-series/ecommerce-01-service-journey.jpg)
 
-## What This Question Tests
+## Six Key Points in Redesigning the Help Journey
 
-- **Business understanding**: whether you grasp how user needs differ across pre-sales, in-order, and after-sales scenarios.
-- **Experience design**: whether you can spot **interaction cost, repeated description, and waiting time** in the help journey and cut unnecessary steps.
-- **Intelligent interaction**: whether you understand intent recognition, multi-turn dialogue, context management, and task decomposition, and can apply them to concrete service scenarios.
-- **Human-bot collaboration**: whether you can divide responsibilities between bot, quick actions, and human agents without **sacrificing experience for automation rate**.
-- **Technical boundaries**: whether you know where LLMs, RAG, business APIs, rule engines, and Agents each fit in customer service.
-- **Data-driven thinking**: whether you can build metrics such as intelligent resolution rate, first-contact resolution, human transfer rate, and repeat-contact rate, and keep optimizing with them.
+- **Business understanding**: how user needs differ across pre-sales, in-order, and after-sales scenarios.
+- **Experience design**: spotting **interaction cost, repeated description, and waiting time** in the help journey and cutting unnecessary steps.
+- **Intelligent interaction**: intent recognition, multi-turn dialogue, context management, and task decomposition applied to concrete service scenarios.
+- **Human-bot collaboration**: dividing responsibilities between bot, quick actions, and human agents without **sacrificing experience for automation rate**.
+- **Technical boundaries**: where LLMs, RAG, business APIs, rule engines, and Agents each fit in customer service.
+- **Data-driven thinking**: metrics such as intelligent resolution rate, first-contact resolution, human transfer rate, and repeat-contact rate, kept in use for continuous optimization.
 
-## How I Would Answer
+## The Overall Design
 
-I would structure the answer in six steps: define the goal, decompose scenarios, design the triage mechanism, lay out the technical architecture, build the metrics system, and sequence the experiments.
+I would structure the design in six steps: define the goal, decompose scenarios, design the triage mechanism, lay out the technical architecture, build the metrics system, and sequence the experiments.
 
 ### Step 1: Define the business goal and redefine the help journey
 
@@ -45,7 +46,7 @@ The key point: scenarios must not share one fixed Q&A flow; the service strategy
 
 ### Step 3: Build the triage mechanism between bot, quick actions, and humans
 
-This is the heart of the question. I look at five dimensions:
+This is the heart of the design. I look at five dimensions:
 
 1. Is the user's intent clear?
 2. Is the bot's **understanding confidence** high enough?

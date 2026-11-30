@@ -72,7 +72,7 @@ import chat_memory from '/img/chat_memory/chat_memory.png';
 
 - **USER**——訪客說的話
 - **ASSISTANT**——機器人的回覆
-- **SYSTEM**——系統設定（如機器人的人設提示詞）
+- **SYSTEM**——系統設定；機器人的人設提示詞現在隨每次請求即時下發、不再持久化，因此該類型很少出現
 - **TOOL**——機器人呼叫工具（如查詢訂單）的中間過程
 
 使用**刪除**操作可以清空某個會話的全部記憶——例如客戶提出資料刪除請求，或需要清理測試會話時。
@@ -87,7 +87,7 @@ import chat_memory from '/img/chat_memory/chat_memory.png';
 
 **記憶儲存在哪裡？會不會上傳到第三方？**
 
-記憶儲存在您自己伺服器的資料庫中（`SPRING_AI_CHAT_MEMORY` 表，部署時自動建立）。除正常呼叫大模型介面外，不會向任何第三方傳送資料。
+記憶儲存在您自己伺服器的資料庫中（`AI_SESSION` / `AI_SESSION_EVENT` 表，部署時自動建立）。除正常呼叫大模型介面外，不會向任何第三方傳送資料。
 
 **下次再來諮詢，機器人還記得我嗎？**
 
@@ -114,7 +114,7 @@ import chat_memory from '/img/chat_memory/chat_memory.png';
 
 ## 技術背景（選讀）
 
-- 記憶基於 Spring AI `ChatMemory` 實作：每次模型呼叫都會經過 `MessageChatMemoryAdvisor`，由 JDBC 儲存庫持久化到 `SPRING_AI_CHAT_MEMORY` 表。會話 ID 即 threadTopic（如 `org/workgroup/{wgUid}/{visitorUid}`），同一訪客 + 同一工作組/機器人的 topic 保持不變，因此記憶天然跨會話延續；AI 助理會話 topic（`org/robot/llm/{robotUid}/{userUid}/{randomUid}`）帶隨機後綴，每通會話獨立。
+- 記憶基於 Spring AI 2.1 `SessionService` 實作：每次模型呼叫都會經過 `SessionMemoryAdvisor`（已廢棄的 `MessageChatMemoryAdvisor` 的官方替代），由 JDBC 儲存庫持久化到 `AI_SESSION` / `AI_SESSION_EVENT` 表（視窗語意由 `EventFilter.lastN` 實現）。會話 ID 即 threadTopic（如 `org/workgroup/{wgUid}/{visitorUid}`），同一訪客 + 同一工作組/機器人的 topic 保持不變，因此記憶天然跨會話延續；AI 助理會話 topic（`org/robot/llm/{robotUid}/{userUid}/{randomUid}`）帶隨機後綴，每通會話獨立。
 - 機器人級開關：`RobotLlm.memoryEnabled`；視窗大小：`contextMsgCount`。Advisor 鏈在 `AdvisorChainFactory` 中組裝；各廠商服務（`SpringAIDeepseekService`、`ZhipuaiService`、`DashscopeService`）共享同一套基底類別實作。
 - 查詢/刪除介面：`/api/v1/chat/memory/query/org` 與 `/api/v1/chat/memory/delete`，受 `CHAT_MEMORY_*` 權限保護。
 

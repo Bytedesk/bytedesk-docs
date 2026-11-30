@@ -1,26 +1,27 @@
 ---
 slug: ecommerce-06-dialogue-architecture
 title: "Architecture of a Large-Scale Conversational AI System: Balancing Latency, Stability, and Cost"
+description: "A demo bot faces three interrogations in production: traffic spikes, LLM API wobbles, and inference cost. This post shares a six-layer conversational AI architecture and how it balances latency, stability, and cost through tiering, caching, degradation, and circuit breaking."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, System Architecture, High Concurrency]
 ---
 
 An AI customer service bot that shines in a demo faces three interrogations the moment it hits production: will it survive the traffic spike of a mega sale; will the whole service collapse when the LLM API wobbles; and can the inference cost per conversation be measured and reduced. These map to three goals — speed, stability, and cost — that cannot all be maximized at once. Architecture design is fundamentally about ranking them and trading off layer by layer.
 
-This post is part of an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an intelligent service product manager at a large general e-commerce platform: **how would you design a large-scale online conversational AI system covering user input, intent recognition, knowledge retrieval, context management, model inference, tool calls, and human takeover — while balancing response speed, stability, and call cost under high concurrency?**
+This post is part of an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an intelligent service product manager at a large general e-commerce platform. In this post I want to share **how to design a large-scale online conversational AI system covering user input, intent recognition, knowledge retrieval, context management, model inference, tool calls, and human takeover — while balancing response speed, stability, and call cost under high concurrency.**
 
-This is the hardcore kind of system-design question: it tests not any single component, but your ability to assemble all components into a machine that survives production.
+This is hardcore system design: not any single component, but the ability to assemble all components into a machine that survives production.
 
 <!-- truncate -->
 
 ![Illustration: The layered architecture of large-scale dialogue systems](/img/blog/interview-series/ecommerce-06-dialogue-architecture.jpg)
 
-## What This Question Tests
+## Two Key Points in Conversational AI Architecture
 
-- **End-to-end architecture design**: whether you can draw the full chain from access to fallback and articulate each layer's responsibility and boundary.
-- **Performance/stability/cost trade-offs under high concurrency**: whether you bring engineering tools like tiering, caching, degradation, and circuit breaking — not just model quality talk.
+- **End-to-end architecture design**: the full chain from access to fallback, with each layer's responsibility and boundary made explicit.
+- **Performance/stability/cost trade-offs under high concurrency**: engineering tools like tiering, caching, degradation, and circuit breaking — not just model quality talk.
 
-## How I Would Answer
+## The Overall Design
 
 ### Overall architecture: six layers
 

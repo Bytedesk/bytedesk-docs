@@ -1,26 +1,27 @@
 ---
 slug: crossborder-11-ab-testing
 title: "Designing A/B Experiments for New AI Customer Service Features"
+description: "A 2-point resolution lift during a promo proves nothing if the new-user share doubled in the same period. This post shares how to design A/B experiments that hold up: user-ID-hash grouping with balance checks, sample size computed from baseline lift and statistical power, core plus guardrail metrics, stratified reading against Simpson's paradox, and decisions based on business value rather than p-values alone."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, A/B Testing, Experiment Design, Data Analysis]
 ---
 
 After the new bot version launched, resolution rate rose 2 percentage points and the team cheered—until someone noticed a promotion was running in the same period and the new-user share had doubled. Were the 2 points the new feature's credit, or noise from user-mix changes? Without a controlled experiment, no conclusion of "metrics improved after launch" holds up.
 
-This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. The question: **after launching a new AI support feature, how would you design a scientific A/B experiment to verify the real effect—determining group assignment, sample size, duration, core metrics, and guardrail metrics, while ruling out interference from user mix, scenario mix, and business fluctuation?**
+This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. In this post I want to share **how to design a scientific A/B experiment that verifies the real effect of a new AI support feature: group assignment, sample size, duration, core metrics, and guardrail metrics, plus how to rule out interference from user mix, scenario mix, and business fluctuation**.
 
 <!-- truncate -->
 
 ![Illustration: A/B experiment traffic splitting with guardrail metrics](/img/blog/interview-series/crossborder-11-ab-testing.jpg)
 
-## What This Question Tests
+## Four Key Points in Experiment Design
 
-- **Experiment design fundamentals**: random assignment, control concepts, and choice of randomization unit.
-- **Statistical rigor**: sample size calculation, significance, and duration determination.
-- **Metric system design**: distinguishing core metrics from guardrail metrics.
-- **Interference control**: handling Simpson's paradox, scenario-mix changes, and promo-season volatility.
+- **Start from fundamentals**: random assignment, control concepts, and the randomization unit decide validity up front.
+- **Respect the statistics**: sample size calculation, significance, and duration determination are not optional.
+- **Split core and guardrail metrics**: effect and side effects are read separately.
+- **Control interference**: Simpson's paradox, scenario-mix changes, and promo-season volatility each need explicit handling.
 
-## How I Would Answer
+## The Overall Design
 
 I would design the experiment across five aspects: grouping, sample, duration, metrics, and interference control.
 

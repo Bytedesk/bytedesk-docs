@@ -1,25 +1,26 @@
 ---
 slug: marketplace-08-eval-system
 title: "Building an AI Customer Service Evaluation System: Test Sets and Layered Metrics"
+description: "Gut-feel feedback is the most dangerous input in AI iteration. This post shares how to build an evaluation system — test sets from three sources with structured labeling, six layered metrics each with an explicit method, and evaluation wired into CI so a metric drop blocks release."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Evaluation System, LLM Evaluation, Dataset]
 ---
 
 "The new AI version feels a bit better" — this sentence is the most dangerous form of feedback in AI customer service iteration. Without an evaluation system, every prompt tweak, model swap, or retrieval parameter change is flying blind: you don't know why it improved, and you find out it regressed only when users complain. An evaluation system is not a post-launch luxury; it is the foundation that makes continuous iteration possible.
 
-This is the eighth post in an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform: **to build a technical evaluation system for AI customer service, how would you construct test sets covering intent recognition accuracy, retrieval recall, answer correctness, tool-call success rate, task completion rate, and multi-turn dialogue stability — and how would you determine the evaluation method for each metric?**
+This is the eighth post in an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform. In this post I want to share **how to build a technical evaluation system for AI customer service — constructing test sets that cover intent recognition accuracy, retrieval recall, answer correctness, tool-call success rate, task completion rate, and multi-turn dialogue stability, and determining the evaluation method for each metric.**
 
 <!-- truncate -->
 
 ![Illustration: Eval set construction, machine review, and the regression loop](/img/blog/interview-series/marketplace-08-eval-system.jpg)
 
-## What This Question Tests
+## Three Key Points in Evaluation System Design
 
-- **Systematic evaluation design**: six metrics spanning the whole chain from understanding to execution — can you organize them in layers rather than a scattered pile?
+- **Systematic evaluation design**: six metrics spanning the whole chain from understanding to execution, organized in layers rather than a scattered pile.
 - **Combining automated metrics with human evaluation**: which can be computed automatically, which require humans, and how to calibrate an LLM judge — all practical craft.
 - **Dataset construction methodology**: where samples come from, how they are labeled, and how to prevent overfitting determine whether evaluation results are trustworthy.
 
-## How I Would Answer
+## The Overall Design
 
 ### 1. Test set construction: three sources + structured labeling
 

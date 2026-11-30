@@ -1,27 +1,28 @@
 ---
 slug: local-14-offline-online-gap
 title: "Offline Evaluation Up but Online Flat: Suspect the Experiment First, the Pipeline Next, the Model Last"
+description: "Ten points of offline accuracy that vanish after gray release is one of the most demoralizing moments for a customer service AI team. This post shares an attribution order—experiment design first, product pipeline next, model last—using traffic stratification, A/B testing, behavior funnels, and bad-case attribution to pin the gap on model, interaction, tools, or distribution mismatch."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Root Cause Analysis, A/B Testing]
 ---
 
 Offline evaluation accuracy improved by 10 percentage points; after gray release, the online resolution rate did not budge—one of the most demoralizing moments for a customer service AI team. You invested compute, labeling, and engineering time, and the metrics vanished into a black hole. The most dangerous team response is "train another version," because the problem is likely not the model at all.
 
-This is the fourteenth article in an experience-sharing series on "AI customer service product and engineering practice." The question comes from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform: **when an Agent version gains 10 points of offline accuracy but shows no meaningful online resolution improvement after gray release, how do you use traffic stratification, A/B testing, user-behavior funnels, and bad-case attribution to determine whether the problem lies in model capability, product interaction, business tools, or experiment design?**
+This is the fourteenth article in an experience-sharing series on "AI customer service product and engineering practice," drawn from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform. In this post I want to share **how to use traffic stratification, A/B testing, user-behavior funnels, and bad-case attribution to determine whether the problem lies in model capability, product interaction, business tools, or experiment design, when an Agent version gains 10 points of offline accuracy but shows no meaningful online resolution improvement after gray release**.
 
-This question tests systematic attribution—turning "it feels worse online" into locatable, assignable problems.
+The heart of it is systematic attribution—turning "it feels worse online" into locatable, assignable problems.
 
 <!-- truncate -->
 
 ![Illustration: Attributing the gap between offline gains and online reality](/img/blog/interview-series/local-14-offline-online-gap.jpg)
 
-## What This Question Tests
+## Three Key Points in Gap Attribution
 
-1. Whether you can **systematically attribute the online-offline gap**, rather than blaming a single link.
-2. Whether you master **traffic stratification and A/B testing** and can rule out "false problems" first.
-3. Whether you can distinguish **four root causes** (model, interaction, tools, experiment) and prescribe for each.
+1. **Systematically attribute the online-offline gap**, rather than blaming a single link.
+2. **Master traffic stratification and A/B testing** to rule out "false problems" first.
+3. **Distinguish the four root causes** (model, interaction, tools, experiment) and prescribe for each.
 
-## My Answer Framework
+## Overall Approach
 
 My attribution order: "**suspect the experiment first, then the pipeline, and the model last**."
 

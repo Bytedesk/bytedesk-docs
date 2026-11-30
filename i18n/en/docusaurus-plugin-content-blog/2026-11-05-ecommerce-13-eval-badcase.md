@@ -1,26 +1,27 @@
 ---
 slug: ecommerce-13-eval-badcase
 title: "Building an LLM Customer Service Evaluation System: From Eval Sets to Bad Case Regression"
+description: "Launching on gut feeling and rolling back on luck is the real state of many teams. This post shares an evaluation system for LLM customer service — eval sets across seven capability domains, rule-check-plus-judge scoring, offline gating with online experiments, and the Bad Case regression loop."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Evaluation System, LLM Evaluation]
 ---
 
 An LLM-powered customer service bot without an evaluation system is like a patient who never gets checkups — feeling fine does not mean healthy. Worse, every model swap, prompt tweak, or retrieval parameter change leaves nobody sure whether quality improved or regressed. Launching on gut feeling and rolling back on luck is the real state of many teams.
 
-This post is part of an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an intelligent service product manager at a large general e-commerce platform: **how do you build an evaluation system for an LLM customer service bot — covering intent recognition, knowledge recall, factual accuracy, multi-turn dialogue, tool calls, task completion, and safety — with offline evaluation, online experiments, and a Bad Case regression mechanism so model quality keeps improving?**
+This post is part of an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an intelligent service product manager at a large general e-commerce platform. In this post I want to share **how to build an evaluation system for an LLM customer service bot — covering intent recognition, knowledge recall, factual accuracy, multi-turn dialogue, tool calls, task completion, and safety — with offline evaluation, online experiments, and a Bad Case regression mechanism so model quality keeps improving.**
 
-This question tests the completeness of Eval infrastructure and your ability to design the offline—online—regression loop.
+The crux is the completeness of the Eval infrastructure and the design of the offline—online—regression loop.
 
 <!-- truncate -->
 
 ![Illustration: Eval sets, bad case regression, and improvement](/img/blog/interview-series/ecommerce-13-eval-badcase.jpg)
 
-## What This Question Tests
+## Two Key Points in Evaluation System Design
 
-- **Completeness of the evaluation system**: whether capability domains are fully covered and whether eval sets, methods, and gating standards form a system.
-- **Offline—online—regression loop design**: whether evaluation is a continuously running quality machine, not a one-off exercise.
+- **Completeness of the evaluation system**: capability domains fully covered, with eval sets, methods, and gating standards forming a system.
+- **Offline—online—regression loop design**: evaluation as a continuously running quality machine, not a one-off exercise.
 
-## How I Would Answer
+## The Overall Design
 
 ### Step 1: Build the eval set (by capability domain)
 
@@ -51,7 +52,7 @@ The eval set combines **real online sampling** (covering the main scenario distr
 - Online Bad Cases are **auto-attributed** (retrieval/generation/tool/process) → after the fix, **the case and its variants join the regression set** → every change verifies historical Bad Cases do not recur. A fixed bug that returns damages trust more than the first occurrence.
 - Build a **Bad Case dashboard**: trend statistics by scenario, attribution, and severity to guide optimization priorities. The dashboard turns "how many pits remain" from a feeling into a number.
 
-### Two bonus points
+### Two insights worth keeping
 
 **The eval set is an "asset", not a one-time task**: versioned, continuously growing, and looped with online Bad Cases. Looking back a year later, the scale and quality of the eval set almost cap the team's iteration speed.
 

@@ -1,26 +1,27 @@
 ---
 slug: ecommerce-07-rag-accuracy
 title: "Optimizing the RAG Pipeline: From Chunking and Recall to Reranking and Generation Accuracy"
+description: "The knowledge base holds the correct answer, yet the bot still answers wrong — optimization without attribution is gambling. This post shares a stage-by-stage RAG optimization path — semantic chunking, hybrid recall, reranking, generation constraints — plus the fixes for the two classic failure modes."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, RAG, Retrieval Augmented Generation]
 ---
 
 The most common predicament after a RAG system launches: the knowledge base contains a perfectly correct answer, yet the bot still answers wrongly. Should you change chunking? Swap the embedding model? Tune the prompt? Blame the LLM? If you cannot say which link failed, optimization is just gambling.
 
-This post is part of an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an intelligent service product manager at a large general e-commerce platform: **when the bot must simultaneously use the product knowledge base, platform rule base, and real-time order data, how do you design the RAG system — optimizing chunking, recall, reranking, and answer generation — and solve the two classic failure modes of "retrieval is right but the answer is wrong" and "knowledge is right but business state is stale"?**
+This post is part of an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an intelligent service product manager at a large general e-commerce platform. In this post I want to share **how to design the RAG system — optimizing chunking, recall, reranking, and answer generation — when the bot must simultaneously use the product knowledge base, platform rule base, and real-time order data, and how to solve the two classic failure modes of "retrieval is right but the answer is wrong" and "knowledge is right but business state is stale".**
 
-The value of this question is that it forces you to decompose RAG from "we plugged in a vector database" into an attributable, stage-by-stage optimizable engineering pipeline.
+The value of this design is that it decomposes RAG from "we plugged in a vector database" into an attributable, stage-by-stage optimizable engineering pipeline.
 
 <!-- truncate -->
 
 ![Illustration: Optimizing RAG chunking, recall, reranking, and generation accuracy](/img/blog/interview-series/ecommerce-07-rag-accuracy.jpg)
 
-## What This Question Tests
+## Two Key Points in RAG Pipeline Optimization
 
-- **Full-pipeline RAG optimization**: whether you have levers for all four stages — chunking, recall, reranking, generation — not just embedding tweaks.
-- **Attribution ability**: whether you can separate "retrieval problems" from "generation problems" and place each Bad Case in a specific stage.
+- **Full-pipeline RAG optimization**: levers for all four stages — chunking, recall, reranking, generation — not just embedding tweaks.
+- **Attribution ability**: separating "retrieval problems" from "generation problems" and placing each Bad Case in a specific stage.
 
-## How I Would Answer
+## The Overall Design
 
 ### Step 1: Knowledge chunking optimization
 

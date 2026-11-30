@@ -1,6 +1,7 @@
 ---
 slug: global-05-multimodal
 title: "Snap-to-Resolve: Landing Multimodal LLMs in AI Customer Service"
+description: "One photo beats five rounds of 'where exactly is it broken.' This post shares which support pain points image understanding actually solves, and the full implementation path of a snap-to-resolve after-sales feature—image understanding, information completion, rule-engine decisions, and fraud-guarded fallback."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Multimodal, After-Sales]
 ---
@@ -9,20 +10,20 @@ There is a category of support conversation that is always painful: "The thing I
 
 In fact, the user already had the answer in their pocket all along—one photo beats five rounds of interrogation. That is exactly what multimodal LLMs are for: **compressing the user's evidence burden and description burden into a single image.**
 
-This is the fifth article in our de-identified series "AI Customer Service PM & Developer Interview Questions," drawn from hands-on practice as an AI customer service product manager at a global short-video social platform. This piece unpacks: "With many multimodal LLMs released recently, which existing pain points can image/video understanding solve in customer service? Design the implementation path of a concrete feature (for example, a user sending a product photo to consult after-sales)."
+This is the fifth article in an experience-sharing series, "AI Customer Service Product and Engineering Practice," drawn from hands-on practice as an AI customer service product manager at a global short-video social platform. In this post I want to share **which existing pain points image/video understanding can solve in customer service now that multimodal LLMs are widely available, and the implementation path of a concrete feature—for example, a user sending a product photo to consult after-sales**.
 
 <!-- truncate -->
 
 ![Illustration: Product photo recognition cross-checked with order data](/img/blog/interview-series/global-05-multimodal.jpg)
 
-## What This Question Tests
+## Four Key Points in Multimodal Feature Design
 
-1. **Insight into the pain point**: can you name precisely that multimodality solves "users cannot describe the problem clearly"—the biggest friction in support—rather than vaguely praising "multimodal is powerful"?
-2. **End-to-end implementation design**: from image understanding to information completion, from decision to fallback, is the pipeline complete? Or does the answer talk only about model capability without engineering closure?
-3. **Compliance and risk awareness**: for features involving compensation, where is the LLM's boundary? How is fraud prevented? These are two red lines e-commerce scenarios cannot avoid.
-4. **Metric definition**: how do you measure whether the feature works?
+1. **Insight into the pain point**: name precisely that multimodality solves "users cannot describe the problem clearly"—the biggest friction in support—rather than vaguely praising "multimodal is powerful."
+2. **End-to-end implementation design**: from image understanding to information completion, from decision to fallback, keep the pipeline complete. Talking only about model capability without engineering closure leads nowhere.
+3. **Compliance and risk awareness**: for features involving compensation, define the LLM's boundary explicitly and prevent fraud. These are two red lines e-commerce scenarios cannot avoid.
+4. **Metric definition**: measure whether the feature works with explicit effectiveness and guardrail metrics.
 
-## How I Would Answer
+## The Overall Design
 
 ### 1. The Three Pain Points Multimodality Solves
 

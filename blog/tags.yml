@@ -857,3 +857,28 @@ ROI 分析:
   label: 容错设计
   permalink: /fault-tolerance-design
   description: 容错设计：技术、产品与实践要点
+
+反诈:
+  label: 反诈
+  permalink: /anti-fraud
+  description: 反诈：技术、产品与实践要点
+
+远程协助:
+  label: 远程协助
+  permalink: /remote-assist
+  description: 远程协助与远程支持
+
+远程支持:
+  label: 远程支持
+  permalink: /remote-support
+  description: 远程技术支持场景与实践
+
+屏幕共享:
+  label: 屏幕共享
+  permalink: /screen-sharing
+  description: 屏幕共享与远程演示
+
+决策模型:
+  label: 决策模型
+  permalink: /decision-model
+  description: 决策模型：只做选择并给出概率的分类判断，及其在客服系统中的应用

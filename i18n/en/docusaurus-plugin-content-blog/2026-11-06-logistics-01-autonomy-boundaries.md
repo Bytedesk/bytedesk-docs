@@ -1,29 +1,30 @@
 ---
 slug: logistics-01-autonomy-boundaries
 title: "From Answering Questions to Completing Tasks: Designing Autonomy Boundaries for Logistics Agents"
+description: "A Q&A bot can only handle queries; for AI to get things done, how much autonomy to grant is the core product design problem. This post shares how to decompose logistics scenarios by risk, draw AI and human boundaries along four dimensions in three tiers, keep execution a closed loop, and validate with data before scaling."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, AI Agent, Logistics Support, Human-AI Collaboration]
 ---
 
 "My package hasn't moved for three days—chase it for me; nobody's home Friday, reschedule to Saturday; and if it can't be found, I want to file a claim." This is an ordinary logistics inquiry, yet it contains three classes of requests with completely different risk: a query, a modification, and a negotiation. A Q&A bot can only handle the first; for AI to truly get things done, it must autonomously invoke business systems—and how much autonomy to grant is precisely the core product design problem.
 
-This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. The question: **when upgrading traditional intelligent support to a fully managed AI Agent service, how would you decompose core scenarios such as logistics inquiries, exception handling, and after-sales negotiation, and determine the boundaries between AI autonomous execution and human intervention?** This is the "first design question" any logistics support agentification cannot avoid.
+This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. In this post I want to share **how to decompose core scenarios such as logistics inquiries, exception handling, and after-sales negotiation when upgrading traditional intelligent support to a fully managed AI Agent service, and how to determine the boundaries between AI autonomous execution and human intervention.** This is the key design problem any logistics support agentification cannot avoid.
 
 <!-- truncate -->
 
-![Identify the request → Verify facts and rules → Authorize by risk → Verify the outcome](/img/blog/logistics-agent/01-autonomy-boundaries-en.svg)
+![Identify the request → Verify facts and rules → Authorize by risk → Verify the outcome](/img/blog/logistics-agent/01-autonomy-boundaries.jpg)
 
-## What This Question Tests
+## Five Key Design Points for Autonomy Boundaries
 
-- **Business decomposition**: ability to split logistics support into information queries, standard operations, and complex negotiation, and to recognize the risk differences across scenarios.
-- **Agent product design**: understanding the difference between task-oriented agents and Q&A bots, and the ability to design the closed loop of intent recognition, task planning, tool calls, and outcome verification.
-- **Human-AI collaboration and permissions**: ability to draw execution boundaries along four dimensions—business risk, execution authority, rule certainty, and reversibility.
+- **Business decomposition**: splitting logistics support into information queries, standard operations, and complex negotiation, and recognizing the risk differences across scenarios.
+- **Agent product design**: the difference between task-oriented agents and Q&A bots, and the closed loop of intent recognition, task planning, tool calls, and outcome verification.
+- **Human-AI collaboration and permissions**: drawing execution boundaries along four dimensions—business risk, execution authority, rule certainty, and reversibility.
 - **Technical understanding**: how RAG, Function Calling, workflow orchestration, state management, and human takeover work together.
 - **Operations and metrics mindset**: using true resolution rate as the core metric rather than auto-reply rate or reply volume.
 
-## How I Would Answer
+## The Overall Design
 
-If I were responsible for this, I would first be clear about one thing: the problem is not whether the bot can answer questions, but whether AI can truly get things done for the user. So instead of debating which model to integrate, I would first clarify the business scenarios and risks. My approach in one sentence: **decompose scenarios by risk, draw boundaries in three tiers, keep execution in a closed loop, and validate with data.**
+In this effort, I would first be clear about one thing: the problem is not whether the bot can answer questions, but whether AI can truly get things done for the user. So instead of debating which model to integrate, I would first clarify the business scenarios and risks. The overall approach in one sentence: **decompose scenarios by risk, draw boundaries in three tiers, keep execution in a closed loop, and validate with data.**
 
 ### Step 1: Upgrade the goal from "answering" to "getting it done"
 

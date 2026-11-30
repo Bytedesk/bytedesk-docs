@@ -1,6 +1,7 @@
 ---
 slug: global-06-incident-response
 title: "Rapid Response and Long-Term Prevention for Major AI Customer Service Incidents"
+description: "AI customer service outputs errors fluently, confidently, and at scale—so incident response must stop the bleeding before diagnosing. This post shares a golden-hour response rhythm in three phases, the four lines of defense built afterward, and how to turn every accident into reusable regression material."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Incident Response, Risk Control]
 ---
@@ -9,20 +10,20 @@ tags: [bytedesk, AI Customer Service, Experience Sharing, Incident Response, Ris
 
 AI customer service incidents differ fundamentally from traditional software bugs: **the system outputs errors fluently, confidently, and at scale.** A single bad prompt can affect thousands of sessions within hours. That means incident response cannot start with "fixing"—it must start with "stopping the bleeding."
 
-This is the sixth article in our de-identified series "AI Customer Service PM & Developer Interview Questions," drawn from hands-on practice as an AI customer service product manager at a global short-video social platform. This piece unpacks: "When AI customer service suffers a major incident (for example, LLM-generated wrong information causing user complaints), how would you respond quickly and build long-term prevention?"
+This is the sixth article in an experience-sharing series, "AI Customer Service Product and Engineering Practice," drawn from hands-on practice as an AI customer service product manager at a global short-video social platform. In this post I want to share **how to respond quickly when AI customer service suffers a major incident—for example, LLM-generated wrong information causing user complaints—and how to build long-term prevention afterward**.
 
 <!-- truncate -->
 
 ![Illustration: Incident response — stop the bleed, roll back, fix, prevent](/img/blog/interview-series/global-06-incident-response.jpg)
 
-## What This Question Tests
+## Four Key Points in Incident Response
 
-1. **SOP-style crisis thinking**: when an incident hits, do you follow an ordered sequence (stop the bleeding → root cause → recovery → prevention), or improvise in panic? What really matters is SRE-like discipline.
+1. **SOP-style crisis thinking**: when an incident hits, follow an ordered sequence (stop the bleeding → root cause → recovery → prevention) instead of improvising in panic. What really matters is SRE-like discipline.
 2. **Prioritization**: bleeding stops before diagnosing—many people instinctively hunt for the root cause first, but no diagnosis matters while harm continues.
-3. **Proactive accountability in communication**: will you proactively reach out to affected users, or wait for complaints to arrive?
-4. **Systematic prevention**: after the incident, can you turn every accident into reusable defenses, rather than just writing a postmortem report?
+3. **Proactive accountability in communication**: reach out to affected users proactively, rather than waiting for complaints to arrive.
+4. **Systematic prevention**: after the incident, turn every accident into reusable defenses, rather than just writing a postmortem report.
 
-## How I Would Answer
+## The Overall Design
 
 ### 1. Rapid Response: The Golden Hour, Bleeding First
 
@@ -41,11 +42,11 @@ This is the sixth article in our de-identified series "AI Customer Service PM & 
 
 ### 3. How to Present Past Experience (a STAR Framework Example)
 
-When the question asks for past experience, structure it as Situation-Task-Action-Result (replace the numbers with your real story):
+When reviewing a past incident, structure it as Situation-Task-Action-Result (replace the numbers with your real story):
 
 > Situation: after launching a new intent model, refund scripts began making bulk false promises and complaints climbed fast. Task: as the owner, contain the impact and eliminate the root cause. Action: completed circuit-breaking within the first hour, identified all affected users, and delivered proactive compensation outreach the same day; afterward drove the adoption of "high-risk script templating plus canary release." Result: the complaint escalation rate stayed low, and this failure class never recurred.
 
-The point of this framework is not pretty numbers—it is demonstrating the operating order: **bleeding stops before diagnosing; proactive outreach beats reactive response.**
+The point of this framework is not pretty numbers—it is the operating order: **bleeding stops before diagnosing; proactive outreach beats reactive response.**
 
 ## How This Maps to Bytedesk
 

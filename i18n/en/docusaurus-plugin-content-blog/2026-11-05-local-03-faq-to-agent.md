@@ -1,27 +1,28 @@
 ---
 slug: local-03-faq-to-agent
 title: "From FAQ Q&A to Task-Oriented AI Agent: A Five-Stage Pipeline and Execution Boundary Design"
+description: "'What is the refund policy?' and 'process my refund' are two different products. This post shares the complete upgrade path from FAQ Q&A to a task-oriented Agent—the five-stage pipeline from intent recognition to result verification, and the risk-tiered execution boundary that keeps automation efficient without inviting incidents."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, AI Agent, Intent Recognition]
 ---
 
 "What is the refund policy?"—an FAQ bot answers this well. "Process my refund"—an FAQ bot can only reply "please contact a human agent." The difference between these two sentences is the watershed between knowledge-QA customer service and a task-oriented Agent: one answers questions, the other completes tasks.
 
-This is the third article in an experience-sharing series on "AI customer service product and engineering practice." The question comes from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform: **when upgrading smart customer service from traditional FAQ Q&A to an AI Agent that autonomously handles order queries, delivery exceptions, and refund applications, how do you design the complete product pipeline from intent recognition, context understanding, task planning, and tool calling to result verification, and define the Agent's autonomous execution boundary?**
+This is the third article in an experience-sharing series on "AI customer service product and engineering practice," drawn from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform. In this post I want to share **how to design the complete product pipeline—intent recognition, context understanding, task planning, tool calling, and result verification—and define the Agent's autonomous execution boundary, when upgrading smart customer service from traditional FAQ Q&A to an AI Agent that autonomously handles order queries, delivery exceptions, and refund applications**.
 
-This question matters because nearly every customer service team has been making the same upgrade since 2024—and the common thread of failures is: they swapped the model but designed no pipeline and no boundary. An Agent is not "a chatbot that can call APIs"; it is an execution pipeline with verification and risk control.
+This upgrade matters because nearly every customer service team has been making it since 2024—and the common thread of failures is: they swapped the model but designed no pipeline and no boundary. An Agent is not "a chatbot that can call APIs"; it is an execution pipeline with verification and risk control.
 
 <!-- truncate -->
 
 ![Illustration: The five-stage upgrade from FAQ bot to task-oriented AI agent](/img/blog/interview-series/local-03-faq-to-agent.jpg)
 
-## What This Question Tests
+## Three Key Points in the FAQ-to-Agent Upgrade
 
-1. Whether you understand the **essential difference** between FAQ Q&A and a task-oriented Agent: answering questions vs. completing tasks—the responsibility boundary is completely different.
-2. Whether you can design the full pipeline of "**intent recognition → task planning → tool calling → result verification**"; missing any stage invites incidents.
-3. Whether you have **risk-tiering and execution boundary** awareness—this is what separates a task Agent from a demo.
+1. **Understand the essential difference** between FAQ Q&A and a task-oriented Agent: answering questions vs. completing tasks—the responsibility boundary is completely different.
+2. **Design the full pipeline of "intent recognition → task planning → tool calling → result verification"**; missing any stage invites incidents.
+3. **Keep risk-tiering and execution boundary awareness**—this is what separates a task Agent from a demo.
 
-## My Answer Framework
+## Overall Approach
 
 ### Step 1: Clarify the Upgrade Path
 

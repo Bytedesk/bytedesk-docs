@@ -1,25 +1,26 @@
 ---
 slug: marketplace-11-cost-optimization
 title: "Cutting AI Customer Service Conversation Costs: Small-Large Model Collaboration and Full-Link Savings"
+description: "Per-conversation cost at 20% of a human agent's saves nothing when volume is ten times higher. This post shares a full-link cost reduction design — cost attribution first, small-large model collaboration, leaner prompts, context trimming, retrieval caching, and a quality budget as the backstop."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Cost Optimization, Small-Large Model Collaboration, Prompt Engineering]
 ---
 
 Three months after the AI agent launches, finance comes knocking: per-conversation cost is 20% of a human agent's, but volume is ten times higher — the total bill doesn't save money. This is no outlier. Most teams waste AI customer service spend in three places: routing every question to the large model, carrying full context indiscriminately, and repeatedly retrieving and generating for identical questions. Cost reduction is not about cutting quality — it is about spending every cent of inference where it matters.
 
-This is the eleventh post in an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform: **if the average cost per AI conversation is too high, how would you design small-large model collaboration, prompt optimization, context trimming, retrieval caching, and invocation strategies to control cost while preserving answer quality and task completion?**
+This is the eleventh post in an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform. In this post I want to share **how to control cost while preserving answer quality and task completion through small-large model collaboration, prompt optimization, context trimming, retrieval caching, and invocation strategies — for when the average cost per AI conversation runs too high.**
 
 <!-- truncate -->
 
 ![Illustration: Large-small model collaboration, context trimming, and cost reduction](/img/blog/interview-series/marketplace-11-cost-optimization.jpg)
 
-## What This Question Tests
+## Three Key Points in Cost Optimization
 
-- **Cost structure analysis**: whether you can decompose conversation cost into input tokens, output tokens, call counts, and retrieval/tool overhead, and find the biggest slice.
+- **Cost structure analysis**: decompose conversation cost into input tokens, output tokens, call counts, and retrieval/tool overhead, and find the biggest slice.
 - **Small-large model collaboration and caching strategy**: how split ratios are decided and how caches invalidate — with evidence.
 - **Quantified quality-cost trade-off thinking**: every optimization must answer "how much saved, how much quality lost," inside a quality budget.
 
-## How I Would Answer
+## The Overall Design
 
 ### 1. Cost attribution first: read the bill before optimizing
 

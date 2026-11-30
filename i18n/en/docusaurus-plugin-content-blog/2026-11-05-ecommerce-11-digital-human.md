@@ -1,26 +1,27 @@
 ---
 slug: ecommerce-11-digital-human
 title: "Shipping Digital Humans and Voice Interaction: Which Scenarios Truly Deserve Them, and How to Evaluate ROI"
+description: "Digital humans are the direction most easily derailed by innovation for innovation's sake. This post shares how to judge scenario fit with signals and a five-dimension scoring matrix, and how to roll out voice and digital-human forms with text control groups and default degradation paths."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Digital Human, Voice Interaction]
 ---
 
 Digital humans are the direction in AI customer service most easily derailed by "innovation for innovation's sake". The demo dazzles — a lifelike avatar smiles and answers questions on camera; the rollout embarrasses — the user asks about delivery status and must listen to thirty seconds of narration with no skip button. The tech is flashy, but the first principle of customer service is **solving the user's problem at the lowest interaction cost**, not showcasing technology.
 
-This post is part of an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an intelligent service product manager at a large general e-commerce platform: **when planning to introduce digital humans, voice interaction, and other multimodal service forms, how do you judge which scenarios truly fit, and how do you build the rollout plan across user experience, information-transfer efficiency, interaction latency, technical cost, and business value?**
+This post is part of an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an intelligent service product manager at a large general e-commerce platform. In this post I want to share **how to judge which scenarios truly fit when planning to introduce digital humans, voice interaction, and other multimodal service forms, and how to build the rollout plan across user experience, information-transfer efficiency, interaction latency, technical cost, and business value.**
 
-On the surface this tests multimodal knowledge; underneath it tests **a product manager's restraint toward new forms** — the refusal to build for building's sake is where sophistication lives.
+On the surface this is about multimodal knowledge; underneath it is about **a product manager's restraint toward new forms** — the refusal to build for building's sake is where sophistication lives.
 
 <!-- truncate -->
 
 ![Illustration: Evaluating scenarios and ROI for digital humans and voice](/img/blog/interview-series/ecommerce-11-digital-human.jpg)
 
-## What This Question Tests
+## Two Key Points in Digital-Human Scenario Selection
 
-- **Calm judgment about new technology forms**: whether you can resist the "roll out everywhere" temptation and identify genuinely fitting scenarios.
-- **Multi-dimensional ROI evaluation and rollout pacing**: whether you have a scoring framework, a grayscale plan, and a stop-loss mechanism.
+- **Calm judgment about new technology forms**: resisting the "roll out everywhere" temptation and identifying genuinely fitting scenarios.
+- **Multi-dimensional ROI evaluation and rollout pacing**: a scoring framework, a grayscale plan, and a stop-loss mechanism.
 
-## How I Would Answer
+## The Overall Design
 
 ### Step 1: Scenario-fit judgment
 

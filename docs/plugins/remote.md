@@ -1,6 +1,23 @@
 ---
-sidebar_label: Remote
-sidebar_position: 4
+title: 远程协助
+description: 安全的远程桌面支持
+sidebar_label: 远程协助
+sidebar_position: 5
 ---
 
-# Remote
+## 概述
+
+远程协助插件为客服提供安全的远程桌面支持能力：在聊天窗口中即可查看客户屏幕，经客户两次明确授权后远程操作键鼠解决问题。
+
+## 核心能力
+
+- **一次性邀请码**：6 位数字码 5 分钟内有效、仅可用一次
+- **两步授权**：屏幕共享与键鼠控制分别是两次独立批准
+- **紧急停止**：客户随时可一键中断，锁屏/休眠自动结束会话
+- **跨客户端互通**：desktop 与 remote 应用共用同一协议
+
+## 详细文档
+
+完整的功能说明、安全模型与配置项见[远程协助模块文档](../modules/remote.md)；客服端操作指南见[发起远程协助](../manual/agent/remote/remote.md)。
+
+企业版/平台版可用，需服务端开启 `bytedesk.remote.enabled`。

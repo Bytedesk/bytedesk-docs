@@ -1,13 +1,14 @@
 ---
 slug: local-05-multi-intent-state
 title: "Multi-Intent Dialogue State Management: Task Stack, Context Isolation, and Idempotent Orchestration"
+description: "Querying order A's status but applying it to order B, submitting the refund twice, forgetting the address change—concurrent requests are where task-oriented Agents most often fail. This post shares a state-management design built on a task stack, context isolation, and idempotent tool orchestration, plus the three bad-case signals to watch after launch."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Multi-turn Dialogue, State Management]
 ---
 
 In one IM session a user says three things: "change my address to my office," "where is my order," and "I want a refund on that previous order." Many customer service systems fall apart right here: querying order A's status but applying it to order B, submitting the refund twice, or completely forgetting the address change when the user circles back.
 
-This is the fifth article in an experience-sharing series on "AI customer service product and engineering practice." The question comes from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform: **when a user raises multiple requests in IM—order modification, delivery progress query, refund application—and the Agent must call different business systems, how do you design multi-turn dialogue state management, task switching, and tool orchestration to avoid context confusion, duplicate execution, and task interruption?**
+This is the fifth article in an experience-sharing series on "AI customer service product and engineering practice," drawn from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform. In this post I want to share **how to design multi-turn dialogue state management, task switching, and tool orchestration when a user raises multiple requests in IM—order modification, delivery progress query, refund application—and the Agent must call different business systems, avoiding context confusion, duplicate execution, and task interruption**.
 
 This is where task-oriented Agents most often fail—single-task demos flow smoothly; concurrent tasks reveal the truth.
 
@@ -15,13 +16,13 @@ This is where task-oriented Agents most often fail—single-task demos flow smoo
 
 ![Illustration: Task stacks and context switching under concurrent intents](/img/blog/interview-series/local-05-multi-intent-state.jpg)
 
-## What This Question Tests
+## Three Key Points in Multi-Intent State Design
 
-1. Whether you understand **dialogue state machine design under concurrent tasks**—can you split "one blob of conversation" into "multiple task instances."
-2. Whether you can design a **task stack, context isolation, and recovery mechanism** so tasks are never lost and parameters never cross-contaminate.
-3. Whether you consider **idempotency and consistency in tool orchestration**—the engineering bottom line against duplicate execution and financial loss.
+1. **Dialogue state machine design under concurrent tasks**—splitting "one blob of conversation" into "multiple task instances."
+2. **A task stack, context isolation, and recovery mechanism** so tasks are never lost and parameters never cross-contaminate.
+3. **Idempotency and consistency in tool orchestration**—the engineering bottom line against duplicate execution and financial loss.
 
-## My Answer Framework
+## Overall Approach
 
 The core design is a trio: "**task stack + context isolation + idempotent orchestration**."
 
@@ -38,7 +39,7 @@ Classify intent on every turn to determine ownership:
 - Belongs to the current task (slot filling) → continue;
 - Belongs to a new task → **push onto the stack and switch**, explicitly telling the user: "I've noted your refund request; let me check the delivery progress first."
 
-When the old task finishes, proactively prompt to resume: "The refund has been submitted—would you like to continue with the address change?" **Avoiding forgotten tasks** is the most overlooked part of the experience. Users should never have to remember "something is still unfinished" themselves.
+When the old task finishes, proactively prompt to resume: "The refund has been submitted—shall we continue with the address change?" **Avoiding forgotten tasks** is the most overlooked part of the experience. Users should never have to remember "something is still unfinished" themselves.
 
 ### Step 3: Context Isolation
 

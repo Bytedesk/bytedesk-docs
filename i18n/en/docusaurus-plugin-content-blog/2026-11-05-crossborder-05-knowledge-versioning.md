@@ -1,26 +1,27 @@
 ---
 slug: crossborder-05-knowledge-versioning
 title: "Designing Knowledge Base Structure, Retrieval, and Version Management"
+description: "The most common knowledge failure is not 'nothing retrieved' but 'outdated answer retrieved'—two policy versions coexisting while the bot cites either at random. This post shares a knowledge base design that stays accurate across countries, languages, and time: four layers with metadata, semantic chunking, hybrid retrieval with hard metadata filters, and lifecycle version management."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Kbase, RAG, Version Control]
 ---
 
 The most common knowledge base failure is not "nothing retrieved" but "outdated answer retrieved": the US return window changed from 45 days to 30 days last week, both versions coexist in the knowledge base, and the bot cites either one at random. A user follows the old policy, gets rejected, and files a complaint. A knowledge base is not a static asset you build once—it is a living system that needs continuous operations.
 
-This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. The question: **to cover product inquiries, logistics exceptions, returns and refunds, and large volumes of business knowledge, how would you design the knowledge base's data structure, chunking, retrieval strategy, and version management so knowledge matches accurately across countries, languages, products, and order states?**
+This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. In this post I want to share **how to design the knowledge base's data structure, chunking, retrieval strategy, and version management so that product inquiries, logistics exceptions, returns and refunds, and large volumes of business knowledge all match accurately across countries, languages, products, and order states**.
 
 <!-- truncate -->
 
 ![Illustration: Layered knowledge base with retrieval filtering and version management](/img/blog/interview-series/crossborder-05-knowledge-versioning.jpg)
 
-## What This Question Tests
+## Four Key Points in Knowledge Base Design
 
-- **Knowledge base architecture**: understanding of layered knowledge bases and metadata design.
-- **RAG engineering**: understanding of chunking strategies, hybrid vector plus keyword retrieval, and re-ranking.
-- **Knowledge operations**: ability to design production, review, update, and expiry workflows.
-- **Multi-dimensional matching**: ability to filter knowledge precisely by country, language, scenario, and state.
+- **Layer the knowledge base**: layering plus metadata design is what makes multi-market knowledge governable.
+- **Engineer the RAG path**: chunking strategy, hybrid vector plus keyword retrieval, and re-ranking determine match quality.
+- **Operate the content**: production, review, update, and expiry workflows keep knowledge alive.
+- **Filter before matching**: knowledge is filtered precisely by country, language, scenario, and state.
 
-## How I Would Answer
+## The Overall Design
 
 I would design along four dimensions: structure, chunking, retrieval, and versioning.
 

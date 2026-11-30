@@ -857,3 +857,28 @@ Fault Tolerance Design:
   label: Fault Tolerance Design
   permalink: /fault-tolerance-design
   description: Key topics and practices on Fault Tolerance Design
+
+Anti-Fraud:
+  label: Anti-Fraud
+  permalink: /anti-fraud
+  description: "Anti-Fraud: technology, product, and practice notes"
+
+remote assist:
+  label: Remote Assist
+  permalink: /remote-assist
+  description: Remote assist and remote support
+
+remote support:
+  label: Remote Support
+  permalink: /remote-support
+  description: Remote technical support scenarios and practices
+
+screen sharing:
+  label: Screen Sharing
+  permalink: /screen-sharing
+  description: Screen sharing and remote demonstration
+
+Decision Model:
+  label: Decision Model
+  permalink: /decision-model
+  description: Decision models that choose among fixed outcomes with probabilities, and their use in customer service

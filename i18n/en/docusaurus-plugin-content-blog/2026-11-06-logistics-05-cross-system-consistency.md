@@ -1,29 +1,30 @@
 ---
 slug: logistics-05-cross-system-consistency
 title: "One Reschedule Touching Four Systems: Consistency Design for Cross-System Agent Calls"
+description: "One reschedule touching four systems can deliver double coverage if consistency is left undesigned. This post shares a cross-system invocation architecture — three cleanly layered responsibilities, tiered timeouts with async slow operations, idempotency keys and dedup tables, reconciliation-based eventual consistency, and Saga compensation with human fallback."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, AI Agent, Logistics Support, Distributed Transactions]
 ---
 
 "Nobody's home this Friday—change it to Saturday morning." This single sentence, for an agent, touches far more than one system: the order system reschedules, the warehouse re-picks and re-plans, transportation adjusts the delivery route, and if the reschedule fails, after-sales has to catch it. The most embarrassing failure: the order system returns "rescheduled", transportation times out without confirmation, the agent keeps retrying, and the transportation system ends up with two Saturday delivery tasks while the original Friday task is never cancelled—the user asked to "change once", the system delivered "double coverage". This is not the model being dumb; it is cross-system invocation missing a consistency design.
 
-This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. The question: **when an AI Agent needs to call the order, warehouse, transportation, and after-sales systems at the same time, how would you design the multi-system tool invocation architecture, and solve interface timeouts, duplicate execution, state inconsistency, and cross-system transaction failures?** This is the engineering gate a logistics agent must pass on the way from "can query" to "can get things done".
+This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. In this post I want to share **a multi-system tool invocation architecture for an AI Agent that calls the order, warehouse, transportation, and after-sales systems at the same time, and how it solves interface timeouts, duplicate execution, state inconsistency, and cross-system transaction failures.** This is the engineering gate a logistics agent must pass on the way from "can query" to "can get things done".
 
 <!-- truncate -->
 
-![Agent proposes a plan → Gateway controls calls → Systems execute → Reconcile and compensate](/img/blog/logistics-agent/05-cross-system-consistency-en.svg)
+![Agent proposes a plan → Gateway controls calls → Systems execute → Reconcile and compensate](/img/blog/logistics-agent/05-cross-system-consistency.jpg)
 
-## What This Question Tests
+## Five Key Design Points in Cross-System Consistency
 
-- **Architecture layering**: whether the three layers—agent, tool gateway, business systems—have cleanly separated responsibilities.
+- **Architecture layering**: the three layers—agent, tool gateway, business systems—each with cleanly separated responsibilities.
 - **Stability design**: combining timeouts, rate limiting, degradation, and asynchronization.
 - **Idempotency and deduplication**: idempotency keys, dedup tables, session locks, pre-execution state checks.
 - **Consistency design**: state machines, state queries, scheduled reconciliation—accepting eventual consistency rather than forcing strong consistency.
 - **Distributed transaction understanding**: the applicable boundaries of Saga / TCC, compensating transactions, and human fallbacks.
 
-## How I Would Answer
+## The Overall Design
 
-If I were responsible for this, I would first cut responsibilities cleanly, then talk consistency—jumping into distributed transactions with muddy layering only stirs the problem further. My approach in one sentence: **three layers with clear duties, tiered timeouts with fast failure, idempotency against replay, reconciliation for consistency, and compensation as the cross-system safety net.**
+In this effort, I would first cut responsibilities cleanly, then talk consistency—jumping into distributed transactions with muddy layering only stirs the problem further. The overall approach in one sentence: **three layers with clear duties, tiered timeouts with fast failure, idempotency against replay, reconciliation for consistency, and compensation as the cross-system safety net.**
 
 ### Step 1: Slice the architecture into three layers
 

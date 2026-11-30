@@ -1,26 +1,27 @@
 ---
 slug: ecommerce-12-resolution-definition
 title: "The Resolution-Rate Trap: Designing an AI Customer Service Metrics System That Numbers Cannot Fool"
+description: "User silence does not mean problem solved — the most expensive metric trap in AI customer service. This post shares a metrics system design — strict definitions for three resolution rates, four metric layers from north star to guardrails, metric combinations, and anti-gaming rules."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Metrics System, Resolution Rate]
 ---
 
 A dark joke circulates in AI customer service: the bot answers, the user goes silent, and the dashboard shows a 90% resolution rate. The truth may be that the user gave up arguing and went off to call the complaint hotline. **"User silence" does not mean "problem solved"** — the most classic, and most expensive, metric trap in AI customer service.
 
-This post is part of an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an intelligent service product manager at a large general e-commerce platform: **resolution-rate statistics are prone to definitional bias — a user not following up after the bot answers does not mean the problem is solved. How do you build the intelligent service metrics system, defining the relationships among intelligent resolution rate, first-contact resolution, repeat-contact rate, human transfer rate, satisfaction, and service cost, to avoid experience damage from single-metric optimization?**
+This post is part of an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an intelligent service product manager at a large general e-commerce platform. In this post I want to share **how to build the intelligent service metrics system — defining the relationships among intelligent resolution rate, first-contact resolution, repeat-contact rate, human transfer rate, satisfaction, and service cost — to avoid both the definitional bias of counting a user's silence after the bot answers as solved and the experience damage of single-metric optimization.**
 
-This question tests metric rigor and your insight into "metric hedging" and "definition gaming".
+This is about metric rigor and insight into "metric hedging" and "definition gaming".
 
 <!-- truncate -->
 
 ![Illustration: The resolution-rate definition trap and its metric relationships](/img/blog/interview-series/ecommerce-12-resolution-definition.jpg)
 
-## What This Question Tests
+## Two Key Points in Metrics System Design
 
-- **Metrics system design**: whether definitions are rigorous and inter-metric relationships are thought through.
-- **Insight into metric hedging and definition gaming**: whether you can spot the dark corners and defend against them proactively.
+- **Metrics system design**: rigorous definitions with inter-metric relationships thought through.
+- **Insight into metric hedging and definition gaming**: spotting the dark corners and defending against them proactively.
 
-## How I Would Answer
+## The Overall Design
 
 ### Step 1: Name things precisely — strict definitions
 
@@ -47,7 +48,7 @@ This question tests metric rigor and your insight into "metric hedging" and "def
 
 Regular metric reviews → Bad Case attribution (model/knowledge/interaction/process) → optimization → A/B validation of the metric combination. A metrics system is not a one-time design but a living system continuously calibrated with the business.
 
-### Two bonus points
+### Two insights worth keeping
 
 **"Guardrail metrics"**: efficiency metrics may only be optimized within guardrails as constraints — standard practice in mature metric design. Seek efficiency inside the guardrails; there is no business outside them.
 

@@ -1,13 +1,14 @@
 ---
 slug: ecommerce-02-multi-intent-tasks
 title: "Multi-Intent Recognition, Task Decomposition, and Dialogue State Tracking: Helping the Bot Finish Everything the User Asked"
+description: "Three requests in one message and users changing their minds mid-way is where bots break. This post shares a multi-intent design — a structured intent list with confidence, three-layer context, slot tables and task queues, and the principle that the model understands while the state machine tracks progress."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Multi-Intent, Dialogue State Management]
 ---
 
 Real users rarely ask one thing at a time. "Where is my parcel? By the way, can I still use that coupon? And how much was refunded?" — three requests in one message, and the user keeps changing their mind as the conversation goes: "Actually, change the refund to a return." Bots typically break here in familiar ways: they answer the first intent and drop the other two, or after a few turns they forget where things stand and make the user repeat everything.
 
-This post is part of an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an intelligent service product manager at a large general e-commerce platform: **users often express multiple related requests in natural language and keep supplementing or modifying them across turns — how do you design multi-intent recognition, task decomposition, context management, and dialogue state tracking so the bot understands accurately and completes the tasks continuously?**
+This post is part of an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an intelligent service product manager at a large general e-commerce platform. In this post I want to share **how to design multi-intent recognition, task decomposition, context management, and dialogue state tracking so the bot understands accurately and completes the tasks continuously — for users who often express multiple related requests in natural language and keep supplementing or modifying them across turns.**
 
 This is the core hard problem of multi-turn products: understanding "what was said" and remembering "how far along we are" are two different jobs, and failing either one tanks the experience.
 
@@ -15,13 +16,13 @@ This is the core hard problem of multi-turn products: understanding "what was sa
 
 ![Illustration: Splitting multi-intent requests into parallel tasks with state tracking](/img/blog/interview-series/ecommerce-02-multi-intent-tasks.jpg)
 
-## What This Question Tests
+## Three Key Points in Multi-Intent Task Handling
 
-- **Multi-intent methodology**: whether you can turn mixed natural language into a structured, independently executable task list.
-- **Depth in dialogue state tracking and context engineering**: whether you understand session-, task-, and turn-level context as separate layers.
-- **Task continuity under changing needs**: when users modify requirements or switch topics mid-way, can the bot resume without losing state?
+- **Multi-intent methodology**: turning mixed natural language into a structured, independently executable task list.
+- **Depth in dialogue state tracking and context engineering**: session-, task-, and turn-level context treated as separate layers.
+- **Task continuity under changing needs**: when users modify requirements or switch topics mid-way, the bot must resume without losing state.
 
-## How I Would Answer
+## The Overall Design
 
 Four steps: intent parsing and task decomposition, three-layer context and state tracking, dialogue orchestration and task switching, then data validation.
 

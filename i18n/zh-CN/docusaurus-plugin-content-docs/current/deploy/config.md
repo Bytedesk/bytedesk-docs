@@ -572,11 +572,17 @@ BYTEDESK_IP_MAXMIND_LOCALES: zh-CN,en
 
 | 参数名 | 说明 | 示例值 | Docker环境变量 |
 | :------- | :---------------------- | :------- | :------- |
-| `aliyun.region.id` | 阿里云区域ID查看 | `cn-hangzhou` | `ALIYUN_REGION_ID: cn-hangzhou` |
-| `aliyun.access.key.id` | 阿里云访问密钥ID申请 | - | `ALIYUN_ACCESS_KEY_ID:` |
-| `aliyun.access.key.secret` | 阿里云访问密钥秘钥申请 | - | `ALIYUN_ACCESS_KEY_SECRET:` |
-| `aliyun.sms.signname` | 短信签名申请 | `ALIYUN_SMS_SIGNNAME: 微语` | `ALIYUN_SMS_SIGNNAME: 微语` |
-| `aliyun.sms.templatecode` | 短信模板申请 | `SMS_xxxxxxxxx` | `ALIYUN_SMS_TEMPLATECODE: SMS_xxxxxxxxx` |
+| `bytedesk.aliyun.enabled` | 是否启用阿里云 OSS 上传 | `false` | `BYTEDESK_ALIYUN_ENABLED: false` |
+| `bytedesk.aliyun.region-id` | 阿里云区域ID查看 | `cn-hangzhou` | `BYTEDESK_ALIYUN_REGION_ID: cn-hangzhou` |
+| `bytedesk.aliyun.access-key-id` | 阿里云访问密钥ID申请 | - | `BYTEDESK_ALIYUN_ACCESS_KEY_ID:` |
+| `bytedesk.aliyun.access-key-secret` | 阿里云访问密钥秘钥申请 | - | `BYTEDESK_ALIYUN_ACCESS_KEY_SECRET:` |
+| `bytedesk.aliyun.oss.endpoint` | OSS 服务 endpoint | `https://oss-cn-shenzhen.aliyuncs.com` | `BYTEDESK_ALIYUN_OSS_ENDPOINT` |
+| `bytedesk.aliyun.oss.base-url` | OSS 对象访问基础 URL | `https://bytedesk.oss-cn-shenzhen.aliyuncs.com` | `BYTEDESK_ALIYUN_OSS_BASE_URL` |
+| `bytedesk.aliyun.oss.bucket-name` | OSS Bucket 名称 | `bytedesk` | `BYTEDESK_ALIYUN_OSS_BUCKET_NAME` |
+| `bytedesk.aliyun.sms.sign-name` | 短信签名申请 | `微语` | `BYTEDESK_ALIYUN_SMS_SIGN_NAME: 微语` |
+| `bytedesk.aliyun.sms.template-code` | 短信模板申请 | `SMS_xxxxxxxxx` | `BYTEDESK_ALIYUN_SMS_TEMPLATE_CODE: SMS_xxxxxxxxx` |
+
+`enabled` 仅控制 OSS 上传；短信/邮件服务仍使用同一前缀下的 AccessKey 配置，不受该开关影响。
 
 ### 阿里云短信相关资源链接
 

@@ -1,26 +1,27 @@
 ---
 slug: ecommerce-09-transaction-control
 title: "Agent Operations on Real Transactions: Designing Permissions, Double Confirmation, Idempotency, and Rollback"
+description: "A wrong answer earns a complaint; a wrong refund loses real money. This post shares the six interlocking mechanisms that make Agent transactions controllable — tiered permissions, bound double confirmation, idempotency, classified retries, rollback and remediation flows, and human fallback."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, AI Agent, Transaction Safety]
 ---
 
 Letting an AI Agent execute refunds, cancel orders, or change delivery addresses on behalf of users is the daring leap of AI customer service from "can talk" to "can do". A wrong answer to a query earns a complaint; a wrong refund loses real money. The key to this leap is not model capability but a full set of product and engineering mechanisms that make operations **controllable, confirmable, reversible, and backstopped**.
 
-This post is part of an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an intelligent service product manager at a large general e-commerce platform: **when an AI Agent must perform real-transaction operations like refunds, order cancellation, or address changes, how do you design tool-call permissions, user double confirmation, idempotency control, exception retry, operation rollback, and human fallback to keep business execution controllable?**
+This post is part of an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an intelligent service product manager at a large general e-commerce platform. In this post I want to share **how to design tool-call permissions, user double confirmation, idempotency control, exception retry, operation rollback, and human fallback that keep business execution controllable when an AI Agent must perform real-transaction operations like refunds, order cancellation, or address changes.**
 
-This is a joint product-and-engineering paper: you need transaction-safety product design plus a real product-level grasp of engineering concepts like idempotency and rollback.
+This is a joint product-and-engineering effort: it takes transaction-safety product design plus a real product-level grasp of engineering concepts like idempotency and rollback.
 
 <!-- truncate -->
 
 ![Illustration: Confirmation, idempotency, retry, rollback, and human fallback for real transactions](/img/blog/interview-series/ecommerce-09-transaction-control.jpg)
 
-## What This Question Tests
+## Two Key Points in Transaction Control Design
 
 - **Dual perspective on transaction safety and execution control**: confirmation and fallback design on the product side, permissions and exception handling on the engineering side.
-- **Product-level understanding of idempotency and rollback**: not reciting terms, but explaining what mechanisms they map to in user experience.
+- **Product-level understanding of idempotency and rollback**: not reciting terms, but mapping them to concrete mechanisms in user experience.
 
-## How I Would Answer
+## The Overall Design
 
 ### Step 1: Tool-call permission system
 

@@ -1,26 +1,27 @@
 ---
 slug: crossborder-07-human-ai-routing
 title: "Designing the Routing Mechanism Between AI and Human Customer Service"
+description: "A bot that stalls instead of transferring destroys trust, while loose thresholds flood human queues with simple questions. This post shares a deployable routing design: four signal families feeding the decision, criteria for the three outcomes, context inheritance that lets agents pick up without users repeating themselves, and agent labels feeding back into threshold tuning."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Human-AI Collaboration, Human Handoff, Conversation Handover]
 ---
 
 The two extremes that hurt user experience often coexist in one team: a bot that cannot answer but stubbornly refuses to transfer until the user types "human agent" three times; and thresholds so loose that floods of simple questions pour into human queues, keeping agent costs high. The essence of routing design is finding a dynamic balance between cost and experience.
 
-This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. The question: **how would you build the routing mechanism between AI and human customer service? What factors determine whether the bot handles it autonomously, keeps clarifying, or transfers to a human—and how do you ensure the human inherits the complete user request, conversation history, and business records after transfer?**
+This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. In this post I want to share **a deployable routing mechanism between AI and human customer service: the signals that feed the routing decision, the criteria for the three outcomes—bot handles autonomously, keep clarifying, transfer to human—how the human inherits the complete user request, conversation history, and business records after transfer, and how thresholds keep being tuned with data after launch**.
 
 <!-- truncate -->
 
 ![Illustration: Routing, handoff, and queuing between AI chatbot and human agents](/img/blog/interview-series/crossborder-07-human-ai-routing.jpg)
 
-## What This Question Tests
+## Four Key Points in Routing Design
 
-- **Routing strategy design**: understanding of multi-dimensional routing based on confidence, issue type, and user value.
-- **Quantified criteria**: ability to define executable transfer rules rather than "it depends".
-- **Handover design**: complete context inheritance and ticket system integration.
-- **Cost-experience balance**: weighing transfer rate against resolution rate.
+- **Routing must be multi-dimensional**: confidence alone is not enough—issue type and user value belong in the decision too.
+- **Criteria must be quantified**: transfer rules are executable and configurable, never "it depends".
+- **Handover must be complete**: context inheritance and ticket system integration decide whether users repeat themselves.
+- **Balance cost and experience**: weighing transfer rate against resolution rate runs through the whole design.
 
-## How I Would Answer
+## Overall Routing Design
 
 I would design across three parts: decision criteria, handover, and the optimization loop.
 

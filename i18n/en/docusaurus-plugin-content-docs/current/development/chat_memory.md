@@ -72,7 +72,7 @@ The **Type** column uses four values:
 
 - **USER** — what the visitor said
 - **ASSISTANT** — what the robot replied
-- **SYSTEM** — background settings (such as the robot's persona/prompt)
+- **SYSTEM** — background settings; rarely seen since the robot's persona/prompt is sent fresh with each request instead of being stored
 - **TOOL** — intermediate steps where the robot called a tool (e.g. querying an order)
 
 Use the **Delete** action to wipe all memories of a conversation — for example, when a customer requests data deletion or a test conversation should be cleaned up.
@@ -87,7 +87,7 @@ All robots that go through the Bytedesk AI gateway, including DeepSeek, Zhipu GL
 
 **Where is the memory stored? Do you upload it anywhere?**
 
-Memory lives in the database on your own server (table `SPRING_AI_CHAT_MEMORY`, created automatically). Nothing is sent to any third party beyond the normal model API calls.
+Memory lives in the database on your own server (tables `AI_SESSION` / `AI_SESSION_EVENT`, created automatically). Nothing is sent to any third party beyond the normal model API calls.
 
 **Will the robot remember me next time I visit?**
 
@@ -114,7 +114,7 @@ Super admin → Messages → Chat Memory Records → find the conversation → D
 
 ## For Developers (Optional)
 
-- Memory is implemented on top of Spring AI `ChatMemory`: the `MessageChatMemoryAdvisor` is injected into every model call, backed by a JDBC repository persisting to `SPRING_AI_CHAT_MEMORY`. The conversation id is the thread topic, e.g. `org/workgroup/{wgUid}/{visitorUid}` — stable for the same visitor + workgroup/robot, so memory naturally carries over across conversations; LLM assistant topics (`org/robot/llm/{robotUid}/{userUid}/{randomUid}`) carry a random suffix and stay per-conversation.
+- Memory is implemented on top of the Spring AI 2.1 `SessionService`: the `SessionMemoryAdvisor` (official successor of the deprecated `MessageChatMemoryAdvisor`) is injected into every model call, backed by a JDBC repository persisting to `AI_SESSION` / `AI_SESSION_EVENT` (window semantics via `EventFilter.lastN`). The conversation id is the thread topic, e.g. `org/workgroup/{wgUid}/{visitorUid}` — stable for the same visitor + workgroup/robot, so memory naturally carries over across conversations; LLM assistant topics (`org/robot/llm/{robotUid}/{userUid}/{randomUid}`) carry a random suffix and stay per-conversation.
 - Per-robot switch: `memoryEnabled` on the robot LLM settings (`RobotLlm`); window size: `contextMsgCount`. The advisor chain is assembled in `AdvisorChainFactory`; provider services (`SpringAIDeepseekService`, `ZhipuaiService`, `DashscopeService`) all share the same base implementation.
 - Read/delete APIs: `/api/v1/chat/memory/query/org` and `/api/v1/chat/memory/delete`, guarded by `CHAT_MEMORY_*` permissions.
 

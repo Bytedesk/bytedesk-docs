@@ -1,26 +1,27 @@
 ---
 slug: crossborder-03-system-integration
 title: "Connecting Customer Service with Business Systems: Data Models, Interfaces, and Context"
+description: "When support is disconnected from business systems, even the smartest bot can only apologize. This post shares the integration design that moves AI support from 'can chat' to 'can get things done': a unified data model storing indexes and snapshots only, standardized tool middleware with idempotent operations, explicit consistency guarantees, and conversation context that survives handover."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, System Integration, Data Consistency, API Design]
 ---
 
 A user asks "why hasn't my order arrived?" and the bot cannot look up the tracking for that order; the user just filed a refund in the app, yet support sees no record. When the customer service system is disconnected from business systems, even the smartest bot can only be an "apologizing parrot".
 
-This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. The question: **to integrate customer service with order, payment, product, inventory, logistics, and after-sales systems, how would you design the data model, interface invocation, and conversation context management so the bot gets accurate, timely information and avoids cross-system inconsistency?** It is the engineering hurdle every AI support system must clear to move from "can chat" to "can get things done".
+This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. In this post I want to share **how to design the data model, interface invocation, and conversation context management for integrating customer service with order, payment, product, inventory, logistics, and after-sales systems, so the bot gets accurate, timely information and cross-system inconsistency stays controlled**. It is the engineering hurdle every AI support system must clear to move from "can chat" to "can get things done".
 
 <!-- truncate -->
 
 ![Illustration: Connecting customer service with order, logistics, payment, product, and after-sales systems](/img/blog/interview-series/crossborder-03-system-integration.jpg)
 
-## What This Question Tests
+## Four Key Points in System Integration
 
-- **Data modeling**: ability to design unified user, order, and conversation models for the support context.
-- **Interface design**: understanding of API gateways, service orchestration, idempotency, and fault tolerance.
-- **Data consistency awareness**: understanding of where inconsistency comes from in distributed systems and how to handle it.
-- **Context management**: ability to design storage, propagation, and expiry of conversation state.
+- **Model the data once**: unified user, order, and conversation models anchor the support context.
+- **Design interfaces for failure**: API gateways, service orchestration, idempotency, and fault tolerance are the baseline.
+- **Treat consistency as a design input**: know where inconsistency comes from in distributed systems and handle each source explicitly.
+- **Manage context deliberately**: storage, propagation, and expiry of conversation state all need explicit design.
 
-## How I Would Answer
+## The Overall Design
 
 Integration comes down to three pillars: the data model, the interface mechanism, and context management.
 

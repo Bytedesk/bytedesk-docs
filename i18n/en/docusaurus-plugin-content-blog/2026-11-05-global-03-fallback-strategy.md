@@ -1,28 +1,29 @@
 ---
 slug: global-03-fallback-strategy
 title: "When Low-Resource Languages Fail: Designing Fallback and Human-Handoff for AI Customer Service"
+description: "In multilingual scenarios, minor languages get more wrong answers and thinner agent coverage, so the fallback mechanism carries the real resolution risk. This post shares a five-layer fallback design from confidence self-check to asynchronous ticket backstop, the decision metrics per layer, and the special handling low-resource languages need."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Human Handoff, Fallback]
 ---
 
 "The bot answered nonsense, so I asked for a human—and the first thing the agent said was: 'Could you describe your problem?'" This may be the most universal complaint about AI customer service worldwide. In multilingual settings the pain is amplified: low-resource languages have scarce data, LLM comprehension varies by language, wrong answers are more likely—and a handoff that makes the user re-explain everything from scratch pushes the bad experience over the top.
 
-This is the third article in our de-identified series "AI Customer Service PM & Developer Interview Questions," drawn from hands-on practice as an AI customer service product manager at a global short-video social platform. This piece unpacks: "In multilingual scenarios, LLM comprehension accuracy varies (for example, scarce resources for minor languages). How would you design the fallback mechanism (such as the human-handoff strategy) to ensure user problems actually get solved? Explain the key decision metrics."
+This is the third article in an experience-sharing series, "AI Customer Service Product and Engineering Practice," drawn from hands-on practice as an AI customer service product manager at a global short-video social platform. In this post I want to share **how to design the fallback mechanism (such as the human-handoff strategy) in multilingual scenarios where LLM comprehension accuracy varies—for example, scarce resources for minor languages—so that user problems actually get solved, and which decision metrics to watch**.
 
 <!-- truncate -->
 
 ![Illustration: Multilingual quality tiers and handoff to humans](/img/blog/interview-series/global-03-fallback-strategy.jpg)
 
-## What This Question Tests
+## Four Key Points in Fallback Design
 
-This question tests how deeply a PM understands **"safety-netting,"** on three levels in my view:
+Fallback is essentially **"safety-netting,"** and in my view four points decide whether it works:
 
 1. **Grasp of what fallback really is**: fallback is not simply "transfer to a human when stumped"—it is **"when which signal appears, fall back at which cost."** It is fundamentally a cost-versus-experience optimization problem. Being able to articulate this layer is the first watershed.
-2. **Layered design and quantification**: can you produce a layered degradation design (increasing cost per layer) and define measurable metrics for each layer's triggers and evaluation, rather than gut-feel "transfer when it fails"?
-3. **Multilingual special-handling awareness**: do you realize that minor languages need independent thresholds and monitoring, instead of being averaged into one English-dominated dashboard?
+2. **Layered design and quantification**: produce a layered degradation design (increasing cost per layer) and define measurable metrics for each layer's triggers and evaluation, rather than gut-feel "transfer when it fails."
+3. **Multilingual special-handling awareness**: minor languages need independent thresholds and monitoring, instead of being averaged into one English-dominated dashboard.
 4. **Experience details**: whether context is passed losslessly at handoff is something only people who have actually shipped global products tend to mention proactively.
 
-## How I Would Answer
+## The Overall Design
 
 ### 1. Design Principle: Layered Degradation, Increasing Cost
 

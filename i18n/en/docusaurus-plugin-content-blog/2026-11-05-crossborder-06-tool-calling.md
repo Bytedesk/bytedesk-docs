@@ -1,26 +1,27 @@
 ---
 slug: crossborder-06-tool-calling
 title: "Tool Calling for Business Operations: Making AI Support Safe at Taking Actions"
+description: "A chatty bot that misspeaks draws a complaint; an operational bot that executes a wrong refund loses real money. This post shares the tool-calling design that makes AI safe at taking actions: standardized tool registration with front-loaded validation, the identity-ownership-confirmation safeguard for high-risk operations, and idempotency, state pre-checks, and compensation on the execution path."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Tool Calling, Function Calling, System Reliability]
 ---
 
 A chatty AI support bot that misspeaks earns a user complaint; an operational AI support bot that executes a wrong refund loses real money. Once the bot gains the ability to cancel orders, change addresses, and file returns, the first design principle shifts from "fluent answers" to "reliable operations".
 
-This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. The question: **for scenarios like canceling orders, changing addresses, applying for returns, and checking refunds that call backend business APIs, how would you design the tool-calling mechanism to handle permission checks, timeouts, duplicate requests, abnormal states, and execution failures, ensuring accuracy and reliability of business operations?**
+This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. In this post I want to share **how to design the tool-calling mechanism behind scenarios like canceling orders, changing addresses, applying for returns, and checking refunds, so that permission checks, timeouts, duplicate requests, abnormal states, and execution failures are all handled and business operations stay accurate and reliable**.
 
 <!-- truncate -->
 
 ![Illustration: Validation, authentication, and safety gates before an AI agent calls business tools](/img/blog/interview-series/crossborder-06-tool-calling.jpg)
 
-## What This Question Tests
+## Four Key Points in Tool Calling Design
 
-- **Function calling design**: understanding of tool registration, parameter validation, and result handling.
-- **Security awareness**: permission checks, identity verification, and double confirmation for sensitive operations.
-- **Distributed system reliability**: idempotency, timeout retries, state machine validation, and compensation.
-- **Human-AI collaboration**: fallback and escalation paths on failure.
+- **Standardize every tool**: registration, parameter validation, and result handling follow one explicit contract.
+- **Gate sensitive operations**: permission checks, identity verification, and double confirmation come before anything that mutates state.
+- **Build for distributed failure**: idempotency, timeout retries, state machine validation, and compensation form the reliability quartet.
+- **Always leave an exit**: fallback and escalation paths exist for every failure mode.
 
-## How I Would Answer
+## The Overall Design
 
 My governing principle: **the LLM only understands and decides; the business system's real state determines the final outcome.**
 

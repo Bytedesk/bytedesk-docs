@@ -1,29 +1,30 @@
 ---
 slug: logistics-13-cost-economics
 title: "Transfer Rate Down 20%, Costs Unchanged: Decomposing Agent Service Costs"
+description: "Transfer rate down 20% with overall cost unchanged means the savings were eaten somewhere else. This post shares a cost decomposition method — the four-block cost model, token and tool-side amplifiers, a separate human-side ledger, ROI-ranked optimizations, and acceptance on cost and resolution together."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Cost Optimization, ROI Analysis, Logistics Support]
 ---
 
 Three months after the logistics agent launched, everyone at the operations review was waiting for one conclusion: transfer rate down 20%, so can we shrink the agent headcount? Finance's answer silenced the room—overall service cost barely moved. Where did the saved human effort go? Eaten by model tokens? By tool calls? Or did the remaining human cases simply get harder? If you cannot explain where the money went, the next round of optimization has nowhere to start.
 
-This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. The question: **if the human transfer rate drops 20% after an AI agent goes live but overall service cost does not improve, how would you analyze the cost structure across token consumption, tool calls, model inference, human fallback, and task completion efficiency, and determine optimization priorities?** This is the gate an agent must pass to go from "works" to "economical".
+This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. In this post I want to share **how to analyze the cost structure across token consumption, tool calls, model inference, human fallback, and task completion efficiency — and determine optimization priorities — when the human transfer rate drops 20% after an AI agent goes live but overall service cost does not improve.** This is the gate an agent must pass to go from "works" to "economical".
 
 <!-- truncate -->
 
-![Allocate costs by scenario → Locate cost amplifiers → Rank by benefit and risk → Verify cost per successful task](/img/blog/logistics-agent/13-cost-economics-en.svg)
+![Allocate costs by scenario → Locate cost amplifiers → Rank by benefit and risk → Verify cost per successful task](/img/blog/logistics-agent/13-cost-economics.jpg)
 
-## What This Question Tests
+## Five Key Design Points in Cost Decomposition
 
 - **Cost modeling**: whether you can decompose per-service cost into model, tool, human, and operations components.
 - **Token and inference cost**: context length, retries, model tiers, caching.
 - **Tool call cost**: call counts, failed retries, cross-system fan-out, third-party fees.
-- **Human cost**: with transfer rate down, did per-case complexity and repeat contacts rise?
+- **Human cost**: with transfer rate down, whether per-case complexity and repeat contacts rose.
 - **Efficiency and ROI**: task completion rate, first-contact resolution, optimization priority ranking.
 
-## How I Would Answer
+## The Overall Design
 
-If I owned this cost review, I would start by accepting one fact: transfer rate fell but cost did not, which means the savings were eaten somewhere else—and my job is to find that place. My approach in one sentence: **build the four-block cost model first, then find the amplifiers, rank optimizations by ROI, and accept results on cost and resolution together.**
+In this cost review, I would start by accepting one fact: transfer rate fell but cost did not, which means the savings were eaten somewhere else—and my job is to find that place. The overall approach in one sentence: **build the four-block cost model first, then find the amplifiers, rank optimizations by ROI, and accept results on cost and resolution together.**
 
 ### Step 1: Build the four-block cost model
 

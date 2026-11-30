@@ -80,7 +80,6 @@ spring.ai.anthropic.api-key=sk-xxx                         # 替换为你的 Min
 
 # 模型配置
 spring.ai.anthropic.chat.model=MiniMax-M3                  # 模型名称，按需选择
-spring.ai.anthropic.chat.options.temperature=0.7           # 温度参数，控制输出的随机性，范围 0-1
 ```
 
 :::tip 配置说明

@@ -1,25 +1,26 @@
 ---
 slug: marketplace-03-tool-safety
 title: "Designing Safe Business API Calls for AI Agents: Parameter Validation, Permissions, Idempotency, and Error Handling"
+description: "Once an AI agent can call real business APIs, a wrong parameter means real financial loss. This post shares a safe tool-calling design: structured tool definitions, a deterministic validation layer, least-privilege permissions, idempotency keys, and error handling that never fabricates results."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Function Calling, Tool Calling, System Security]
 ---
 
 When an AI agent graduates from "chat only" to "actually doing things," the risk profile escalates too. Letting a large model call real business APIs — order lookup, logistics tracking, refund requests — means a wrong parameter, an overstepped permission, or a duplicated request no longer produces a wrong sentence but real financial loss. I have seen teams eagerly wire a dozen tools into their agent without ever answering one question: why should a model-generated call request be executable as-is?
 
-This is the third post in an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform: **if an AI agent needs to call business APIs such as order lookup, logistics tracking, refund requests, and after-sales tickets, how would you design tool definitions, parameter validation, permission control, idempotency, and error handling so that model-generated requests execute safely and accurately?**
+This is the third post in an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform. In this post I want to share **how to design tool definitions, parameter validation, permission control, idempotency, and error handling so that model-generated requests to business APIs such as order lookup, logistics tracking, refund requests, and after-sales tickets execute safely and accurately.**
 
 <!-- truncate -->
 
 ![Illustration: Validation, auth, idempotency, and fallback for AI agent API calls](/img/blog/interview-series/marketplace-03-tool-safety.jpg)
 
-## What This Question Tests
+## Three Key Points in Safe Tool Calling
 
 - **Engineering maturity of Function Calling / Tool Use**: not just registering tools, but designing the tool system so the model is "unlikely to make mistakes."
 - **Security awareness**: least privilege, tiered control of high-risk operations — the model must never become a bypass around the permission system.
 - **Distributed systems fundamentals**: idempotency, error handling, and audit logs matter even more in AI scenarios, because models retry, hallucinate, and behave unpredictably.
 
-## How I Would Answer
+## The Overall Design
 
 ### 1. Tool definitions: make it clear "when to call and how"
 

@@ -1,30 +1,31 @@
 ---
 slug: local-02-peak-stability
 title: "Peak-Hour IM Customer Service Stability: An Engineering Plan for No Loss, No Duplication, No Reordering"
+description: "Message latency, duplicate pushes, and out-of-sync session states are the first things an IM system exposes under traffic spikes. This post shares an engineering plan covering the messaging pipeline, idempotency, session state management, and exception recovery—plus the stability and experience metrics that make 'stable' an acceptance criterion."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, System Stability, High Concurrency]
 ---
 
 Delivery customer service at dinner rush, instant-retail consultations at 8 PM during a big promotion—when traffic spikes hit, the first problems an IM service system exposes are usually message latency, duplicate push notifications, and out-of-sync session states. When users see replies that never arrive or the same message pop up twice, trust in the system evaporates within minutes.
 
-This is the second article in an experience-sharing series on "AI customer service product and engineering practice." The question comes from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform: **when the IM system suffers message latency, duplicate pushes, and inconsistent session states during peak hours, how do you design a solution covering the messaging pipeline, session state management, idempotency, and exception recovery, and how do you define core stability and experience metrics?**
+This is the second article in an experience-sharing series on "AI customer service product and engineering practice," drawn from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform. In this post I want to share **how to design a solution covering the messaging pipeline, session state management, idempotency, and exception recovery when the IM system suffers message latency, duplicate pushes, and inconsistent session states during peak hours, and how to define core stability and experience metrics**.
 
-The value of this question is that it drags product managers back to the engineering scene: the "intelligence" of smart customer service is built on the "reliability" of the messaging channel. A PM who does not understand the pipeline can only shout "add more machines" during an incident, unable to join the real decision-making.
+What makes this work valuable is that it drags product managers back to the engineering scene: the "intelligence" of smart customer service is built on the "reliability" of the messaging channel. A PM who does not understand the pipeline can only shout "add more machines" during an incident, unable to join the real decision-making.
 
 <!-- truncate -->
 
 ![Illustration: Peak-hour IM stability — throttling, queuing, and redundancy](/img/blog/interview-series/local-02-peak-stability.jpg)
 
-## What This Question Tests
+## Four Key Points in Stability Design
 
-1. Whether you understand the **technical pipeline** of an IM system: the roles and bottlenecks of send/receive, storage, push, and sync.
-2. Whether you grasp the three pillars of message reliability: **no loss, no duplication, no reordering**.
-3. Whether you can design fault tolerance with **idempotency, retry, and degradation** mechanisms, not just isolated point fixes.
-4. Whether you can define **quantifiable stability and experience metrics**, turning "stable" into an acceptance criterion.
+1. **Understand the technical pipeline** of an IM system: the roles and bottlenecks of send/receive, storage, push, and sync.
+2. **Grasp the three pillars of message reliability**: **no loss, no duplication, no reordering**.
+3. **Design fault tolerance with idempotency, retry, and degradation mechanisms**, not just isolated point fixes.
+4. **Define quantifiable stability and experience metrics**, turning "stable" into an acceptance criterion.
 
-## My Answer Framework
+## Overall Approach
 
-I would structure the answer in six steps: problem localization → pipeline optimization → idempotency → state management → exception recovery → metrics.
+I would structure the work in six steps: problem localization → pipeline optimization → idempotency → state management → exception recovery → metrics.
 
 ### Step 1: Localize Before Acting
 

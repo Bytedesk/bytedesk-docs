@@ -1,29 +1,30 @@
 ---
 slug: logistics-06-permissions-approval
 title: "Keeping Agent Writes Under Control: Tiered Permissions, Approval, and Full-Chain Audit"
+description: "Prompt-level pleas against exceeding authority are far less reliable than permission tiers plus an approval flow. This post shares a risk-control design — four operation tiers, role-plus-quota permissions, risk checks combining a rule engine with model confidence, approvals with evidence packs, and full-chain audit with circuit breaking."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, AI Agent, Logistics Support, Risk Control Design]
 ---
 
 "Why did the 500-yuan compensation the AI filed for me go to someone else's account?" Reviewing this complaint, the support team found the agent had indeed "followed the rules": the user verbally said they wanted compensation, the model judged the amount within the payout standard, and it autonomously submitted the claim—with the payout account taken from an old card number in a historical ticket. No malice, no hacker—what was missing was one hard constraint: before any write operation, who authorized it, who approves it, and who answers for it afterward. Writing "do not exceed authority" a hundred times in the prompt is far less reliable than permission tiers plus an approval flow—**the security boundary must live in the system, not in the model's conscience.**
 
-This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. The question: **when an AI Agent can autonomously modify orders, adjust delivery plans, and handle compensation claims, how would you design tiered permissions, risk validation, human approval, and operation audit mechanisms to keep execution under control?** This is the risk-control question that must be answered correctly before an agent earns its "write permissions".
+This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. In this post I want to share **how to design tiered permissions, risk validation, human approval, and operation audit mechanisms that keep execution under control when an AI Agent can autonomously modify orders, adjust delivery plans, and handle compensation claims.** This is the risk-control gate before an agent earns its "write permissions".
 
 <!-- truncate -->
 
-![Classify the operation → Check rules and access → Confirm or approve → Audit and contain](/img/blog/logistics-agent/06-permissions-approval-en.svg)
+![Classify the operation → Check rules and access → Confirm or approve → Audit and contain](/img/blog/logistics-agent/06-permissions-approval.jpg)
 
-## What This Question Tests
+## Five Key Design Points in Permissions and Approval
 
-- **Permission design**: whether operation tiering, least privilege, and quota control form a system.
+- **Permission design**: operation tiering, least privilege, and quota control must form a system.
 - **Risk validation**: how a rule engine and model confidence work together to flag high-risk operations.
 - **Approval flow design**: tiered approval, evidence preparation, timeout escalation.
 - **Audit and compliance**: full-chain records, replayability, privacy protection.
 - **Containment capability**: circuit breaking, automatic degradation, rollback plans.
 
-## How I Would Answer
+## The Overall Design
 
-If I were responsible for this, I would not start from "how to stop the model" but from "who authorizes this operation and who is accountable"—once the authorization chain is straight, the control points surface naturally. My approach in one sentence: **operations in four tiers, permissions tightened by role and quota, risk checks deciding upgrades, approvals with evidence packs, auditable and replayable records, and circuit breaking to stop the bleeding.**
+In this effort, I would not start from "how to stop the model" but from "who authorizes this operation and who is accountable"—once the authorization chain is straight, the control points surface naturally. The overall approach in one sentence: **operations in four tiers, permissions tightened by role and quota, risk checks deciding upgrades, approvals with evidence packs, auditable and replayable records, and circuit breaking to stop the bleeding.**
 
 ### Step 1: Four operation tiers, graded by actual impact
 

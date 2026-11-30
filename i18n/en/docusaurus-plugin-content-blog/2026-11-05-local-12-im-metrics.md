@@ -1,27 +1,28 @@
 ---
 slug: local-12-im-metrics
 title: "A Data Metrics System for IM Customer Service: One North Star, a Six-Layer Tree, One Attribution Chain"
+description: "'Our bot resolution rate is 60%' carries almost no information without a system behind it. This post shares how to structure IM customer service metrics—one north star, a six-layer metric tree, and an attribution chain that drills from aggregate degradation down to the responsible layer and business line."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Metrics System, North Star Metric]
 ---
 
 "Our bot resolution rate is 60%"—that sentence alone carries almost no information. How is 60% computed? What is the denominator? How does it relate to other metrics? Any number detached from a metric system can be interpreted arbitrarily. The hard part of smart customer service analytics is never a shortage of metrics—it is too many metrics, no structure, and no attribution.
 
-This is the twelfth article in an experience-sharing series on "AI customer service product and engineering practice." The question comes from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform: **when building the data metrics system for IM customer service, how do you construct a metric tree around message delivery, session response, Agent penetration, task completion, human transfer, and service cost, choose the north-star metric, and establish attribution across business scenarios?**
+This is the twelfth article in an experience-sharing series on "AI customer service product and engineering practice," drawn from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform. In this post I want to share **how to build the data metrics system for IM customer service—constructing a metric tree around message delivery, session response, Agent penetration, task completion, human transfer, and service cost, choosing the north-star metric, and establishing attribution across business scenarios**.
 
-This question tests systematic thinking—whether you can organize scattered metrics into a tree that drills top-down.
+The heart of it is systematic thinking—organizing scattered metrics into a tree that drills top-down.
 
 <!-- truncate -->
 
 ![Illustration: One north star, a six-layer metric tree, and attribution](/img/blog/interview-series/local-12-im-metrics.jpg)
 
-## What This Question Tests
+## Three Key Points in Metrics-System Design
 
-1. Whether you can build a **layered metric tree** (north star → level-1 metrics → process metrics), instead of listing dozens of flat metrics.
-2. Whether you can **balance user-experience and cost-efficiency metrics** so neither is sacrificed.
-3. Whether you understand **metric attribution across business scenarios**—different businesses have different baselines; one size does not fit all.
+1. **Build a layered metric tree** (north star → level-1 metrics → process metrics), instead of listing dozens of flat metrics.
+2. **Balance user-experience and cost-efficiency metrics** so neither is sacrificed.
+3. **Establish metric attribution across business scenarios**—different businesses have different baselines; one size does not fit all.
 
-## My Answer Framework
+## Overall Approach
 
 My metric system is "**one north star, a six-layer tree, one attribution chain**."
 

@@ -1,25 +1,26 @@
 ---
 slug: marketplace-14-observability
 title: "End-to-End Observability for AI Customer Service: Tracing, Error Classification, and Alert-Driven Closure"
+description: "An AI system without observability makes operations indistinguishable from divination. This post shares an end-to-end observability design — trace_id across the full chain, error classification by stage, tiered alerts with sampled traces, a fixed localization workflow, and a closure loop that sinks incidents into the evaluation set."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Observability, Log Tracing, Monitoring and Alerting]
 ---
 
 The online AI agent's handoff rate suddenly jumps eight points. Ask the on-call engineer "what happened" and the answer is "no idea — maybe the model is in a bad mood." An AI system without observability makes operations indistinguishable from divination: problems happened, users churned, and nobody can say whether the culprit was the model, retrieval, a business API, or the orchestration logic.
 
-This is the fourteenth and final post in this batch of the experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform: **when the online AI agent produces wrong answers, tool-call failures, or abnormally rising handoff rates, how would you build full-chain logging, trace tracking, error classification, and alerting to localize whether the problem comes from the model, retrieval, business APIs, or task orchestration — and drive issues to closure?**
+This is the fourteenth and final post in this batch of the experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform. In this post I want to share **how to build full-chain logging, trace tracking, error classification, and alerting that localize whether a problem comes from the model, retrieval, business APIs, or task orchestration when the online AI agent produces wrong answers, tool-call failures, or abnormally rising handoff rates — and how to drive issues to closure.**
 
 <!-- truncate -->
 
 ![Illustration: Full-link tracing, error classification, and alerting loop](/img/blog/interview-series/marketplace-14-observability.jpg)
 
-## What This Question Tests
+## Three Key Points in Observability Design
 
 - **Observability system design (Logging / Tracing / Alerting)**: how the three pillars are built and where instrumentation lands.
-- **Error attribution methodology**: whether errors can be tagged by stage and quantified by share — this directly determines optimization priority.
+- **Error attribution methodology**: errors must be tagged by stage and quantified by share — this directly determines optimization priority.
 - **Issue closure and continuous improvement**: detection is only the beginning; fixing and preventing recurrence are the destination.
 
-## How I Would Answer
+## The Overall Design
 
 ### 1. Full-chain logging and tracing: make every decision replayable
 

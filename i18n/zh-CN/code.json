@@ -416,47 +416,5 @@
   "theme.unlistedContent.message": {
     "message": "此页面未列出。搜索引擎不会对其索引，只有拥有直接链接的用户才能访问。",
     "description": "The unlisted content banner message"
-  },
-  "theme.docs.sectionTabs.manual": {
-    "message": "使用手册"
-  },
-  "theme.docs.sectionTabs.development": {
-    "message": "开发指南"
-  },
-  "theme.docs.sectionTabs.deploy": {
-    "message": "部署运维"
-  },
-  "theme.docs.sectionTabs.solution": {
-    "message": "解决方案"
-  },
-  "theme.docs.sectionTabs.voice": {
-    "message": "音视频"
-  },
-  "theme.docs.sectionTabs.more": {
-    "message": "更多"
-  },
-  "theme.docs.sectionTabs.office": {
-    "message": "微语文档"
-  },
-  "theme.docs.sectionTabs.todo": {
-    "message": "微语待办"
-  },
-  "theme.docs.sectionTabs.kanban": {
-    "message": "微语看板"
-  },
-  "theme.docs.sectionTabs.disk": {
-    "message": "微语网盘"
-  },
-  "theme.docs.sectionTabs.assistant": {
-    "message": "微语助手"
-  },
-  "theme.docs.sectionTabs.payment": {
-    "message": "费用相关"
-  },
-  "theme.docs.sectionTabs.faq": {
-    "message": "常见问题"
-  },
-  "theme.docs.sectionTabs.xinchuang": {
-    "message": "等保信创"
   }
 }

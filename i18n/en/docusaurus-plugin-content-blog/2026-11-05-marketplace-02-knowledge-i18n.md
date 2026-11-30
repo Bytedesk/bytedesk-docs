@@ -1,25 +1,26 @@
 ---
 slug: marketplace-02-knowledge-i18n
 title: "Designing Multi-Country Knowledge Bases: Metadata Filtering, Versioning, and Update Mechanisms"
+description: "Reciting the Singapore site's return policy to a Brazilian buyer is far worse than an honest refusal. This post shares a multi-country knowledge base design — metadata modeling, hard pre-retrieval filtering, version and effective-period management, change-driven updates, and a refusal-first fallback principle."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Kbase, Multilingual, Internationalization]
 ---
 
 A cross-border e-commerce platform often serves a dozen country sites at once. Shipping timelines, return windows, and seller settlement rules can all differ per site — even the official languages differ. When the AI agent's knowledge base ignores site and language, the most embarrassing incident occurs: a Brazilian buyer asks about the return policy, and the AI recites the Singapore site's clause with total confidence. This kind of error is far worse than "I don't know" — it misleads users into real-world decisions.
 
-This is the second post in an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform: **when language, logistics policy, return rules, and seller benefits differ across country sites, how would you design the multilingual knowledge base's data structure, metadata filtering, version management, and update mechanisms to avoid retrieving wrong-site information?** It is a comprehensive question mixing data modeling, retrieval isolation, and lifecycle management.
+This is the second post in an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform. In this post I want to share **the design of a multilingual knowledge base's data structure, metadata filtering, version management, and update mechanisms for country sites where language, logistics policy, return rules, and seller benefits all differ — so that wrong-site information is never retrieved.** It is a comprehensive design mixing data modeling, retrieval isolation, and lifecycle management.
 
 <!-- truncate -->
 
 ![Illustration: Metadata filtering and versioning in a multilingual knowledge base](/img/blog/interview-series/marketplace-02-knowledge-i18n.jpg)
 
-## What This Question Tests
+## Three Key Points in Multi-Country Knowledge Base Design
 
-- **Data modeling for multiple knowledge systems**: whether you can organize knowledge along "site × language × business type" instead of dumping everything into one index.
-- **Metadata filtering and retrieval isolation**: whether you understand that site isolation must be enforced by hard pre-retrieval filtering — not by hoping similarity ranking "probably gets it right."
+- **Data modeling for multiple knowledge systems**: organizing knowledge along "site × language × business type" instead of dumping everything into one index.
+- **Metadata filtering and retrieval isolation**: site isolation must be enforced by hard pre-retrieval filtering — not by hoping similarity ranking "probably gets it right."
 - **Knowledge lifecycle management and compliance awareness**: policies have effective dates, versions, and audit needs; a knowledge base is not a static file imported once.
 
-## How I Would Answer
+## The Overall Design
 
 ### 1. Data structure: knowledge entries plus metadata as the core
 

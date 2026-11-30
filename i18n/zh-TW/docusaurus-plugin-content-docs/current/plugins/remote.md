@@ -1,6 +1,23 @@
 ---
-sidebar_label: Remote
-sidebar_position: 4
+title: 遠端協助
+description: 安全的遠端桌面支援
+sidebar_label: 遠端協助
+sidebar_position: 5
 ---
 
-# Remote
+## 概述
+
+遠端協助外掛為客服提供安全的遠端桌面支援能力：在聊天視窗中即可查看客戶螢幕，經客戶兩次明確授權後遠端操作鍵鼠解決問題。
+
+## 核心能力
+
+- **一次性邀請碼**：6 位數字碼 5 分鐘內有效、僅可用一次
+- **兩步授權**：螢幕共享與鍵鼠控制分別是兩次獨立批准
+- **緊急停止**：客戶隨時可一鍵中斷，鎖定畫面/休眠自動結束連線
+- **跨用戶端互通**：desktop 與 remote 應用共用同一協定
+
+## 詳細文件
+
+完整的功能說明、安全模型與設定項見[遠端協助模組文件](../modules/remote.md)；客服端操作指南見[發起遠端協助](../manual/agent/remote/remote.md)。
+
+企業版/平台版可用，需伺服器開啟 `bytedesk.remote.enabled`。

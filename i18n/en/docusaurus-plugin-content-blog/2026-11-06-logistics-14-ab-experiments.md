@@ -1,19 +1,20 @@
 ---
 slug: logistics-14-ab-experiments
 title: "A/B Testing the Business Value of Agents: Assignment, Guardrails, and Statistical Decisions"
+description: "Before-and-after comparison is almost always untrustworthy in the strongly cyclical logistics business. This post shares an A/B experiment design — pre-registered hypotheses, stratified stable randomization, core metrics separated from guardrails, peak interference control, and three decision lines for expansion."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, A/B Testing, Experiment Design, Logistics Support]
 ---
 
 A new logistics agent ran for a month, resolution rose 4 percentage points, and the team was about to celebrate—until someone noticed the month coincided with a mega-sale: inquiry volume tripled, human agents faced severe queues, and the control group's resolution was dragged into chaos by the promotion. Were those 4 points the agent's achievement or the sale's disorder? Nobody could tell. The strong cyclicality of logistics business (mega-sales, holiday peaks, off-seasons) makes "before-and-after comparison" almost always untrustworthy—which is exactly why A/B experiments matter so much in logistics scenarios.
 
-This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. The question: **to validate the business value of a new AI agent through A/B testing, how would you design the experiment grouping, core metrics, guardrail metrics, and statistical tests, while excluding interference from logistics peaks, user structure changes, and business scenario differences?**
+This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. In this post I want to share **how to design the experiment grouping, core metrics, guardrail metrics, and statistical tests for validating the business value of a new AI agent through A/B testing, while excluding interference from logistics peaks, user structure changes, and business scenario differences.**
 
 <!-- truncate -->
 
-![Predefine hypotheses → Stratified stable randomization → Observe core and guardrail metrics → Statistical and business decisions](/img/blog/logistics-agent/14-ab-experiments-en.svg)
+![Predefine hypotheses → Stratified stable randomization → Observe core and guardrail metrics → Statistical and business decisions](/img/blog/logistics-agent/14-ab-experiments.jpg)
 
-## What This Question Tests
+## Five Key Design Points in A/B Experiment Design
 
 - **Experiment design**: randomization units, sample size, experiment duration.
 - **Metric design**: distinguishing core metrics from guardrail metrics.
@@ -21,9 +22,9 @@ This post is part of the "AI Customer Service Product and Engineering Practices"
 - **Statistical literacy**: significance, confidence intervals, multiple comparisons, sequential testing.
 - **Decision rules**: statistical significance + business significance + guardrails intact.
 
-## How I Would Answer
+## The Overall Design
 
-My approach in one sentence: **define hypotheses and assignment first, then core and guardrail metrics, stratify out peak interference, and expand only when all three decision lines pass.**
+The overall approach in one sentence: **define hypotheses and assignment first, then core and guardrail metrics, stratify out peak interference, and expand only when all three decision lines pass.**
 
 ### Step 1: Define what to validate
 

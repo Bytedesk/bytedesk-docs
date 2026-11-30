@@ -1,29 +1,30 @@
 ---
 slug: marketplace-01-rag-pipeline
 title: "Designing a RAG Retrieval Pipeline for Cross-Border E-Commerce AI Customer Service: From Chunking to Reranking"
+description: "Accuracy that stalls after plugging in a vector database is the norm, with no idea which link in the chain is broken. This post shares a complete RAG pipeline design for cross-border e-commerce AI customer service — scenario splitting, structure-aware chunking, hybrid recall plus reranking, generation constraints, and a three-layer evaluation system with a clear optimization order."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, RAG, Retrieval Augmented Generation, Cross-Border E-Commerce]
 ---
 
 A buyer asks "why can't this order be returned?" The AI agent either digs through the knowledge base and finds nothing, or answers with the return policy of site A to a buyer on site B — these are the two most common failure modes teams hit after launching an AI customer service bot for cross-border e-commerce. Many teams assume RAG just means "plug in a vector database," then watch accuracy stall with no idea which link in the chain is broken.
 
-This post is the first in an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an AI product manager (customer service platform track) at a Southeast Asian cross-border e-commerce platform. It is refreshingly concrete: **if the AI agent must answer platform policy questions, look up orders, and handle after-sales, how would you design the complete RAG pipeline — chunking, vector retrieval, keyword retrieval, hybrid recall, and reranking — and how would you prioritize optimization across these stages?** This is essentially the first engineering problem every team building knowledge-driven AI customer service runs into.
+This post is the first in an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an AI product manager (customer service platform track) at a Southeast Asian cross-border e-commerce platform. In this post I want to share **a complete RAG pipeline design — chunking, vector retrieval, keyword retrieval, hybrid recall, and reranking — for an AI agent that must answer platform policy questions, look up orders, and handle after-sales, together with how to prioritize optimization across these stages.** This is essentially the first engineering problem every team building knowledge-driven AI customer service runs into.
 
 <!-- truncate -->
 
 ![Illustration: The RAG pipeline — chunking, dual recall, reranking, and generation](/img/blog/interview-series/marketplace-01-rag-pipeline.jpg)
 
-## What This Question Tests
+## Five Key Points in RAG Pipeline Design
 
-- **End-to-end RAG understanding**: whether you see document processing, embedding, recall, reranking, and answer generation as one pipeline, instead of just calling a vector search API once.
-- **Knowledge base design**: whether you can design sensible chunking, metadata, and update mechanisms for different knowledge types such as platform rules and after-sales policies.
-- **Retrieval optimization**: whether you understand where vector search, keyword search, hybrid recall, and reranking each shine — and where each falls short.
-- **Data-driven evaluation**: whether you can build a two-layer evaluation system (retrieval and generation) and localize problems with data instead of tuning parameters by gut feeling.
-- **Business pragmatism**: whether you can balance answer accuracy, multilingual support, response latency, and service cost against the realities of multi-country marketplaces.
+- **End-to-end RAG understanding**: seeing document processing, embedding, recall, reranking, and answer generation as one pipeline, instead of just calling a vector search API once.
+- **Knowledge base design**: sensible chunking, metadata, and update mechanisms for different knowledge types such as platform rules and after-sales policies.
+- **Retrieval optimization**: where vector search, keyword search, hybrid recall, and reranking each shine — and where each falls short.
+- **Data-driven evaluation**: a two-layer evaluation system (retrieval and generation) that localizes problems with data instead of tuning parameters by gut feeling.
+- **Business pragmatism**: balancing answer accuracy, multilingual support, response latency, and service cost against the realities of multi-country marketplaces.
 
-## How I Would Answer
+## The Overall Design
 
-If I were designing this pipeline, I would start from three questions: can the system find the right knowledge; can what it finds support a correct answer; and can the whole chain serve real traffic stably. Here is the six-step breakdown.
+In designing this pipeline, I would start from three concerns: whether the system can find the right knowledge; whether what it finds can support a correct answer; and whether the whole chain can serve real traffic stably. Here is the six-step breakdown.
 
 ### Step 1: Split business scenarios first — do not throw everything at RAG
 

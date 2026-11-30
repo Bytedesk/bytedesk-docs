@@ -15,7 +15,7 @@ sidebar_position: 32
 
 | 部署方式 / profile | 設定位置 | 本機目錄預設值 | 本機存取網址範本 |
 | --- | --- | --- | --- |
-| 原始碼 local | `starter/src/main/resources/properties/local/upload.properties` | `uploads` | `http://192.168.0.193:9003` |
+| 原始碼 local | `starter/src/main/resources/properties/local/upload.properties` | `uploads` | `http://192.168.0.194:9003` |
 | 原始碼 open / noai | `starter/src/main/resources/properties/<profile>/upload.properties` | `uploads` | `http://127.0.0.1:9003` |
 | 原始碼 prod | 執行目錄下 `./config/prod/upload.properties`；範本位於 `starter/src/main/resources/properties/prod/` | `/var/www/html/weiyuai/file` | `https://www.weiyuai.cn` |
 | 原始碼 kingbase | `starter/src/main/resources/application-kingbase.properties` | 查看實際生效設定 | 查看實際生效設定 |

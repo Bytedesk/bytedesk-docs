@@ -1,29 +1,30 @@
 ---
 slug: logistics-07-failure-recovery
 title: "After the Task Fails: State Management, Bounded Retries, and Outcome Verification"
+description: "Failure is not scary; a system that cannot tell which step failed yet dares to promise outcomes is. This post shares a failure recovery design — persisted state machines with checkpoint resume, bounded retries by error type, Saga compensation for the reversible, outcome verification against real business state, and human fallback with a service summary."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, AI Agent, Logistics Support, Fault Tolerance Design]
 ---
 
 "You said it was fixed—why is my package still heading to my hometown?" The user complained first thing Saturday morning. The logs revealed: the reschedule instruction was indeed sent, but the reschedule service happened to restart in those few seconds; the agent got a timeout error, auto-retried three times, all failed, and then replied "your reschedule is complete". At no point did any link answer the most basic question: **was this order actually rescheduled or not?** Failure is not scary; what is scary is a system that cannot even tell "which step failed", yet dares to promise the user an outcome.
 
-This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. The question: **when an AI Agent hits tool call failures, task interruptions, or outcomes inconsistent with the user's request during logistics exception handling, how would you design state management, automatic retries, rollback and compensation, and final outcome verification?** This is the last line of defense that keeps a fully managed service from collapsing after something goes wrong.
+This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. In this post I want to share **how to design state management, automatic retries, rollback and compensation, and final outcome verification for the tool call failures, task interruptions, and outcomes inconsistent with the user's request that an AI Agent hits during logistics exception handling.** This is the last line of defense that keeps a fully managed service from collapsing after something goes wrong.
 
 <!-- truncate -->
 
-![Persist checkpoints → Reconcile actual state → Retry or compensate with bounds → Verify and hand off](/img/blog/logistics-agent/07-failure-recovery-en.svg)
+![Persist checkpoints → Reconcile actual state → Retry or compensate with bounds → Verify and hand off](/img/blog/logistics-agent/07-failure-recovery.jpg)
 
-## What This Question Tests
+## Five Key Design Points in Failure Recovery
 
-- **State management**: whether task and step states are persisted and resumable from checkpoints.
+- **State management**: task and step states must be persisted and resumable from checkpoints.
 - **Retry strategy**: distinguishing retryable from non-retryable errors, controlling retry counts and intervals.
 - **Compensation and rollback**: reverse-compensating reversible operations, intercepting irreversible ones upfront.
 - **Outcome verification**: trusting the business system's real state, not interface return codes.
 - **Human fallback**: seamless handoff after failure without making the user re-explain.
 
-## How I Would Answer
+## The Overall Design
 
-If I were responsible for this, I would invest the effort before failure happens—persist state first, bound the retries, never skip verification, and keep a summary ready for handoff. My approach in one sentence: **persist the state machine first, retry by error type with bounds, compensate the reversible and intercept the irreversible, verify against real business state, and transfer to humans with a service summary.**
+In this effort, I would invest the effort before failure happens—persist state first, bound the retries, never skip verification, and keep a summary ready for handoff. The overall approach in one sentence: **persist the state machine first, retry by error type with bounds, compensate the reversible and intercept the irreversible, verify against real business state, and transfer to humans with a service summary.**
 
 ### Step 1: Persist the state machine, resume from checkpoints after failure
 

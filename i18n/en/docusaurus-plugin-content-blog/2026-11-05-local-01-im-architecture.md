@@ -1,33 +1,34 @@
 ---
 slug: local-01-im-architecture
 title: "Unified Architecture for Platform-Level IM Customer Service: One Foundation, Many Business Lines"
+description: "When every business line wants its own customer service system, costs spiral and Agent capabilities never get reused. This post shares a layered approach to platform-level IM architecture—common capabilities become platform, differences become configuration—and how the IM foundation, business services, and Agent intelligence layers split responsibilities."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, IM Architecture, Platform Design]
 ---
 
 When a local-life services platform runs food delivery, in-store, hotel, and instant retail businesses at the same time, the customer service team often faces an awkward reality: every business line wants "its own customer service system," because refund rules, order structures, and scripts all differ. But if you really build one system per line, message channels get rebuilt repeatedly, knowledge bases fragment, and Agent capabilities cannot be reused—costs spiral out of control.
 
-This is the first article in an experience-sharing series on "AI customer service product and engineering practice." The question comes from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform: **when supporting multiple business lines simultaneously, how do you design a unified IM product architecture, divide foundational messaging capabilities, business service capabilities, and Agent capabilities, and resolve differences in workflows, rules, and personalization across business lines?**
+This is the first article in an experience-sharing series on "AI customer service product and engineering practice," drawn from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform. In this post I want to share **how to design a unified IM product architecture when supporting multiple business lines simultaneously—how to divide foundational messaging capabilities, business service capabilities, and Agent capabilities, and how to resolve differences in workflows, rules, and personalization across business lines**.
 
-This question does not test a single feature—it tests the core competency of a platform-level product manager: **build a platform for what is common, configure for what differs**. A single-business service product only needs to work; a platform-level one must think through reuse.
+At its core, this is the central competency of platform-level product work: **build a platform for what is common, configure for what differs**. A single-business service product only needs to work; a platform-level one must think through reuse.
 
 <!-- truncate -->
 
 ![Illustration: The layered unified architecture of platform-level IM customer service](/img/blog/interview-series/local-01-im-architecture.jpg)
 
-## What This Question Tests
+## Five Key Points in Platform-Level Architecture
 
-Architecture questions like this are typically assessed from five angles:
+Architecture work like this is typically judged from five angles, and all five are worth designing for deliberately:
 
-1. Whether you can **identify common vs. differentiated needs across business lines**—this is the basis for layering.
-2. Whether you can **properly split the three layers: IM foundation, business services, and Agent intelligence**.
-3. Whether you understand **the relationship between business rules, knowledge bases, tool calling, and the Agent**—who calls whom, who configures whom.
-4. Whether you have a **modular, configuration-driven, cross-business reuse** mindset, instead of running a custom project per business line.
-5. Whether you can **validate the platform's actual value with data metrics**, proving platformization is not architecture for its own sake.
+1. **Identify common vs. differentiated needs across business lines**—this is the basis for layering.
+2. **Properly split the three layers**: IM foundation, business services, and Agent intelligence.
+3. **Clarify the relationship between business rules, knowledge bases, tool calling, and the Agent**—who calls whom, who configures whom.
+4. **Keep a modular, configuration-driven, cross-business reuse mindset**, instead of running a custom project per business line.
+5. **Validate the platform's actual value with data metrics**, proving platformization is not architecture for its own sake.
 
 In one sentence: build common capabilities once, configure for differences, attach AI on demand, and verify business outcomes continuously.
 
-## My Answer Framework
+## Overall Approach
 
 I recommend a four-step structure: business decomposition → layered architecture → difference configuration → validation.
 

@@ -1,29 +1,30 @@
 ---
 slug: logistics-02-executable-sop
 title: "Turning Service Expertise into Executable SOPs: Extraction, Structuring, and Continuous Governance"
+description: "Great agents carry tacit judgment, not documents, and pasting recordings into a knowledge base does not transfer it. This post shares how to turn service expertise into executable SOPs — expertise inventory, a unified structuring template, explicit rules separated from tacit expertise, executable exception branches, and an evaluation-driven loop."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, SOP Structuring, Knowledge Engineering, Logistics Support]
 ---
 
 For the same "my package hasn't moved for three days" inquiry, a top agent can tell from one sentence whether it is hub congestion or a suspected loss—reassure first, then chase the shipment, and she knows exactly when to escalate. Paste her call recordings straight into the knowledge base, though, and the bot just recites the SLA policy while the user grows angrier. Great agents carry tacit judgment, not documents—and turning that expertise into answer strategies an AI Agent can actually execute is where knowledge operations most often stumble.
 
-This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. The question: **to turn the service expertise accumulated by the support team into executable answer strategies for an AI Agent, how would you design the SOP structuring, business rule extraction, decision flows, and exception branch handling mechanisms?** Without proper extraction, the Agent's ceiling is forever capped by what humans hand over.
+This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. In this post I want to share **the SOP structuring, business rule extraction, decision flows, and exception branch handling mechanisms that turn the service expertise accumulated by the support team into executable answer strategies for an AI Agent.** Without proper extraction, the Agent's ceiling is forever capped by what humans hand over.
 
 <!-- truncate -->
 
-![Extract service cases → Structure the SOP → Execute rules and flows → Evaluate and govern versions](/img/blog/logistics-agent/02-executable-sop-en.svg)
+![Extract service cases → Structure the SOP → Execute rules and flows → Evaluate and govern versions](/img/blog/logistics-agent/02-executable-sop.jpg)
 
-## What This Question Tests
+## Five Key Design Points in Executable SOP Design
 
-- **Expertise extraction**: ability to make the tacit judgment of top agents explicit, turning it into executable, reusable rules and flows.
+- **Expertise extraction**: making the tacit judgment of top agents explicit, turning it into executable, reusable rules and flows.
 - **Knowledge engineering**: fundamentals of SOP structuring, business rule extraction, knowledge governance, and version management.
-- **Flow design**: whether decision flows, exception branches, and fallback-to-human design are complete.
+- **Flow design**: decision flows, exception branches, and fallback-to-human design must be complete.
 - **Agent implementation**: how structured SOPs connect to RAG, rule engines, and workflows instead of staying at the document level.
-- **Operations loop mindset**: whether excellent human cases keep flowing back and are validated through evaluation.
+- **Operations loop mindset**: excellent human cases keep flowing back and are validated through evaluation.
 
-## How I Would Answer
+## The Overall Design
 
-If I were responsible for this, I would first be clear about one thing: what moves into the system is not recordings and scripts, but the reasoning behind why great agents act as they do. My approach in one sentence: **extract first, then structure; hard-check explicit rules, use tacit expertise as judgment reference, fall back to humans on exceptions, and iterate through evaluation.**
+In this effort, I would first be clear about one thing: what moves into the system is not recordings and scripts, but the reasoning behind why great agents act as they do. The overall approach in one sentence: **extract first, then structure; hard-check explicit rules, use tacit expertise as judgment reference, fall back to humans on exceptions, and iterate through evaluation.**
 
 ### Step 1: Inventory the expertise and figure out what "great" means
 

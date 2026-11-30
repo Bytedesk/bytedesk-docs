@@ -1,26 +1,27 @@
 ---
 slug: crossborder-04-intent-multi-turn
 title: "Intent Recognition and Multi-turn Dialogue Design for Complex Scenarios"
+description: "Ambiguous phrasing, mixed intents, multi-turn follow-ups, and code-switching are the first four problems to surface after an AI support system goes live. This post shares the recognition stack behind complex-scenario accuracy: a layered intent taxonomy with an LLM plus small-model fast lane, entity linking with ownership validation, dialogue state tracking, confidence tiers, and a badcase-driven iteration loop."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Intent Recognition, Multi-turn Dialogue, NLU]
 ---
 
 A user sends "this one isn't like the last one right? then if I return it who pays shipping?"—mixed languages, three intents, plus a pronoun reference. A keyword-matching bot would answer in three different directions; a fully free-form LLM blows the latency and cost budget. Ambiguous phrasing, mixed intents, multi-turn follow-ups, and code-switching are the four problems that surface first after an AI support system goes live.
 
-This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. The question: **facing ambiguous expressions, mixed intents, multi-turn follow-ups, and multilingual mixing, how would you design intent recognition, entity extraction, context understanding, and multi-turn dialogue mechanisms to improve recognition accuracy in complex consultation scenarios?**
+This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. In this post I want to share **how to design intent recognition, entity extraction, context understanding, and multi-turn dialogue mechanisms for ambiguous expressions, mixed intents, multi-turn follow-ups, and multilingual mixing, and how to keep lifting recognition accuracy in complex consultation scenarios**.
 
 <!-- truncate -->
 
 ![Illustration: Intent recognition branching, multi-turn dialogue chains, and the human fallback path](/img/blog/interview-series/crossborder-04-intent-multi-turn.jpg)
 
-## What This Question Tests
+## Four Key Points in Intent and Multi-turn Design
 
-- **NLU solution design**: understanding of technical choices for intent classification and entity extraction, including small-model plus LLM combinations.
-- **Multi-turn dialogue management**: understanding of dialogue state tracking (DST), slot filling, and clarification strategies.
-- **Ambiguity and conflict handling**: ability to design confidence thresholds and clarification scripts.
-- **Evaluation and iteration**: ability to build a badcase analysis and continuous optimization loop.
+- **Choose the NLU mix deliberately**: intent classification and entity extraction call for small-model plus LLM combinations rather than a single silver bullet.
+- **Track the dialogue state**: DST, slot filling, and clarification strategies carry the multi-turn experience.
+- **Handle ambiguity by design**: confidence thresholds and clarification scripts decide what happens when understanding is uncertain.
+- **Iterate on badcases**: a badcase analysis and continuous optimization loop is what actually moves accuracy.
 
-## How I Would Answer
+## The Overall Design
 
 I would tackle this on three levels: recognition, management, and fallback.
 
@@ -34,7 +35,7 @@ I would tackle this on three levels: recognition, management, and fallback.
 
 - **Key entities**: order number, product name, tracking number, time, amount, return reason.
 - **Entity linking validation**: an extracted order number must be verified as belonging to the current user to prevent unauthorized access; product names get fuzzy-matched against the catalog to align with standard SKUs.
-- **Slot filling**: proactively ask follow-up questions to fill missing key entities, such as "which order would you like to check?"
+- **Slot filling**: proactively ask follow-up questions to fill missing key entities, such as "which order do you want to check?"
 
 ### Step 3: Context understanding and multi-turn management
 

@@ -1,27 +1,28 @@
 ---
 slug: ecommerce-05-proactive-service
 title: "From Reactive to Proactive Service: Designing Event Detection, Outreach Strategy, and User Consent"
+description: "The highest form of customer service is solving the problem before the user speaks — but reckless pushes turn proactive service into proactive spam. This post shares a proactive service design — event classification, value-gated outreach, layered consent, and frequency control with quiet hours."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Proactive Service, User Outreach]
 ---
 
 The highest form of customer service is not answering fast — it is solving the problem before the user speaks. A parcel stuck for three days, a rejected refund, a sudden price drop: the system knows about these events earlier than the user does. Waiting for an angry inquiry means the service has already lost half the game; pushing notifications recklessly turns "proactive service" into "proactive spam".
 
-This post is part of an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an intelligent service product manager at a large general e-commerce platform: **how do you upgrade AI customer service from reactive to proactive — detecting order delays, logistics exceptions, and refund-progress changes early and reaching out to users? How do you design event detection, service triggering, user consent, and follow-up interaction to avoid useless interruptions and improve the experience?**
+This post is part of an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an intelligent service product manager at a large general e-commerce platform. In this post I want to share **how to upgrade AI customer service from reactive to proactive — detecting order delays, logistics exceptions, and refund-progress changes early and reaching out to users — with an event detection, service triggering, user consent, and follow-up interaction design that avoids useless interruptions and improves the experience.**
 
-Reactive service is a contest of efficiency; proactive service is a contest of restraint. That restraint is exactly what this question tests.
+Reactive service is a contest of efficiency; proactive service is a contest of restraint. That restraint is exactly the hard part.
 
 <!-- truncate -->
 
 ![Illustration: Event detection, proactive outreach, and interruption control](/img/blog/interview-series/ecommerce-05-proactive-service.jpg)
 
-## What This Question Tests
+## Three Key Points in Proactive Service Design
 
-- **Proactive service product design**: whether you can decompose "proactive" into a full chain of events, triggers, outreach, interaction, and closed loop.
-- **Balance between frequency control and experience**: whether frequency caps, quiet hours, and downgrade paths exist — not "push whenever possible".
-- **Consent and compliance awareness**: whether notification consent and act-on-behalf consent are managed separately, and whether users keep a choice.
+- **Proactive service product design**: decomposing "proactive" into a full chain of events, triggers, outreach, interaction, and closed loop.
+- **Balance between frequency control and experience**: frequency caps, quiet hours, and downgrade paths must exist — not "push whenever possible".
+- **Consent and compliance awareness**: notification consent and act-on-behalf consent managed separately, with users keeping a choice.
 
-## How I Would Answer
+## The Overall Design
 
 ### Step 1: Event detection
 

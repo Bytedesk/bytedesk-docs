@@ -1,25 +1,26 @@
 ---
 slug: marketplace-06-multilingual-eval
 title: "Designing Multilingual Model Invocation and Evaluation for AI Customer Service"
+description: "An AI agent fluent in English can still go off the rails in Thai or Vietnamese. This post shares a multilingual invocation and evaluation design — one strong multilingual model with targeted reinforcement, an explicit language policy, per-language evaluation sets, and three diagnostic paths for localization problems."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Multilingual, Localization, Model Evaluation]
 ---
 
 The same AI agent answers fluently and accurately in English, then goes off the rails in Thai or Vietnamese — that is not mysticism, it is the real distribution of multilingual model capability. Cross-border platforms must often serve English, Thai, Vietnamese, Indonesian, and Portuguese markets simultaneously; until the language problem is solved, an "AI agent" is only an English-market agent.
 
-This is the sixth post in an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform: **if the AI agent must support English, Thai, Vietnamese, Indonesian, Portuguese, and more, how would you design the multilingual invocation and evaluation scheme to localize language identification errors, semantic understanding gaps, and inaccurate localized expression?**
+This is the sixth post in an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform. In this post I want to share **a multilingual invocation and evaluation scheme for an AI agent that must support English, Thai, Vietnamese, Indonesian, Portuguese, and more — one that localizes language identification errors, semantic understanding gaps, and inaccurate localized expression.**
 
 <!-- truncate -->
 
 ![Illustration: Per-language quality evaluation with human fallback routing](/img/blog/interview-series/marketplace-06-multilingual-eval.jpg)
 
-## What This Question Tests
+## Three Key Points in Multilingual Invocation and Evaluation
 
 - **Multilingual NLP engineering**: unified model vs. per-language models, and how the language policy is decided — each with explicit trade-offs.
 - **Per-language evaluation infrastructure**: without per-language evaluation sets, "minor languages perform worse" stays forever a feeling.
 - **Localization quality and cultural adaptation awareness**: a correct translation is not a natural expression; terminology and cultural context are another layer.
 
-## How I Would Answer
+## The Overall Design
 
 ### 1. Invocation scheme: one strong multilingual model as the base, targeted reinforcement for minor languages
 

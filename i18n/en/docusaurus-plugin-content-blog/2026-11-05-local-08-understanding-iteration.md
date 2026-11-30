@@ -1,27 +1,28 @@
 ---
 slug: local-08-understanding-iteration
 title: "An Iteration System for AI Misunderstanding: Attribute First, Then Touch Knowledge, Workflow, or Model"
+description: "More than half of 'AI misunderstands us' complaints are not model problems at all. This post shares an iteration system built on bad-case attribution—classify failed conversations across knowledge, retrieval, workflow, and model layers first, then remediate in the order that is cheapest and most controllable, with evaluation regression guarding each release."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Knowledge Governance, Model Evaluation]
 ---
 
 When merchants complain that "the AI agent answers the wrong question," the team's first instinct is often to tweak prompts or swap models. But frontline experience repeatedly shows: **more than half of "misunderstanding" cases are not model problems at all—the content is simply missing from the knowledge base, or it exists but cannot be retrieved**. Pushing every problem to the model layer is the most expensive and least effective path in smart customer service iteration.
 
-This is the eighth article in an experience-sharing series on "AI customer service product and engineering practice." The question comes from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform: **when merchants report that the AI frequently fails to understand promotions, delivery restrictions, and after-sales policies, how do you build an iteration system spanning problem attribution, knowledge governance, prompt optimization, and model evaluation—and decide when to optimize the knowledge base, the workflow, or the model itself?**
+This is the eighth article in an experience-sharing series on "AI customer service product and engineering practice," drawn from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform. In this post I want to share **how to build an iteration system spanning problem attribution, knowledge governance, prompt optimization, and model evaluation when merchants report that the AI frequently fails to understand promotions, delivery restrictions, and after-sales policies—and how to decide when to optimize the knowledge base, the workflow, or the model itself**.
 
-This question tests data-driven iteration methodology—acting without attribution is prescribing medicine blindfolded.
+The heart of it is data-driven iteration methodology—acting without attribution is prescribing medicine blindfolded.
 
 <!-- truncate -->
 
 ![Illustration: The attribution and iteration loop for poor understanding](/img/blog/interview-series/local-08-understanding-iteration.jpg)
 
-## What This Question Tests
+## Three Key Points in the Iteration System
 
-1. Whether you can build a **data-driven bad-case attribution method** instead of acting on intuition when feedback arrives.
-2. Whether you understand the **different fixes for knowledge-layer, workflow-layer, and model-layer problems**—their costs and time-to-impact differ by an order of magnitude.
-3. Whether you can build a **sustainable evaluation regression system** so each optimization introduces no new problems.
+1. **Build a data-driven bad-case attribution method** instead of acting on intuition when feedback arrives.
+2. **Know the different fixes for knowledge-layer, workflow-layer, and model-layer problems**—their costs and time-to-impact differ by an order of magnitude.
+3. **Build a sustainable evaluation regression system** so each optimization introduces no new problems.
 
-## My Answer Framework
+## Overall Approach
 
 ### Step 1: Attribution — Classify Before Acting
 

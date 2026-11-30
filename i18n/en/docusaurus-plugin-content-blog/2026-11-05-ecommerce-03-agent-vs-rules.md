@@ -1,27 +1,28 @@
 ---
 slug: ecommerce-03-agent-vs-rules
 title: "Drawing the Line Between LLM Agents and Rule Engines: The Model Decides What, Rules Decide Whether"
+description: "One model mistake on refunds is a financial incident; one rigid decision tree regresses every product question. This post shares where to draw the line between LLM Agents and rule engines — a four-dimension scoring table, the brain-and-hands layered architecture, admission chains for write tools, and degradation paths."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, AI Agent, Rule Engine]
 ---
 
 Upgrading a customer service bot from "a talking FAQ" to "an agent that gets things done" is a shared goal for many teams lately. But the first question that surfaces is: **which scenarios dare you hand to a free-roaming LLM Agent, and which must stay locked inside rule engines and fixed workflows?** Let the model freely reason about refunds, and one mistake becomes a financial incident; turn product Q&A into a rigid decision tree, and the experience immediately regresses as every question gets dragged through stale branches.
 
-This post is part of an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an intelligent service product manager at a large general e-commerce platform: **when pushing a Q&A bot toward an AI Agent with real execution capability, how do you decide which scenarios suit an LLM Agent, which should keep rule engines or fixed workflows, and how do you design collaboration and switching between them?**
+This post is part of an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an intelligent service product manager at a large general e-commerce platform. In this post I want to share **how to decide which scenarios suit an LLM Agent and which should keep rule engines or fixed workflows when pushing a Q&A bot toward an AI Agent with real execution capability — and how to design collaboration and switching between them.**
 
-This question is not testing enthusiasm for new tech — it tests respect for risk and a sense of architectural proportion.
+This is not about enthusiasm for new tech — it is about respect for risk and a sense of architectural proportion.
 
 <!-- truncate -->
 
 ![Illustration: The boundary between LLM agents and rule engines](/img/blog/interview-series/ecommerce-03-agent-vs-rules.jpg)
 
-## What This Question Tests
+## Three Key Points in Drawing the Agent-Rules Boundary
 
-- **Boundary judgment**: whether you can articulate where Agents versus rule engines each fit, rather than "Agent everything".
-- **Hybrid architecture design**: whether you can design LLM + workflow + rule engine collaboration instead of picking one side.
-- **Risk-control awareness**: whether money- and transaction-touching operations have admission gates, confirmation, fallback, and audit trails.
+- **Boundary judgment**: articulating where Agents versus rule engines each fit, rather than "Agent everything".
+- **Hybrid architecture design**: LLM + workflow + rule engine collaboration instead of picking one side.
+- **Risk-control awareness**: money- and transaction-touching operations need admission gates, confirmation, fallback, and audit trails.
 
-## How I Would Answer
+## The Overall Design
 
 ### Step 1: Score every scenario on four dimensions
 
@@ -44,7 +45,7 @@ Applied to e-commerce: **product consultation, comparison recommendations, multi
 
 Open Agent capability scenario by scenario: **read-only first, write operations later**. For each scenario, A/B test resolution rate, erroneous-operation rate, and complaint rate; do not expand until the data passes. The pace of capability rollout is decided by data, not by technical enthusiasm.
 
-### Two points likely to be probed
+### Two points worth emphasizing
 
 **One-line principle: "The model decides what to do, rules decide whether it may be done, APIs do the doing."** Truly irreversible operations are never left to the model's free play.
 

@@ -1,13 +1,14 @@
 ---
 slug: local-13-agent-evaluation
 title: "An Automated Agent Evaluation System: Four Test Sets, Five Dimensions, One CI Pipeline"
+description: "Customer service Agents iterate weekly, yet many teams cannot say whether the latest change made things better or worse. This post shares an evaluation system built on four test sets and five dimensions—run in CI so every model, prompt, or workflow change auto-regresses before release."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Evaluation System, LLM Evaluation]
 ---
 
 Customer service Agents iterate weekly: new models, tweaked prompts, revised workflows. Yet many teams cannot answer a basic question—"did this change make things better or worse?" Without an evaluation system, every release is flying blind; by the time complaints arrive, the cost is already paid.
 
-This is the thirteenth article in an experience-sharing series on "AI customer service product and engineering practice." The question comes from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform: **when building an automated Agent evaluation system covering multiple business scenarios, how do you design real-conversation sampling, golden test sets, complex multi-turn task sets, and high-risk challenge sets, and set evaluation standards across intent recognition, tool calling, task completion, business-rule compliance, and response efficiency?**
+This is the thirteenth article in an experience-sharing series on "AI customer service product and engineering practice," drawn from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform. In this post I want to share **how to build an automated Agent evaluation system covering multiple business scenarios—designing real-conversation sampling, golden test sets, complex multi-turn task sets, and high-risk challenge sets, and setting evaluation standards across intent recognition, tool calling, task completion, business-rule compliance, and response efficiency**.
 
 The crux is "automated"—if evaluation cannot run in CI and auto-regress on every change, it is merely ceremonial acceptance testing.
 
@@ -15,13 +16,13 @@ The crux is "automated"—if evaluation cannot run in CI and auto-regress on eve
 
 ![Illustration: Agent automated evaluation with test sets and a regression pipeline](/img/blog/interview-series/local-13-agent-evaluation.jpg)
 
-## What This Question Tests
+## Three Key Points in Evaluation-System Design
 
-1. Whether you can design **layered, scenario-based test set construction**—different sets answer different questions; no single set covers everything.
-2. Whether you understand the **hybrid of automated evaluation + human calibration**—LLM judges are imperfect and need spot-checking.
-3. Whether you can set **quantifiable, regression-friendly standards**, turning evaluation into a continuous quality gate rather than a one-off event.
+1. **Design layered, scenario-based test set construction**—different sets answer different questions; no single set covers everything.
+2. **Combine automated evaluation with human calibration**—LLM judges are imperfect and need spot-checking.
+3. **Set quantifiable, regression-friendly standards**, turning evaluation into a continuous quality gate rather than a one-off event.
 
-## My Answer Framework
+## Overall Approach
 
 My evaluation system is "**four test sets, five dimensions, one automated pipeline**."
 

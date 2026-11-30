@@ -1,29 +1,30 @@
 ---
 slug: logistics-08-rag-live-data
 title: "Policies via RAG, Orders via Live APIs: Dividing Knowledge from Facts in Logistics Agents"
+description: "Mixing rules and facts into one knowledge base lets retrieval substitute for queries, and answers go wrong. This post shares the division of labor between RAG and live APIs — three knowledge layers, governance before accuracy, hybrid retrieval with re-ranking, conflict arbitration by authority, and cited answers with evaluation regression."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, RAG, Kbase, Logistics Support]
 ---
 
 Asked "how much will my insured shipping pay out", the bot instantly replies "up to three times the freight"—unaware this order was never insured; asked "why hasn't my package arrived", the bot recites the delivery-time policy—while tracking shows the parcel was held at customs last night. Both failures share one root cause: mixing "rules" and "facts" into a single knowledge base, letting retrieval substitute for queries. Logistics support knowledge is far more tangled than e-commerce: service policies, delivery rules, historical tickets, and live order data swirl together—without a clear division of labor, answers will always be wrong.
 
-This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. The question: **when the knowledge base contains service policies, logistics rules, historical tickets, and real-time order data at the same time, how would you design the coordination between RAG retrieval and live APIs to resolve knowledge conflicts, stale information, and answer accuracy?** This is the "foundation question" for logistics agent accuracy.
+This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. In this post I want to share **how to coordinate RAG retrieval and live APIs when the knowledge base contains service policies, logistics rules, historical tickets, and real-time order data at the same time — resolving knowledge conflicts, stale information, and answer accuracy.** This is the foundation of logistics agent accuracy.
 
 <!-- truncate -->
 
-![Policies via RAG → Orders via live APIs → Arbitrate by authority and scope → Cite evidence and respond](/img/blog/logistics-agent/08-rag-live-data-en.svg)
+![Policies via RAG → Orders via live APIs → Arbitrate by authority and scope → Cite evidence and respond](/img/blog/logistics-agent/08-rag-live-data.jpg)
 
-## What This Question Tests
+## Five Key Design Points in Dividing Knowledge from Facts
 
 - **Knowledge layering**: how static rules, dynamic data, and historical cases divide responsibilities, instead of dumping everything into a vector store.
 - **Retrieval design**: combining hybrid retrieval, metadata filtering, time decay, and re-ranking.
-- **Knowledge governance**: whether versioning, validity periods, ownership, and update mechanisms form a system.
+- **Knowledge governance**: versioning, validity periods, ownership, and update mechanisms must form a system.
 - **Conflict arbitration**: priorities and fallbacks when sources disagree.
 - **Accuracy assurance**: citation tracing, structured output, and evaluation regression.
 
-## How I Would Answer
+## The Overall Design
 
-My approach in one sentence: **static knowledge goes through RAG, dynamic facts go through APIs, conflicts are arbitrated by authority, and answers carry citations.**
+The overall approach in one sentence: **static knowledge goes through RAG, dynamic facts go through APIs, conflicts are arbitrated by authority, and answers carry citations.**
 
 ### Step 1: Layer the knowledge first
 

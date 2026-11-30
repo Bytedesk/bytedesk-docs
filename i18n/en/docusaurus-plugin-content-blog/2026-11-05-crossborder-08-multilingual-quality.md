@@ -1,26 +1,27 @@
 ---
 slug: crossborder-08-multilingual-quality
 title: "Designing Multilingual Customer Service and Its Quality Evaluation System"
+description: "The same return-policy question answered '30 days' in English and '45 days' in Spanish is not a translation bug but a business incident. This post shares the multilingual stack that prevents it: strong multilingual models with a business glossary, per-language maintenance of core policy knowledge, independent per-language evaluation with cross-language consistency regression, and structured display of uncertain key information."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Multilingual, Localization, Quality Evaluation]
 ---
 
 Ask "what's the return window?" in English and get 30 days; ask the same in Spanish and get 45 days. That is not a joke but a real incident in a multilingual support system: policy knowledge maintained by machine translation lagged one week in one language, and every user in that language received an outdated answer in the meantime. The hard part of multilingual support has never been just translation quality—it is **whether the same business question gets a consistent answer across languages**.
 
-This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. The question: **when serving different countries and regions in multiple languages, how would you design multilingual model adaptation, translation mechanisms, and a quality evaluation system to avoid comprehension bias and inconsistent service outcomes across languages?**
+This post is part of an experience-sharing series on "AI customer service product and engineering practice", drawn from hands-on practice at a global fast-fashion cross-border e-commerce platform. In this post I want to share **how to design multilingual model adaptation, translation mechanisms, and a quality evaluation system for serving different countries and regions in multiple languages, so comprehension bias and inconsistent service outcomes across languages never reach users**.
 
 <!-- truncate -->
 
 ![Illustration: Multilingual customer service and quality evaluation](/img/blog/interview-series/crossborder-08-multilingual-quality.jpg)
 
-## What This Question Tests
+## Four Key Points in Multilingual Quality
 
-- **Multilingual technical solution**: understanding of multilingual models, translation mechanisms, and terminology management.
-- **Localization awareness**: understanding of the culture and expression habits behind each language.
-- **Evaluation system design**: ability to establish measurable multilingual quality standards.
-- **Business consistency**: whether the same business question yields consistent answers across languages.
+- **Pick the multilingual stack deliberately**: models, translation mechanisms, and terminology management set the ceiling of quality.
+- **Localize beyond words**: the culture and expression habits behind each language shape how answers land.
+- **Evaluate per language**: measurable multilingual quality standards make drift visible.
+- **Keep business consistent**: the same business question must yield the same answer across languages.
 
-## How I Would Answer
+## The Overall Design
 
 I would work on three layers—technical adaptation, expression localization, quality evaluation—plus fallback.
 

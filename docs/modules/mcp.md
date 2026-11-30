@@ -56,8 +56,10 @@ bytedesk.ai.mcp.auth.bearer-token=
 bytedesk.ai.mcp.auth.sse-endpoint=/sse
 bytedesk.ai.mcp.auth.message-endpoint=/mcp/message
 
-bytedesk.ai.mcp.tools.enabled=true
+bytedesk.ai.mcp.tools.enabled=false
 ```
+
+> `bytedesk.ai.mcp.tools.enabled` 控制是否把注册表（ToolEntity）治理的本地工具桥接到 MCP Server 的 `/mcp` 端点，默认 `false`（opt-in）。它**不影响**机器人对话中的工具调用——机器人工具始终按 TabTools 中显式配置的工具清单解析。只有外部 MCP 客户端需要访问 `/mcp` 时才需显式开启，开启后实际暴露范围仍由 `ToolEntity.enabled` / `mcpExposureMode` / `allowedMethods` 决定。
 
 ## 当前开放工具
 

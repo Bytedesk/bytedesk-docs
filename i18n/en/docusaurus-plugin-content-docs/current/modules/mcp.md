@@ -44,7 +44,9 @@ MCP configuration has been split out of the AI batch configuration into standalo
 
 ## Tool Exposure Policy
 
-By default, existing `@Tool` beans under `com.bytedesk` are scanned, but only query-oriented tools are exposed:
+Tool exposure is governed solely by the ToolEntity registry and is opt-in by default. With `bytedesk.ai.mcp.tools.enabled=false` the MCP server exposes no local tools; robot tool invocation is unaffected and is always resolved from the tool list explicitly configured in the robot's TabTools.
+
+Enable it only when external MCP clients need the `/mcp` endpoint. The exposed set is then decided by `ToolEntity.enabled` / `mcpExposureMode` / `allowedMethods`:
 
 ```properties
 bytedesk.ai.mcp.tools.enabled=true

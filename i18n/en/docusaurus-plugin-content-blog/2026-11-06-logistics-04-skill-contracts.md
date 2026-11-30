@@ -1,29 +1,30 @@
 ---
 slug: logistics-04-skill-contracts
 title: "A Reusable Skill Capability System: Contracts, Layering, and Execution Standards"
+description: "Every new scenario rewriting the same tool calls is the wall of multi-agent operations. This post shares a reusable Skill capability system — a unified contract, three-layer abstraction, three-layer validation, success defined by receipt plus verification, and governance through registration and staged rollout."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Skill System, API Contracts, Logistics Support]
 ---
 
 The same "change delivery time" action gets one set of validation logic from the pre-sales agent and another from the complaints agent—with mismatched permission scopes and success criteria. This is the wall every team hits as multi-agent operations expand: every new scenario rewrites the tool calls, prompts pile up, and nobody dares touch the old ones. The root cause is that capabilities were never abstracted into reusable skill units with explicit contracts—they live on as scattered snippets of prompting.
 
-This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. The question: **to build a reusable Skill capability system for a logistics AI Agent, how would you abstract basic skills such as logistics queries, order modification, exception tickets, and after-sales handling, and design skill composition, parameter validation, and execution standards?** The answer decides whether agent capabilities are an asset or a liability.
+This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. In this post I want to share **how to abstract basic skills such as logistics queries, order modification, exception tickets, and after-sales handling into a reusable Skill capability system for a logistics AI Agent, and how to design skill composition, parameter validation, and execution standards.** This design decides whether agent capabilities are an asset or a liability.
 
 <!-- truncate -->
 
-![Define the contract → Validate input and authorization → Execute and verify → Compose and regress](/img/blog/logistics-agent/04-skill-contracts-en.svg)
+![Define the contract → Validate input and authorization → Execute and verify → Compose and regress](/img/blog/logistics-agent/04-skill-contracts.jpg)
 
-## What This Question Tests
+## Five Key Design Points in the Skill Capability System
 
-- **Capability abstraction**: ability to abstract business actions into single-responsibility, reusable skill units.
+- **Capability abstraction**: abstracting business actions into single-responsibility, reusable skill units.
 - **Interface and contract design**: unified inputs and outputs, preconditions, error codes, idempotency, and audit fields.
-- **Parameter validation**: whether the format, business, and permission validation layers are complete.
+- **Parameter validation**: the format, business, and permission validation layers must be complete.
 - **Execution standards**: clear success criteria, timeout retry, outcome verification, and audit trails.
 - **Governance**: skill registration, version management, composition orchestration, and regression evaluation.
 
-## How I Would Answer
+## The Overall Design
 
-If I were responsible for this, I would first define what a Skill is: **a Skill is a reusable business action, not a piece of prompt**. My approach in one sentence: **define skills with a unified contract, abstract in three layers—atomic, composite, scenario—validate in three layers—format, business, permission—define success by receipt plus verification, and govern with registration and staged rollout.**
+In this effort, I would first define what a Skill is: **a Skill is a reusable business action, not a piece of prompt**. The overall approach in one sentence: **define skills with a unified contract, abstract in three layers—atomic, composite, scenario—validate in three layers—format, business, permission—define success by receipt plus verification, and govern with registration and staged rollout.**
 
 ### Step 1: Define every skill with a unified contract
 

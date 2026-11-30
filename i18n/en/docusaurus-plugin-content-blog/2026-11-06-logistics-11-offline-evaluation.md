@@ -1,29 +1,30 @@
 ---
 slug: logistics-11-offline-evaluation
 title: "Pass the Gate Before Launch: Designing an Offline Evaluation System for Logistics Agents"
+description: "Demos only test the happy path, while the long tail of logistics support is full of colloquial phrasing, timeouts, and state conflicts. This post shares an offline evaluation design — test sets from four data sources, capability layers measured separately, golden answers with deterministic assertions, sandbox replay with fault injection, and holdout-based generalization checks."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, AI Agent, Offline Evaluation, Test Set Design]
 ---
 
 Before a release, the team ran through "track my package, change the address, file a claim"—everything went smoothly, so it shipped. Three days later, production blew up: a user casually asked "is my package stuck somewhere" and the intent went unrecognized; the address-change API timed out and the agent, without retrying, replied "modified successfully"; one test order triggered a duplicate claim. Demos only ever test the happy path, while the real long tail of logistics support is full of colloquial phrasing, stacked intents, API timeouts, and state conflicts—without an offline evaluation system, an agent's "ready to launch" only means "never tested".
 
-This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. The question: **to build an offline evaluation system for a logistics AI agent, how would you design test sets covering intent recognition, task planning, tool invocation, execution correctness, and exception recovery, and verify the model's generalization in complex logistics scenarios?** This is the watershed between an agent that "can demo" and one that "can launch".
+This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. In this post I want to share **how to build an offline evaluation system for a logistics AI agent — test sets covering intent recognition, task planning, tool invocation, execution correctness, and exception recovery, plus verification of the model's generalization in complex logistics scenarios.** This is the watershed between an agent that "can demo" and one that "can launch".
 
 <!-- truncate -->
 
-![Build anonymized test sets → Assert each capability → Sandbox replay with fault injection → Hold out and regress](/img/blog/logistics-agent/11-offline-evaluation-en.svg)
+![Build anonymized test sets → Assert each capability → Sandbox replay with fault injection → Hold out and regress](/img/blog/logistics-agent/11-offline-evaluation.jpg)
 
-## What This Question Tests
+## Five Key Design Points in Offline Evaluation
 
 - **Test set construction**: how real data, bad cases, constructed data, and simulated data combine, instead of a few dozen demo cases.
-- **Layered evaluation**: whether intent, planning, tools, end-to-end, and exception recovery are measured separately, not lumped into one pass rate.
+- **Layered evaluation**: intent, planning, tools, end-to-end, and exception recovery are measured separately, not lumped into one pass rate.
 - **Judgment methods**: how golden answers, rule assertions, model review, and human sampling fit together.
-- **Environment design**: whether sandbox, mocked business systems, and conversation replay stay isolated from production.
-- **Generalization verification**: whether scenario stratification, difficulty stratification, new-scenario holdouts, and continuous regression form a system.
+- **Environment design**: sandbox, mocked business systems, and conversation replay must stay isolated from production.
+- **Generalization verification**: scenario stratification, difficulty stratification, new-scenario holdouts, and continuous regression forming a system.
 
-## How I Would Answer
+## The Overall Design
 
-If I were to build this evaluation system, I would set one bottom line first: **the endpoint of evaluation is correct business outcomes, not replies that resemble a reference answer**. My approach in one sentence: **assemble test sets from four data sources, measure each capability layer separately, replay in a sandbox with fault injection, and verify generalization with holdouts.**
+In building this evaluation system, I would set one bottom line first: **the endpoint of evaluation is correct business outcomes, not replies that resemble a reference answer**. The overall approach in one sentence: **assemble test sets from four data sources, measure each capability layer separately, replay in a sandbox with fault injection, and verify generalization with holdouts.**
 
 ### Step 1: Assemble test sets from four data sources
 

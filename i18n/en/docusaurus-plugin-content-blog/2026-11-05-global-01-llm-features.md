@@ -1,33 +1,34 @@
 ---
 slug: global-01-llm-features
 title: "Designing Core AI Customer Service Features with LLMs for Global Multilingual Users"
+description: "One model foundation serving users whose languages and cultures differ completely. This post shares how we designed question prediction and dialogue guidance on top of an LLM—regional fine-tuning and RAG for intent anticipation, a three-layer script architecture—and how to balance language habits and cultural differences across regions."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, LLM, Localization, Multilingual]
 ---
 
 An Indonesian user has just typed "paket" (package) into the support chat, and the system already floats three suggestions above the keyboard—"track my parcel," "shipping fee question," "change delivery address." One tap takes them straight to the answer, with no need to spell out the full question. Run the same feature in the Middle East, though, and the tone of voice, forms of address, and even the boundaries of what may be discussed all need a different rule set.
 
-This is the daily reality of global AI customer service: **one shared model foundation serving users whose languages, cultures, and expression habits differ completely**. Product managers building this category inevitably run into a classic question—"For global multilingual users, how would you design core features (such as question prediction and dialogue guidance) based on LLMs, while balancing language habits and cultural differences across regions?"
+This is the daily reality of global AI customer service: **one shared model foundation serving users whose languages, cultures, and expression habits differ completely**. Product managers building this category all face the same core task: **designing core features such as question prediction and dialogue guidance on top of LLMs for global multilingual users, while balancing language habits and cultural differences across regions**.
 
-This is the first article in our de-identified series, "AI Customer Service PM & Developer Interview Questions." The material comes from hands-on practice as an AI customer service product manager at a global short-video social platform, where the conversation was technically dense and the questions linked tightly together—from feature design all the way to metrics, incidents, and endgame thinking. Here I turn that answering framework into an experience-sharing write-up for peers.
+This is the first article in an experience-sharing series, "AI Customer Service Product and Engineering Practice." The material comes from hands-on practice as an AI customer service product manager at a global short-video social platform, where the work was technically dense and the topics linked tightly together—from feature design all the way to metrics, incidents, and endgame thinking. In this post I want to share **how to design LLM-based core features such as question prediction and dialogue guidance for global multilingual users, and how to balance language habits and cultural differences across regions**.
 
 <!-- truncate -->
 
 ![Illustration: LLM customer service features for global multilingual users](/img/blog/interview-series/global-01-llm-features.jpg)
 
-## What This Question Tests
+## Five Key Points in Global Multilingual Feature Design
 
-Unpacking the question, it calls for evidence on at least five levels:
+Looking back at this piece of work, five design points mattered most:
 
-1. **Ability to ground LLM technology in a real scenario**: can you translate model capabilities such as intent recognition, context understanding, and multi-turn dialogue into concrete support features like question prediction and dialogue guidance, with a clear technical path—rather than stopping at "just plug in an LLM"?
-2. **Cross-cultural product design and localization strategy**: do you understand how expression styles, semantic ambiguity, and cultural taboos affect the support experience, and can you propose a systematic balancing strategy rather than "add multilingual translation and done"?
-3. **User insight and scenario-based needs analysis**: can you design feature details around the differing core demands of users in different regions (for example, Southeast Asian users care most about logistics, while European and American users care most about privacy)?
-4. **Co-optimizing technology and experience**: how do you preserve response efficiency and accuracy while using localization to build user trust—through culturally compliant phrasing and region-specific interaction habits?
-5. **Structured case-level execution**: can you use concrete regional cases to turn feature design plus cultural balancing into an operable loop, instead of talking in abstractions?
+1. **Ability to ground LLM technology in a real scenario**: translating model capabilities such as intent recognition, context understanding, and multi-turn dialogue into concrete support features like question prediction and dialogue guidance, with a clear technical path—rather than stopping at "just plug in an LLM."
+2. **Cross-cultural product design and localization strategy**: expression styles, semantic ambiguity, and cultural taboos all affect the support experience, so the balancing strategy has to be systematic rather than "add multilingual translation and done."
+3. **User insight and scenario-based needs analysis**: feature details should follow the differing core demands of users in different regions (for example, Southeast Asian users care most about logistics, while European and American users care most about privacy).
+4. **Co-optimizing technology and experience**: preserve response efficiency and accuracy while localization builds user trust—through culturally compliant phrasing and region-specific interaction habits.
+5. **Structured case-level execution**: use concrete regional cases to turn feature design plus cultural balancing into an operable loop, instead of talking in abstractions.
 
-In one sentence: this question filters for people who **understand technical boundaries, respect the unglamorous work of localization, and can still land on concrete cases**.
+In one sentence: this work rewards teams who **understand technical boundaries, respect the unglamorous work of localization, and can still land on concrete cases**.
 
-## How I Would Answer
+## The Overall Design
 
 My overall framework: **state the core tension → design core features (the technical foundation) → cross-cultural balancing strategy (language layer + culture layer) → make it concrete with cases → close the value loop**.
 
@@ -87,4 +88,4 @@ Much of this thinking already has counterparts in the open-source AI customer se
 - Question prediction hinges on **regional high-frequency questions + real-time intent anticipation + semantic disambiguation**; dialogue guidance hinges on **a standardized logic chain + regional script adaptation**.
 - Cross-cultural balancing has two layers: the language layer aims to "understand the details" (slang, dialects, ambiguity); the culture layer aims to be "genuinely warm" (taboo avoidance, values adaptation).
 - Use **localized data + rule engine + user feedback** triple verification to keep adaptation quality sustainable.
-- When landing the story, expanding two or three typical regional cases best demonstrates a PM's depth of scenario understanding.
+- When landing the work, expanding two or three typical regional cases best demonstrates depth of scenario understanding.

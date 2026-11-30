@@ -359,47 +359,5 @@
   "theme.unlistedContent.message": {
     "message": "此頁面未列出。搜索引擎不會對其索引，只有擁有直接連結的用戶才能訪問。",
     "description": "The unlisted content banner message"
-  },
-  "theme.docs.sectionTabs.manual": {
-    "message": "使用手冊"
-  },
-  "theme.docs.sectionTabs.development": {
-    "message": "開發指南"
-  },
-  "theme.docs.sectionTabs.deploy": {
-    "message": "部署維運"
-  },
-  "theme.docs.sectionTabs.solution": {
-    "message": "解決方案"
-  },
-  "theme.docs.sectionTabs.voice": {
-    "message": "音視頻"
-  },
-  "theme.docs.sectionTabs.more": {
-    "message": "更多"
-  },
-  "theme.docs.sectionTabs.office": {
-    "message": "微語文檔"
-  },
-  "theme.docs.sectionTabs.todo": {
-    "message": "微語待辦"
-  },
-  "theme.docs.sectionTabs.kanban": {
-    "message": "微語看板"
-  },
-  "theme.docs.sectionTabs.disk": {
-    "message": "微語網盤"
-  },
-  "theme.docs.sectionTabs.assistant": {
-    "message": "微語助手"
-  },
-  "theme.docs.sectionTabs.payment": {
-    "message": "費用相關"
-  },
-  "theme.docs.sectionTabs.faq": {
-    "message": "常見問題"
-  },
-  "theme.docs.sectionTabs.xinchuang": {
-    "message": "等保信創"
   }
 }

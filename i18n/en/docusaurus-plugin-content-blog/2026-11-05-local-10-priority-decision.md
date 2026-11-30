@@ -1,27 +1,28 @@
 ---
 slug: local-10-priority-decision
 title: "Priority Decisions Under Competing Demands: A Value Model Instead of the Loudest Voice"
+description: "Merchants want bulk replies, users want a quick human entry, the algorithm team pitches multi-Agent—but R&D covers only one. This post shares a five-dimension value assessment model for prioritization, how to read the three demand types differently, and why validation criteria must be defined at decision time, not after launch."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Prioritization, Product Decision]
 ---
 
 Every product manager faces this weekly: merchants want bulk replies, users complain the human-entry is buried, the algorithm team pitches a multi-Agent architecture—but R&D capacity covers only one. Most teams decide by "whoever shouts loudest" or "whoever ranks highest," and neither correlates with value.
 
-This is the tenth article in an experience-sharing series on "AI customer service product and engineering practice." The question comes from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform: **when merchants request bulk-reply features, users request a quick human-support entry, and the algorithm team proposes a multi-Agent upgrade—but R&D can support only one direction—how do you build a demand value assessment model, set priorities, and validate product ROI?**
+This is the tenth article in an experience-sharing series on "AI customer service product and engineering practice," drawn from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform. In this post I want to share **how to build a demand value assessment model, set priorities, and validate product ROI when merchants request bulk-reply features, users request a quick human-support entry, and the algorithm team proposes a multi-Agent upgrade—but R&D can support only one direction**.
 
-There is no standard answer to this question, but there **is a standard method**—the assessment framework and decision mechanism are what really matters.
+There is no standard answer here, but there **is a standard method**—the assessment framework and decision mechanism are what really matters.
 
 <!-- truncate -->
 
 ![Illustration: Value-based prioritization of competing demands](/img/blog/interview-series/local-10-priority-decision.jpg)
 
-## What This Question Tests
+## Three Key Points in Prioritization
 
-1. Whether you can build a **structured value assessment framework**, turning "I think it's important" into "the data says it's important."
-2. Whether you understand the **real value differences behind each stakeholder's ask**—merchant efficiency, user experience triage, and algorithm capability are fundamentally different value types.
-3. Whether you can design **ROI validation and retrospective mechanisms**, making prioritization a sustainable process rather than a one-shot game.
+1. **Build a structured value assessment framework**, turning "I think it's important" into "the data says it's important."
+2. **Understand the real value differences behind each stakeholder's ask**—merchant efficiency, user experience triage, and algorithm capability are fundamentally different value types.
+3. **Design ROI validation and retrospective mechanisms**, making prioritization a sustainable process rather than a one-shot game.
 
-## My Answer Framework
+## Overall Approach
 
 I would compare demands with a unified value model, not by whoever shouts loudest.
 

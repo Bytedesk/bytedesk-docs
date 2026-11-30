@@ -1,27 +1,28 @@
 ---
 slug: ecommerce-04-knowledge-governance
 title: "Multi-Source Knowledge Governance: When Platform Rules, Merchant Promises, and Product Data Disagree, Whom Does the Bot Believe?"
+description: "When platform rules, merchant promises, and product data disagree, the bot quoting stale knowledge is what triggers complaints. This post shares a multi-source knowledge governance design — priority layering, retrieval-layer arbitration, dynamic update mechanisms, and the Bad Case repair loop."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Knowledge Governance, RAG]
 ---
 
 When a customer service bot answers wrongly, the root cause is often the knowledge, not the model. E-commerce knowledge sources are inherently plural: platform rules say seven-day no-reason returns, the merchant's product page promises thirty days; the spec sheet disagrees with the order system; an after-sales policy got a temporary revision during a big sale while the knowledge base still holds the old version. The user asks "can I return this?", the bot quotes stale, low-priority knowledge, and a complaint follows.
 
-This post is part of an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an intelligent service product manager at a large general e-commerce platform: **when platform rules, merchant promises, product information, order status, and after-sales policies conflict, expire, or disagree on scope, how do you design knowledge governance, priority arbitration, and dynamic updates so bot output stays accurate and consistent?**
+This post is part of an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an intelligent service product manager at a large general e-commerce platform. In this post I want to share **how to design knowledge governance, priority arbitration, and dynamic updates that keep bot output accurate and consistent when platform rules, merchant promises, product information, order status, and after-sales policies conflict, expire, or disagree on scope.**
 
-The ceiling of a RAG system is never the model — it is knowledge governance. This question targets exactly the debt most teams carry.
+The ceiling of a RAG system is never the model — it is knowledge governance, and that is exactly the debt most teams carry.
 
 <!-- truncate -->
 
 ![Illustration: Conflict detection and priority governance of multi-source knowledge](/img/blog/interview-series/ecommerce-04-knowledge-governance.jpg)
 
-## What This Question Tests
+## Three Key Points in Multi-Source Knowledge Governance
 
-- **Multi-source governance design**: whether you can build clear layering and arbitration rules for knowledge from different origins.
+- **Multi-source governance design**: clear layering and arbitration rules for knowledge from different origins.
 - **Engineering rigor in conflict arbitration and freshness**: at which layer conflicts get resolved, how expired content auto-retires — mechanisms, not manual heroics.
 - **Long-term operations mindset**: treating the knowledge base as a product with a lifecycle, not a one-time construction project.
 
-## How I Would Answer
+## The Overall Design
 
 ### Step 1: Knowledge layering and priority design
 

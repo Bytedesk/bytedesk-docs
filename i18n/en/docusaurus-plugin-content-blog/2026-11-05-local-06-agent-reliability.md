@@ -1,27 +1,28 @@
 ---
 slug: local-06-agent-reliability
 title: "Reliability Safeguards for Agent-Executed Operations: Five Lines of Defense with Idempotency, Confirmation, and Audit"
+description: "When an agent answers wrongly you get a complaint; when it executes a refund wrongly you lose real money. This post shares five lines of defense across the operation lifecycle—parameter validation, least-privilege permissions, idempotency keys, careful retries, and human confirmation with audit and daily reconciliation."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Reliability Design, Loss Prevention]
 ---
 
 When an AI agent answers a question wrongly, the worst outcome is a complaint; when it executes a refund wrongly, the outcome is real money lost. Tool-call failures, API timeouts, duplicate submissions—these three failure modes get amplified in Agent scenarios, because Agents retry automatically and resume automatically, replicating errors automatically too.
 
-This is the sixth article in an experience-sharing series on "AI customer service product and engineering practice." The question comes from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform: **when the Agent encounters tool-call failures, timeouts, or duplicate submissions while executing refunds and order cancellations, how do you design parameter validation, permission control, idempotency, retry, and human confirmation mechanisms to ensure accuracy and traceability of business operations?**
+This is the sixth article in an experience-sharing series on "AI customer service product and engineering practice," drawn from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform. In this post I want to share **how to design parameter validation, permission control, idempotency, retry, and human confirmation mechanisms—so that business operations stay accurate and traceable when the Agent encounters tool-call failures, timeouts, or duplicate submissions while executing refunds and order cancellations**.
 
-This question is about the "seatbelt" of task-oriented Agents—without these mechanisms, the more automated the system, the larger the blast radius.
+This is the "seatbelt" of task-oriented Agents—without these mechanisms, the more automated the system, the larger the blast radius.
 
 <!-- truncate -->
 
 ![Illustration: The five safeguards around agent actions](/img/blog/interview-series/local-06-agent-reliability.jpg)
 
-## What This Question Tests
+## Three Key Points in Reliability Design
 
-1. Whether you have **financial-safety and loss-prevention awareness**—do you grasp the order-of-magnitude difference between an Agent error and a human error.
-2. Whether you master **engineering reliability tools—idempotency, retry, reconciliation**—and can apply them to customer service scenarios.
-3. Whether you can design a **complete operation audit trail** so every automated action is replayable and accountable.
+1. **Financial-safety and loss-prevention awareness**—grasp the order-of-magnitude difference between an Agent error and a human error.
+2. **Master the engineering reliability tools—idempotency, retry, reconciliation**—and apply them to customer service scenarios.
+3. **Design a complete operation audit trail** so every automated action is replayable and accountable.
 
-## My Answer Framework
+## Overall Approach
 
 I would split reliability design across the operation lifecycle into three stages and five lines of defense.
 

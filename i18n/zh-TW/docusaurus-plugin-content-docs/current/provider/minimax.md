@@ -46,7 +46,6 @@ spring.ai.minimax.chat.enabled=true
 spring.ai.anthropic.base-url=https://api.minimax.io/anthropic
 spring.ai.anthropic.api-key=sk-xxx
 spring.ai.anthropic.chat.model=MiniMax-M3
-spring.ai.anthropic.chat.options.temperature=0.7
 ```
 
 ## 常見問題

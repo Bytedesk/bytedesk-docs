@@ -1,13 +1,14 @@
 ---
 slug: local-15-mvp-gray-release
 title: "Rolling Out to Multiple Business Lines in Three Months: MVP Scope, Onboarding Standards, and Gray-Release Gates"
+description: "'Roll out to multiple business lines in three months' sounds like a charge order but executes like a minefield. This post shares how to survive it—standards before scale: an MVP scoped to one main line and one capability subset, a reusable onboarding checklist, layered gray release with explicit decision gates, and go/no-go metrics for expanding, rolling back, or iterating."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, MVP, Gradual Rollout]
 ---
 
 "Roll out the customer service Agent to multiple business lines within three months"—such goals sound like a charge order but execute like a minefield: order rules differ, merchant habits differ, system interfaces differ. Charge ahead with full coverage and three business lines break simultaneously, leaving no time to roll back; stay too conservative with a single line and the three-month review finds no "rollout" to show.
 
-This is the fifteenth and final article in an experience-sharing series on "AI customer service product and engineering practice." The question comes from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform: **when rolling out the IM Agent to multiple business lines within three months despite divergent order rules, merchant habits, and system interfaces, how do you set the MVP scope, business onboarding standards, gray-release strategy, and cross-team collaboration mechanisms, and use effectiveness, cost, and risk metrics to decide whether to expand, roll back, or keep iterating?**
+This is the fifteenth and final article in an experience-sharing series on "AI customer service product and engineering practice," drawn from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform. In this post I want to share **how to set the MVP scope, business onboarding standards, gray-release strategy, and cross-team collaboration mechanisms when rolling out the IM Agent to multiple business lines within three months despite divergent order rules, merchant habits, and system interfaces—and how to use effectiveness, cost, and risk metrics to decide whether to expand, roll back, or keep iterating**.
 
 The answer in one sentence: **standards before scale**.
 
@@ -15,13 +16,13 @@ The answer in one sentence: **standards before scale**.
 
 ![Illustration: MVP pilot, rollout gates, and multi-line expansion](/img/blog/interview-series/local-15-mvp-gray-release.jpg)
 
-## What This Question Tests
+## Three Key Points in a Three-Month Rollout
 
-1. Whether you can make **sensible MVP scope trade-offs under time pressure**—knowing what not to do in month one matters more than knowing what to do.
-2. Whether you understand the importance of "**standardized onboarding**" in platform rollouts—onboarding cost dictates rollout speed.
-3. Whether you can design **gray release and iteration with explicit decision gates**—expand, roll back, or iterate, each backed by objective data.
+1. **Make sensible MVP scope trade-offs under time pressure**—knowing what not to do in month one matters more than knowing what to do.
+2. **Take "standardized onboarding" seriously in platform rollouts**—onboarding cost dictates rollout speed.
+3. **Design gray release and iteration with explicit decision gates**—expand, roll back, or iterate, each backed by objective data.
 
-## My Answer Framework
+## Overall Approach
 
 My principle is "**standards before scale**," phased across three months.
 

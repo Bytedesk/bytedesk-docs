@@ -1,25 +1,26 @@
 ---
 slug: marketplace-05-intent-routing
 title: "Decomposing Composite Intents: Designing Intent Routing and Task Planning Mechanisms"
+description: "Real users never ask in single intents, and dependencies make execution order matter. This post shares an intent routing and task planning design — subtask DAG decomposition, templates plus dynamic planning, parallel and serial execution, and three termination exits with tool-grounded aggregation."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Intent Recognition, Task Orchestration, Agent]
 ---
 
 Real users never ask in single intents. "My order has been sitting for five days, where is it — can I get a refund?" hides three things in one sentence: logistics lookup, anomaly judgment, and refund policy inquiry. If intent routing catches only one, the answer will be irrelevant; if it catches all three but cannot orchestrate execution order, the system queries the refund policy before the order status and gets the dependency backwards.
 
-This is the fifth post in an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform: **when a single user question may involve product rules, order status, and after-sales policy, how would you design intent routing and task planning to decide which tools to call, in what order, and when to end the task and return results?**
+This is the fifth post in an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform. In this post I want to share **an intent routing and task planning design for when a single user question involves product rules, order status, and after-sales policy at once — deciding which tools to call, in what order, and when to end the task and return results.**
 
 <!-- truncate -->
 
 ![Illustration: Routing, splitting, and merging of composite intents](/img/blog/interview-series/marketplace-05-intent-routing.jpg)
 
-## What This Question Tests
+## Three Key Points in Intent Routing and Task Planning
 
-- **Task decomposition and orchestration for composite intents**: whether you can split one sentence into multiple subtasks and untangle their dependencies.
+- **Task decomposition and orchestration for composite intents**: splitting one sentence into multiple subtasks and untangling their dependencies.
 - **Handling tool-call dependencies**: serial vs. parallel execution and passing forward outputs is the core of orchestration correctness.
 - **Termination conditions and result aggregation**: when to stop, when to ask, when to hand off — preventing the system from running on in its own world.
 
-## How I Would Answer
+## The Overall Design
 
 ### 1. Intent routing: classify first, then decompose
 

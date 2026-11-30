@@ -1,25 +1,26 @@
 ---
 slug: marketplace-12-context-state
 title: "State Management in Multi-Turn Dialogue: Session State, Context Memory, and Persistence Design"
+description: "Asking for the order number twice in five minutes is a state management failure, not a model capability one. This post shares a multi-turn state design — structured session slots and a task stack, layered short-term and long-term memory, incremental key information extraction, and persistence that survives interruptions."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Multi-turn Dialogue, State Management, Context Memory]
 ---
 
-User: "Check my order." AI: "Sure, please provide the order number." User: "Did you find it?" AI: "Which order would you like to check?" — What this exchange exposes is not a dumb model but **missing session state**. The order number the user gave five minutes ago, the logistics issue they discussed — the model forgets instantly. Experience gaps in multi-turn dialogue come from state management far more often than from model capability.
+User: "Check my order." AI: "Sure, please provide the order number." User: "Did you find it?" AI: "Which order do you want to check?" — What this exchange exposes is not a dumb model but **missing session state**. The order number the user gave five minutes ago, the logistics issue they discussed — the model forgets instantly. Experience gaps in multi-turn dialogue come from state management far more often than from model capability.
 
-This is the twelfth post in an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform: **in multi-turn customer service dialogue where a user first queries an order, then follows up on a logistics exception and refund conditions, how would you design session state, context memory, key information extraction, and state persistence to avoid context loss, repeated questions, and task-state confusion?**
+This is the twelfth post in an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform. In this post I want to share **how to design session state, context memory, key information extraction, and state persistence for multi-turn dialogue where a user first queries an order, then follows up on a logistics exception and refund conditions — avoiding context loss, repeated questions, and task-state confusion.**
 
 <!-- truncate -->
 
 ![Illustration: Key info extraction and state persistence in multi-turn dialogue](/img/blog/interview-series/marketplace-12-context-state.jpg)
 
-## What This Question Tests
+## Three Key Points in Multi-Turn State Management
 
-- **Dialogue state tracking**: whether you can structure "where the conversation is" instead of leaning entirely on raw history.
+- **Dialogue state tracking**: structuring "where the conversation is" instead of leaning entirely on raw history.
 - **Key slot design**: how critical entities like order numbers are stored, reused, and reconciled on conflict.
 - **Persistence and long-conversation handling**: state must survive disconnections, device switches, and marathon sessions.
 
-## How I Would Answer
+## The Overall Design
 
 ### 1. Session state design: structured slots + explicit task state
 

@@ -1,6 +1,7 @@
 ---
 slug: global-02-emotion-recognition
 title: "Detecting Sarcasm and Ambiguous Negative Emotions: Designing Emotion Recognition for AI Customer Service"
+description: "When literal sentiment is the opposite of true sentiment, dictionary-based sentiment analysis fails completely. This post shares a three-layer emotion recognition design—LLM contextual reasoning, multi-signal cross-validation, and tiered response—plus the annotation corpus, cold-start approach, and KPIs that support it."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Emotion Recognition, LLM]
 ---
@@ -9,24 +10,24 @@ tags: [bytedesk, AI Customer Service, Experience Sharing, Emotion Recognition, L
 
 When the literal sentiment is the opposite of the true sentiment, that is the hardest battlefield for emotion recognition in AI customer service. If the system treats sarcasm as praise, or reads ambiguous negatives like "fine," "whatever," or "oh" as neutral, the bot keeps mechanically replying while the user's anger climbs—ending in a one-star review and an agent transfer that could have been avoided.
 
-This is the second article in our de-identified series "AI Customer Service PM & Developer Interview Questions," drawn from hands-on practice as an AI customer service product manager at a global short-video social platform. This piece unpacks a high-frequency question: "Suppose a user message contains sarcasm or ambiguous negative emotion—how would you design the LLM's emotion recognition logic? What data or features do you need to support it?"
+This is the second article in an experience-sharing series, "AI Customer Service Product and Engineering Practice," drawn from hands-on practice as an AI customer service product manager at a global short-video social platform. In this post I want to share **how to design the LLM's emotion recognition logic when user messages contain sarcasm or ambiguous negative emotion, and what data and feature support it needs**.
 
 <!-- truncate -->
 
 ![Illustration: Recognizing mixed emotions, grading intensity, and human fallback](/img/blog/interview-series/global-02-emotion-recognition.jpg)
 
-## What This Question Tests
+## Four Key Points in Emotion Recognition Design
 
-The question looks like it is about models, but it actually tests **systems-engineering thinking**:
+The problem looks like it is about models, but it is really **systems-engineering work**, and four points decide the outcome:
 
-1. **Depth of understanding of the difficulty**: do you know the core contradiction of sarcasm detection—**literal sentiment opposite to true sentiment**—and the trait of ambiguous negatives—**weak, hidden signals** (words like "oh" or "fine" carry no aggression in isolation)? Do you understand why dictionary-based and classification approaches fail here, and where the LLM's advantage actually lies?
-2. **Architecture design ability**: can you lay out layered recognition logic instead of "one model solves everything"? Are semantic reasoning, feature fusion, and response strategy clearly separated?
-3. **Data-building pragmatism**: sarcastic samples are naturally scarce (usually well under 5%)—how would you mine samples, bootstrap cold start, and keep iterating? This best separates practitioners who have "used a model" from those who have "built a system."
-4. **Risk awareness**: what happens after an emotion is recognized? How do you control the cost of misjudgment? Is there a guardrail?
+1. **Depth of understanding of the difficulty**: the core contradiction of sarcasm detection is **literal sentiment opposite to true sentiment**, and ambiguous negatives carry **weak, hidden signals** (words like "oh" or "fine" carry no aggression in isolation). It matters to understand why dictionary-based and classification approaches fail here, and where the LLM's advantage actually lies.
+2. **Architecture design**: lay out layered recognition logic instead of "one model solves everything"—semantic reasoning, feature fusion, and response strategy clearly separated.
+3. **Data-building pragmatism**: sarcastic samples are naturally scarce (usually well under 5%), so you need a way to mine samples, bootstrap cold start, and keep iterating. This is what separates having "used a model" from having "built a system."
+4. **Risk awareness**: decide what happens after an emotion is recognized, control the cost of misjudgment, and keep a guardrail in place.
 
-## How I Would Answer
+## The Overall Design
 
-I would structure the answer as: difficulty analysis → three-layer recognition architecture → data and feature construction → KPIs.
+I would structure the design as: difficulty analysis → three-layer recognition architecture → data and feature construction → KPIs.
 
 ### 1. Start with the Difficulty
 

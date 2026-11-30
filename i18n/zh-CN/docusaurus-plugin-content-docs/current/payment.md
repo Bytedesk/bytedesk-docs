@@ -25,9 +25,9 @@ sidebar_position: 11
 ## 模块源码定价
 
 - [微语企业IM模块源码定价](./price/im.md)
-- [微语在线/工单客服模块源码定价](./price/service.md)
+- [微语工单/在线客服模块源码定价](./price/service.md)
 - [微语电话模块源码定价](./price/call-center.md)
-- [微语音视频客服模块源码定价](./price/audio-video-service.md)
+- [微语音视频模块源码定价](./price/audio-video-service.md)
 - [微语会议模块源码定价](./price/meet.md)
 - [微语文档模块源码定价](./price/office.md)
 - [微语待办模块源码定价](./price/todo.md)

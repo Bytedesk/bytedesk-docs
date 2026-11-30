@@ -3,6 +3,8 @@ sidebar_label: 对话记忆
 sidebar_position: 36
 ---
 
+<!-- markdownlint-disable MD060 MD033 -->
+
 # 对话记忆（多轮对话记忆）
 
 ## 功能简介
@@ -72,7 +74,7 @@ import chat_memory from '/img/chat_memory/chat_memory.png';
 
 - **USER**——访客说的话
 - **ASSISTANT**——机器人的回复
-- **SYSTEM**——系统设定（如机器人的人设提示词）
+- **SYSTEM**——系统设定；机器人的人设提示词现在随每次请求即时下发、不再持久化，因此该类型很少出现
 - **TOOL**——机器人调用工具（如查询订单）的中间过程
 
 使用**删除**操作可以清空某个会话的全部记忆——例如客户提出数据删除请求，或需要清理测试会话时。
@@ -87,7 +89,7 @@ import chat_memory from '/img/chat_memory/chat_memory.png';
 
 **记忆保存在哪里？会不会上传到第三方？**
 
-记忆保存在您自己服务器的数据库中（`SPRING_AI_CHAT_MEMORY` 表，部署时自动创建）。除正常调用大模型接口外，不会向任何第三方发送数据。
+记忆保存在您自己服务器的数据库中（`AI_SESSION` / `AI_SESSION_EVENT` 表，部署时自动创建）。除正常调用大模型接口外，不会向任何第三方发送数据。
 
 **下次再来咨询，机器人还记得我吗？**
 
@@ -114,7 +116,7 @@ import chat_memory from '/img/chat_memory/chat_memory.png';
 
 ## 技术背景（选读）
 
-- 记忆基于 Spring AI `ChatMemory` 实现：每次模型调用都会经过 `MessageChatMemoryAdvisor`，由 JDBC 仓储持久化到 `SPRING_AI_CHAT_MEMORY` 表。会话 ID 即 threadTopic（如 `org/workgroup/{wgUid}/{visitorUid}`），同一访客 + 同一工作组/机器人的 topic 保持不变，因此记忆天然跨会话延续；AI 助理会话 topic（`org/robot/llm/{robotUid}/{userUid}/{randomUid}`）带随机后缀，每通会话独立。
+- 记忆基于 Spring AI 2.1 `SessionService` 实现：每次模型调用都会经过 `SessionMemoryAdvisor`（已废弃的 `MessageChatMemoryAdvisor` 的官方替代），由 JDBC 仓储持久化到 `AI_SESSION` / `AI_SESSION_EVENT` 表（窗口语义由 `EventFilter.lastN` 实现）。会话 ID 即 threadTopic（如 `org/workgroup/{wgUid}/{visitorUid}`），同一访客 + 同一工作组/机器人的 topic 保持不变，因此记忆天然跨会话延续；AI 助理会话 topic（`org/robot/llm/{robotUid}/{userUid}/{randomUid}`）带随机后缀，每通会话独立。
 - 机器人级开关：`RobotLlm.memoryEnabled`；窗口大小：`contextMsgCount`。Advisor 链在 `AdvisorChainFactory` 中组装；各厂商服务（`SpringAIDeepseekService`、`ZhipuaiService`、`DashscopeService`）共享同一套基类实现。
 - 查询/删除接口：`/api/v1/chat/memory/query/org` 与 `/api/v1/chat/memory/delete`，受 `CHAT_MEMORY_*` 权限保护。
 

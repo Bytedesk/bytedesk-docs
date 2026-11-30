@@ -1,25 +1,26 @@
 ---
 slug: marketplace-10-peak-scaling
 title: "Five-Fold Peak Traffic: Elastic Optimization for AI Customer Service Systems"
+description: "Mega-sale midnight hits customer service with five times the daily volume exactly when users are most anxious. This post shares an elastic optimization playbook — concurrency control and queues, layered caching, tiered model routing, a degradation ladder, and elastic scaling planned before the storm."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, High Concurrency, System Optimization, Degradation Playbook]
 ---
 
 At mega-sale midnight, customer service requests instantly hit five times the daily volume: responses slow, requests time out, model invocation costs climb steeply. Users are at their most anxious (paid, no order, no delivery) exactly when the system is most fragile — the stress test AI customer service systems face every year. Frantically adding machines at the last minute is both expensive and too late.
 
-This is the tenth post in an experience-sharing series for AI customer service product managers and developers. The question comes from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform: **if customer service requests suddenly grow 5x during a mega-sale, causing rising latency, request timeouts, and model invocation costs, how would you optimize the system across concurrency control, request queues, caching, model routing, degradation strategies, and elastic scaling?**
+This is the tenth post in an experience-sharing series for AI customer service product managers and developers, drawn from hands-on practice as an AI product manager at a Southeast Asian cross-border e-commerce platform. In this post I want to share **how to optimize the system across concurrency control, request queues, caching, model routing, degradation strategies, and elastic scaling when a mega-sale suddenly grows customer service requests 5x and latency, request timeouts, and model invocation costs climb.**
 
 <!-- truncate -->
 
 ![Illustration: Scaling, queuing, and degradation under a traffic surge](/img/blog/interview-series/marketplace-10-peak-scaling.jpg)
 
-## What This Question Tests
+## Three Key Points in Peak-Traffic Optimization
 
-- **High-concurrency system design**: whether rate limiting, queues, caching, and scaling form a coherent playbook.
-- **Cost-experience trade-offs**: every point of inference cost is amplified five times during peak — where do you draw the line between saving money and protecting experience?
-- **Degradation and fault-tolerance planning**: the system will overload; are fallback tiers designed and rehearsed in advance?
+- **High-concurrency system design**: rate limiting, queues, caching, and scaling forming a coherent playbook.
+- **Cost-experience trade-offs**: every point of inference cost is amplified five times during peak — the line between saving money and protecting experience must be drawn deliberately.
+- **Degradation and fault-tolerance planning**: the system will overload; fallback tiers must be designed and rehearsed in advance.
 
-## How I Would Answer
+## The Overall Design
 
 ### 1. Concurrency control and request queues: protect downstream first
 

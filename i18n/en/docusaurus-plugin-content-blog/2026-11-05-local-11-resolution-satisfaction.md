@@ -1,27 +1,28 @@
 ---
 slug: local-11-resolution-satisfaction
 title: "Resolution Rate Up, Satisfaction Down: Decomposing the Vanity Metric Gap"
+description: "Bot resolution rising from 45% to 60% is a headline number—until satisfaction falls and repeat consultations climb alongside it. This post shares how to recompute 'real resolution,' decompose the metric tree, attribute diverging sessions by root cause, and fix the counting so the numbers stop lying."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Metrics, Service Quality]
 ---
 
 After the smart customer service launch, bot resolution rose from 45% to 60%—a headline number for any report. But if satisfaction is falling and repeat consultation rising over the same period, the two facts together admit only one explanation: **the resolution gains are inflated**. The system may merely be "catching" sessions, not "solving" problems.
 
-This is the eleventh article in an experience-sharing series on "AI customer service product and engineering practice." The question comes from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform: **when bot resolution rises from 45% to 60% while satisfaction drops and repeat consultations climb, how do you decompose service-quality metrics, distinguish real resolution from superficial automation, and locate the key causes of the divergence?**
+This is the eleventh article in an experience-sharing series on "AI customer service product and engineering practice," drawn from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform. In this post I want to share **how to decompose service-quality metrics, distinguish real resolution from superficial automation, and locate the key causes of the divergence when bot resolution rises from 45% to 60% while satisfaction drops and repeat consultations climb**.
 
-This question tests a PM's honesty with metrics—whether you dare admit your north-star metric may be polluted.
+The heart of it is honesty with metrics—daring to admit your north-star metric may be polluted.
 
 <!-- truncate -->
 
 ![Illustration: Decomposing the vanity metric behind diverging gauges](/img/blog/interview-series/local-11-resolution-satisfaction.jpg)
 
-## What This Question Tests
+## Three Key Points in Metric Divergence Analysis
 
-1. Whether you can tell "**vanity metrics**" from "**real value metrics**"—resolution rate is among the easiest to game.
-2. Whether you master **metric decomposition and bad-case attribution**, tracing an aggregate anomaly down to specific scenarios.
-3. Whether you can propose improvements that **balance efficiency and experience**, rather than trading one for the other.
+1. **Tell "vanity metrics" from "real value metrics"**—resolution rate is among the easiest to game.
+2. **Master metric decomposition and bad-case attribution**, tracing an aggregate anomaly down to specific scenarios.
+3. **Propose improvements that balance efficiency and experience**, rather than trading one for the other.
 
-## My Answer Framework
+## Overall Approach
 
 ### Step 1: Recompute the Definition — Define "Real Resolution"
 

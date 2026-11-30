@@ -862,3 +862,28 @@ ROI 分析:
   label: 容錯設計
   permalink: /fault-tolerance-design
   description: 容錯設計：技術、產品與實踐要點
+
+反詐:
+  label: 反詐
+  permalink: /anti-fraud
+  description: 反詐：技術、產品與實踐要點
+
+遠端協助:
+  label: 遠端協助
+  permalink: /remote-assist
+  description: 遠端協助與遠端支援
+
+遠端支援:
+  label: 遠端支援
+  permalink: /remote-support
+  description: 遠端技術支援場景與實務
+
+螢幕共享:
+  label: 螢幕共享
+  permalink: /screen-sharing
+  description: 螢幕共享與遠端演示
+
+決策模型:
+  label: 決策模型
+  permalink: /decision-model
+  description: 決策模型：只做選擇並給出機率的分類判斷，及其在客服系統中的應用

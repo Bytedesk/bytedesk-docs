@@ -1,19 +1,20 @@
 ---
 slug: logistics-15-scaled-rollout
 title: "From Pilot to Multiple Business Lines: Staged Rollout and Scaling Logistics Agents"
+description: "Pilot success does not mean you can copy wholesale — the most expensive lesson of the scaling stage. This post shares a scaling playbook — scenario priorities ranked by value and feasibility, three staged rollout steps, three acceptance gates, standardization and platformization, and experience, cost, and risk balanced on three lines."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Staged Rollout, Scaling, Logistics Support]
 ---
 
 The parcel-tracking pilot ran for a quarter with true resolution, satisfaction, and cost per service all green, and the team confidently copied the same agent into the claims business line—two weeks later the complaint rate doubled: claims' rule differences, approval chains, and authorization boundaries had never once appeared in the tracking scenario. Pilot success does not mean you can copy wholesale; that is the most expensive lesson of the scaling stage.
 
-This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. The question: **if an AI agent has achieved good results in some logistics service scenarios and needs to expand to more business lines, how would you set scenario priorities, staged rollout, acceptance criteria, and a scaling playbook while balancing resolution, user experience, and operating cost?** This is the watershed between a single-point breakthrough and scaled operation.
+This post is part of the "AI Customer Service Product and Engineering Practices" experience-sharing series, drawn from a practice review of an AI customer service product at a leading logistics company. In this post I want to share **how to set scenario priorities, staged rollout, acceptance criteria, and a scaling playbook when an AI agent has achieved good results in some logistics service scenarios and needs to expand to more business lines — while balancing resolution, user experience, and operating cost.** This is the watershed between a single-point breakthrough and scaled operation.
 
 <!-- truncate -->
 
-![Assess value and readiness → Adapt rules and skills → Stage, validate, and accept → Platformize and keep operating](/img/blog/logistics-agent/15-scaled-rollout-en.svg)
+![Assess value and readiness → Adapt rules and skills → Stage, validate, and accept → Platformize and keep operating](/img/blog/logistics-agent/15-scaled-rollout.jpg)
 
-## What This Question Tests
+## Five Key Design Points in Scaled Rollout
 
 - **Priority judgment**: a value × feasibility evaluation framework.
 - **Staged rollout**: batched release, observation windows, rollback plans, human fallback.
@@ -21,9 +22,9 @@ This post is part of the "AI Customer Service Product and Engineering Practices"
 - **Scaling capability**: standardization, platformization, organizational support.
 - **Balancing**: tiered experience, cost control, tiered risk.
 
-## How I Would Answer
+## The Overall Design
 
-If I owned this rollout, I would start by throwing cold water on myself: what can be copied is capability and governance, not business differences. My approach in one sentence: **rank scenarios by value × feasibility, release in three staged steps, scale through standardization and platformization, and balance experience, cost, and risk on three lines.**
+In this rollout, I would start by throwing cold water on myself: what can be copied is capability and governance, not business differences. The overall approach in one sentence: **rank scenarios by value × feasibility, release in three staged steps, scale through standardization and platformization, and balance experience, cost, and risk on three lines.**
 
 ### Step 1: Rank scenario priorities with "value × feasibility"
 

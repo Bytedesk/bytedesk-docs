@@ -59,6 +59,10 @@ From the input area at the bottom of the chat window you can send:
 
 Sent messages support right-click actions: copy, translate, text-to-speech, recall, zoom, add to quick replies, download, speech-to-text, forward, favorite, multi-select, remind, pin, and more.
 
+## Starting Remote Assist
+
+The toolbar below the input area includes a Remote Assist button (shown for Enterprise edition when enabled on the server). Click it to view the customer's screen and — after their approval — control their keyboard and mouse. See the [Remote Assist guide](../remote/remote.md).
+
 ## Using Quick Replies
 
 1. Open the "Quick replies" tab in the right panel

@@ -1,13 +1,14 @@
 ---
 slug: local-09-unified-workbench
 title: "A Unified Workbench for Merchant Support, Human Agents, and AI: Three Parties, One Conversation"
+description: "When merchant staff, platform agents, and an AI all serve the same user, users end up repeating themselves at every seam. This post shares a unified workbench design—a shared session model, intelligent assignment, copilot-style assistance, and seamless takeover where the user never repeats a word."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Workbench Design, Human-AI Collaboration]
 ---
 
 Local-life platforms have a customer service peculiarity: more than one party may handle a session—the merchant's own support staff, the platform's agents, and an AI Agent, potentially all serving the same user at overlapping times. Without a unified workbench, users repeat themselves at every seam; "I already said that, why do I have to say it again" is a high-frequency phrase in negative reviews.
 
-This is the ninth article in an experience-sharing series on "AI customer service product and engineering practice." The question comes from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform: **when building a unified workbench supporting collaboration among merchant support, human agents, and AI Agents, how do you design session assignment, intelligent reply assistance, historical context sync, and human takeover—cutting operational cost while raising handling efficiency?**
+This is the ninth article in an experience-sharing series on "AI customer service product and engineering practice," drawn from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform. In this post I want to share **how to design session assignment, intelligent reply assistance, historical context sync, and human takeover when building a unified workbench that supports collaboration among merchant support, human agents, and AI Agents—cutting operational cost while raising handling efficiency**.
 
 The core tension: **AI assisting humans and AI replacing humans are two entirely different product logics**, and the unified workbench must support both.
 
@@ -15,13 +16,13 @@ The core tension: **AI assisting humans and AI replacing humans are two entirely
 
 ![Illustration: A unified workbench shared by merchant, agent, and AI](/img/blog/interview-series/local-09-unified-workbench.jpg)
 
-## What This Question Tests
+## Three Key Points in Workbench Design
 
-1. Whether you can design **multi-party session assignment and routing**, beyond a simplistic "bot first."
-2. Whether you understand the difference between "**AI assisting humans**" and "**AI replacing humans**"—one boosts efficiency, the other diverts volume; the metrics differ completely.
-3. Whether you can guarantee **seamless context handoff on takeover**—zero repeated statements from the user is the experience floor.
+1. **Design multi-party session assignment and routing**, beyond a simplistic "bot first."
+2. **Understand the difference between "AI assisting humans" and "AI replacing humans"**—one boosts efficiency, the other diverts volume; the metrics differ completely.
+3. **Guarantee seamless context handoff on takeover**—zero repeated statements from the user is the experience floor.
 
-## My Answer Framework
+## Overall Approach
 
 My design centers on "**three parties sharing one conversation, with AI always at the side**."
 

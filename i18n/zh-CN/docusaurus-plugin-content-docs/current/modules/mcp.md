@@ -51,9 +51,7 @@ bytedesk.ai.mcp.auth.bearer-token=
 bytedesk.ai.mcp.auth.sse-endpoint=/sse
 bytedesk.ai.mcp.auth.message-endpoint=/mcp/message
 
-bytedesk.ai.mcp.tools.enabled=true
-bytedesk.ai.mcp.tools.read-only=true
-bytedesk.ai.mcp.tools.write-allow-names=bytedeskTicketCreate
+bytedesk.ai.mcp.tools.enabled=false
 ```
 
 ## 当前开放工具
@@ -92,7 +90,9 @@ bytedesk.ai.mcp.tools.write-allow-names=bytedeskTicketCreate
 
 ## 工具开放策略
 
-默认扫描`com.bytedesk`包下已有的`@Tool`，但只开放查询类工具：
+工具暴露以注册表（ToolEntity）为唯一治理入口，且默认 opt-in 关闭：`bytedesk.ai.mcp.tools.enabled=false` 时，MCP Server 不会挂载任何本地工具；机器人对话中的工具调用不受此开关影响，始终按机器人 TabTools 中显式配置的工具清单解析。
+
+需要让外部 MCP 客户端访问 `/mcp` 时再显式开启，开启后实际暴露范围由 `ToolEntity.enabled` / `mcpExposureMode` / `allowedMethods` 决定：
 
 ```properties
 bytedesk.ai.mcp.tools.enabled=true

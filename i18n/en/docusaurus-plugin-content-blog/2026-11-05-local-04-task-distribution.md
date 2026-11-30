@@ -1,27 +1,28 @@
 ---
 slug: local-04-task-distribution
 title: "A Unified Task Distribution System for Smart Customer Service: The Rule-Engine, Single-Agent, Multi-Agent, and Human Funnel"
+description: "Route everything to the rule engine and flexibility suffers; everything to Agents and risk spirals; everything to humans and wait times explode. This post shares a 'determinism first, increasing cost' funnel for task distribution—four assessment dimensions, a four-layer collaboration strategy, and the dynamic routing that lets tasks escalate and flow back."
 authors: jackning
 tags: [bytedesk, AI Customer Service, Experience Sharing, Task Distribution, Routing Strategy]
 ---
 
 Who should handle a customer service task? The question sounds simple, but it determines the cost structure and experience ceiling of the entire smart customer service system. Route everything to the rule engine and flexibility suffers; everything to Agents and risk/cost spiral; everything to humans and wait times explode. The real answer is always a combination—and designing that combination is the task distribution system.
 
-This is the fourth article in an experience-sharing series on "AI customer service product and engineering practice." The question comes from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform: **given large differences in task complexity across business scenarios, how do you combine user intent, problem complexity, business risk, and handling cost to define the collaboration strategy among rule engines, single Agents, multi-Agent systems, and human agents?**
+This is the fourth article in an experience-sharing series on "AI customer service product and engineering practice," drawn from hands-on practice as an AI Product Manager focused on IM intelligent customer service at a local-life services platform. In this post I want to share **how to define the collaboration strategy among rule engines, single Agents, multi-Agent systems, and human agents by combining user intent, problem complexity, business risk, and handling cost, given large differences in task complexity across business scenarios**.
 
-This is a classic "platform PM" question: it does not ask how to build a feature, but how to optimally allocate resources across multiple processing roles.
+This is classic "platform PM" territory: the task is not how to build a feature, but how to optimally allocate resources across multiple processing roles.
 
 <!-- truncate -->
 
 ![Illustration: Unified task distribution across automation, humans, and priority queues](/img/blog/interview-series/local-04-task-distribution.jpg)
 
-## What This Question Tests
+## Three Key Points in Distribution-System Design
 
-1. Whether you can build a **multi-dimensional task assessment model** (intent, complexity, risk, cost) instead of deciding on a single dimension.
-2. Whether you understand the **capability boundaries and cost structures of each role**—rule engines are cheapest, humans most expensive, each irreplaceable in its niche.
-3. Whether you can design **dynamic routing and escalation** so tasks can change hands mid-flight, not be assigned once and forever.
+1. **Build a multi-dimensional task assessment model** (intent, complexity, risk, cost) instead of deciding on a single dimension.
+2. **Understand the capability boundaries and cost structures of each role**—rule engines are cheapest, humans most expensive, each irreplaceable in its niche.
+3. **Design dynamic routing and escalation** so tasks can change hands mid-flight, not be assigned once and forever.
 
-## My Answer Framework
+## Overall Approach
 
 My distribution logic is essentially a funnel of "**determinism first, increasing cost**."
 
